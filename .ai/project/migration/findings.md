@@ -1,0 +1,67 @@
+# Source findings, risks, and GOHST prerequisites
+
+Audit date: November 16, 2026. Source-confirmed means the inspected implementation contains the behavior; it does not mean an exploit, a production incident, or every caller was reproduced. Database observations refer only to local snapshots. This planning pass made no runtime fixes.
+
+## Legacy findings
+
+| ID / priority | Evidence | Finding and proposed correction |
+| --- | --- | --- |
+| L01 / critical | `includes/class/class.AccessToken.php:17` | Bearer token is interpolated directly into SQL. Parameterize lookup; store hashed high-entropy tokens with explicit scope/expiry/revocation rather than using this code as a Go API contract. No injection test was run. |
+| L02 / high | `index.php` page selection and include at line 214; `api/index.php:30–32` | User page selectors become PHP include filenames. Replace with explicit route registration and a bounded compatibility map. Treat as dynamic-inclusion risk; deployment/PHP configuration affects exploitability. |
+| L03 / high | `vendor-actions/login.php:46–76`, `index.php:13–110`, `class.contact.php:98–115` | Unordered first-row identity, same-email mass password updates, reusable-key resets, broken first-time company discovery and email-based switching. Separate accounts/memberships/contacts and implement transactional invitations/recovery; see [identity analysis](identity.md). |
+| L04 / high | `class.user.php:94`, `class.contact.php:101`, `vendor-actions/login.php:48` | MD5 credential storage. Plan verified external re-enrollment or a narrowly controlled sunset bridge; modern hashing and session rotation for the replacement. |
+| L05 / high | `api/companies.php:37–43`, `vendor-actions/search_contacts.php:29–45` | Caller-controlled sorting SQL and concatenated search fields. Use allowlisted column/direction mappings and bound values. Escaping/sanitizing all request text is not a substitute for typed query construction. |
+| L06 / high | `class.AccessTokenMiddleware.php:21–29`; `api/ai_planner.php:35–66`; `summaryProposal_aiPlanner.php:46–77` | Legacy token middleware checks existence/active state without binding an actor/company; planner context is derived from a supplied proposal's owner. The shown code does not establish caller-to-owner permission. Audit complete call paths and enforce scope in shared services before any query/commit. |
+| L07 / high | `class.idempotencyMiddleware.php:42–59,83–85` | Check-before-processing then record-afterwards is not an atomic claim; keys omit principal/payload scope. Concurrent requests can both perform effects, and same-key use across principals is unsafe. Use transactional scoped idempotency and request hashes. |
+| L08 / high | `config.php:30,220` | Host substring selects IDON configuration, and raw host text is concatenated into site-router lookup. Replace with exact trusted-host installation resolution and parameterized configuration lookup; CLI installation selection explicit. |
+| L09 / high | `vendor-actions/index.php:28–38`; `createSpreadsheet.php:66–115,146`; `vendor-actions/edit_contact.php:17` | Mutations selected by GET/query flags include password clearing, layout saves/clears and contact deletion. New GETs are read-only; browser writes require explicit methods, service policy and CSRF. Several newer modules already have dedicated CSRF checks; the legacy app is not uniform. |
+| L10 / medium | `api/inventory.php:34–36`; `class.billboard.php:684` | Default `page=1`, `pageSize=25` with `LIMIT page*pageSize,pageSize` skips the first 25 records. Define consistent pagination, bounds and stable ordering. Compatibility behavior changes need consumer verification. |
+| L11 / medium | `class.billboard.php:647` | CBSA join is `LEFT JOIN lu_market cbsa ON m.id=b.cbsaId`, testing the market alias rather than `cbsa.id`. Can yield wrong/missing/duplicated CBSA rows. Correct the query and compare representative API output. |
+| L12 / high | `class.proposalSpreadSheet.php:316–535` | Reading/falling back to layouts can create/copy database records. Split effective-layout resolution from explicit writes; normalize layout assignments and preserve intended precedence. |
+| L13 / medium | `class.proposalSpreadSheet.php:785–850`; field catalogs | Database calculation flags and hardcoded formula branches are separate sources. Missing dependency columns/default zero, absent branches and inconsistent date math require fixtures; do not duplicate calculations again in Go/UI/API/export code. |
+| L14 / high | `class.proposal.php:3320`; `proposal_pdfGen.php:24–34` | PDF queue retrieval has no atomic work claim/lease; concurrent runners can retrieve the same group. Add durable claim, lease, retry and duplicate-delivery protection. |
+| L15 / high | `proposal_pdfGen.php:150–169`; older PDF helpers | Long-running HTTP generation, large memory limits, self-HTTP render calls and shell-built Ghostscript command. Use bounded jobs and a renderer adapter; pass arguments directly and preserve originals rather than regenerate signed artifacts. |
+| L16 / high | `class.menu.php:24–25` | `unserialize()` is applied to browser cookies for recent proposals. Replace with server-side or validated primitive data. This is an object-deserialization risk; gadget reachability was not tested. |
+| L17 / high | `config.php` mapping configuration and legacy provider/storage classes | Source/config mixes credential-bearing infrastructure details into application logic. Keep values out of reports/source additions; use managed GCP identity/secrets and plan credential hygiene with deployment ownership. |
+| L18 / medium | `config.php:66–92`; `core/Database/Query.php` exception paths | Logging is globally disabled while some DB errors are echoed. New services return safe errors; log actionable internal failures with request/job correlation and avoid SQL/token disclosure. |
+| L19 / medium | `vendor-actions/index.php:163`; missing `vendor-actions/selectInventory.php` | Portal `a=inv` points at a locally absent file. Trace deployed/caller behavior; replace or retire explicitly instead of silently omitting it. |
+| L20 / high | `Proposal::setDefaultContacts` call paths, role predicates, portal editor | Responsibility encodings vary; location/POP labels conflict; default-contact queries use values different from editor output; internal notes appear in external edit UI. Characterize recipient rules, separate responsibilities from permissions, and isolate staff data. |
+| L21 / high | `summaryProposal_aiPlanner.php` `sync_plan` branch | Selected commits and removal of old selections occur in separate calls/statements without one enclosing transaction in that branch. Replace-plan needs an atomic service operation, revision checks and audit. Verify lower-level transaction behavior while porting. |
+| L22 / high | Document/POP history paths, storage helpers, local DB references | File pointers and original/version bytes span filesystem, GCS and metadata JSON; missing byte reconciliation can lose irreplaceable evidence. See [asset migration](assets-and-gcp.md). |
+| L23 / high | `EmailQueue::processQueueBatch`, `processSingle`, mail cron/helper and local index metadata | Retry exhaustion silently leaves normal due counts at five attempts; fixed retries do not classify provider outages; batch/direct policy differs; pending-worker index migration is absent locally. Local DOA has 1,735 active unsent rows at five attempts. Preserve history and rebuild observable delivery/recovery; see [email analysis](email-delivery.md). |
+
+Line numbers refer to files present during the audit and may move. Later implementation should link individual findings to regression cases and dispositions in the parity ledger.
+
+## Database-confirmed issues
+
+See [database analysis](database.md) and aggregate evidence for missing parent references, repeated active associations/layouts, zero/reversed dates, invalid/unknown coordinates, sparse relational constraints, duplicate index candidates and DOA/IDON drift. No anomaly was automatically repaired. Repeated links may represent distinct historical/business facts; classification precedes new constraints.
+
+Document metadata adds a separate integrity issue: DOA has four `documentlookup` rows referencing absent document rows. The DOA document table contains 518,189 records total (`gType=0`: 499,418; `gType=1`: 18,771); IDON has 1,615 local-marked records. MIME labels are metadata, not file-content validation. No production byte-existence claim follows from these counts.
+
+## GOHST changes needed before scaling feature work
+
+Keep reusable corrections in `internal/` and update framework docs only with the implementation. Keep DOA models/services/policies/GCP business configuration in the application layer.
+
+| ID | Current evidence | Required foundation work |
+| --- | --- | --- |
+| G01 | `internal/render/asset.go` production loops over all manifest entries; dev hardcodes `entry.ts`; manifest type lacks imports/CSS | Add explicit per-page entry selection and dependency/CSS traversal with stable deduped tags. Multiple Vite entries alone would load everything on every page. |
+| G02 | `app/services/auth.go` `Login()` sets session auth without rotation or `user.Active` check; controller verifies password again | One login service, active/status checks, session rotation and reusable credential lifecycle. Remove duplicate verification in the transport. Default starter public staff registration is not the business onboarding model. |
+| G03 | `AuthData` lacks `RoleName()` while `middleware.Role` requires `auth.RoleProvider` | Align auth payload/capability contract; current starter payload cannot satisfy that middleware. Application membership/resource policies are still needed beyond role middleware. |
+| G04 | `render.View.Render()` writes `v.title`/`v.meta` on shared controller-held view; setters store request metadata | Make request metadata immutable/request-local. Shared controllers serve concurrent requests; even resetting shared fields can race. Verify concurrent renders with the race detector and isolation cases. |
+| G05 | Generic model combines `SELECT *` with struct-order scanning; most SQL methods lack context; transaction callback doesn't force model methods onto the same Tx | Use explicit typed repository projections and context-aware transaction-scoped queries. Do not build campaign behavior by extending a giant generic active-record model. |
+| G06 | `cmd/web/main.go` has no explicit HTTP timeouts/graceful shutdown; pools have no visible tuned lifecycle/limits in `internal/db/db.go` | Set measured pool limits, context-aware startup/readiness, server timeouts and graceful shutdown. Account for GCP database connection budget and independent worker pools. |
+| G07 | Logger has method/path/duration only; role/auth middleware redirects; no full monitoring boundary | Add route-template/status/request-ID metrics/logging and JSON API auth/error behavior, plus job/integration monitoring. |
+| G08 | `.ai/framework/middleware.md` says the last argument is outermost but its example and `Chain()` implementation make the first argument outermost | Correct contradictory explanatory prose with a framework change; actual required request order is session before CSRF/auth. Do not reorder working middleware based on the erroneous sentence. |
+| G09 | Vite live-reload watches old `templates/` paths, not all `views/`, `app/` and templ sources; one global Alpine bootstrap | Align development watchers and page entries; no global UI runtime requirement unless deliberately chosen. Add actual TypeScript type checking to build verification. |
+| G10 | `internal/storage` only local/S3; local writes under static and does not enforce all declared store options | Native GCS/private asset capabilities, size/path validation, object versions/checksums and private local development storage. Business asset permissions/migration mapping stay in `app/`. |
+
+## Verification completed and limits
+
+- `go test ./...` passed on the existing GOHST starter. Only the rate-limiter package has tests in that run; other packages reported no test files. This does not prove auth/render/application correctness.
+- `go vet ./...` passed on the existing starter.
+- Read-only schema/constraint/index inventories and bounded aggregate queries ran on both local MySQL databases. A DOA full email-body aggregation exceeded its 15-second database statement cap; it was not retried without a cap.
+- Source, menu, portal selectors, API registrations including constant-expanded routes, selected service implementations, tests/docs and sibling Python contracts were inspected. The generated source ledger still marks detailed behavior as untraced; every source file was not manually audited line by line.
+- No legacy regression suite was run against business databases because several suites create/write/drop fixtures or start HTTP behavior; their source was used as characterization evidence. No production/paid AI/partner API calls, emails, file moves, schema migrations or application runtime fixes were performed.
+- No live legacy UI screenshot comparison, production bucket inventory, production cron inventory or end-user walkthrough was completed. Those remain explicit phase-0/rehearsal gates.
+
+This is a reviewable migration design and initial audit. It is not certification of complete legacy correctness or a promise that source-only/disabled features are currently deployed.

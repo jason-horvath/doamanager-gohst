@@ -1,0 +1,207 @@
+#!/bin/bash
+SCRIPT_ROOT="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_ROOT/../.." && pwd)"
+VITE_PROCESS="$ROOT_DIR/cmd/dev/vite_process"
+APP_BUILD_CMD="templ generate"
+APP_COMPILE_CMD="go build -o tmp/main ./cmd/web/main.go"
+APP_RUN_CMD="./tmp/main"
+
+# Load .env file if it exists
+if [ -f .env ]; then
+    export $(grep -v '^#' .env | xargs)
+fi
+
+# Read APP_PORT from the environment or default to 5000
+APP_PORT=${APP_PORT:-3030}
+
+gohst_log_header() {
+    echo "
+      ██████╗  ██████╗ ██╗  ██╗███████╗████████╗
+     ██╔════╝ ██╔═══██╗██║  ██║██╔════╝╚══██╔══╝
+     ██║  ███╗██║   ██║███████║███████╗   ██║
+     ██║   ██║██║   ██║██╔══██║╚════██║   ██║
+     ╚██████╔╝╚██████╔╝██║  ██║███████╗   ██║
+      ╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚══════╝   ╚═╝
+
+ ---------------------------------------------------
+
+ 👻👻👻 GOHST DEVELOPMENT SERVER STARTING... 👻👻👻
+
+ ---------------------------------------------------
+
+ Using port: $APP_PORT
+
+"
+}
+
+# Function to determine the correct watch command based on OS
+get_watch_command() {
+    # Mac OS
+    if [[ "$(uname -s)" == "Darwin" ]]; then
+        echo "fswatch -r --event Updated --event Created --event Removed \
+            -e '/\.git/' \
+            -e '/\.git/index.lock' \
+            -e '/vendor/' \
+            -e '/cmd/dev/' \
+            -e '/tmp/' \
+            -e '/node_modules/' \
+            -e '/static/dist/' \
+            -e '/static/.vite/' \
+            -e '/logs/' \
+            -e '\.rdb$' \
+            -e '_templ\.go$' \
+            \"$WATCH_DIR_ABS\""
+    # Linux Distros
+    elif [[ "$(uname -s)" == "Linux" ]]; then
+        echo "inotifywait -m -r -e modify,create,delete \
+            --exclude '(\.git|vendor|cmd/dev|tmp|node_modules|static/dist|static/.vite|logs|\.rdb|_templ\.go)' \
+            \"$WATCH_DIR_ABS\""
+    else
+        echo "❌❌❌ Unsupported OS. Exiting. ❌❌❌" >&2
+        exit 1
+    fi
+}
+
+# Run the build command and surface errors in the terminal.
+# Logs all output to tmp/gohst.log regardless of success or failure.
+# Step 1: templ generate — catches templ syntax errors.
+# Step 2: go build -o tmp/main — catches all Go type/compile errors and produces the binary.
+run_build() {
+    echo "🔨 Building..."
+
+    BUILD_OUTPUT=$(eval "$APP_BUILD_CMD" 2>&1)
+    BUILD_EXIT=$?
+    echo "$BUILD_OUTPUT" >> tmp/gohst.log
+    if [ $BUILD_EXIT -ne 0 ]; then
+        echo ""
+        echo "❌ templ generate failed:"
+        echo "$BUILD_OUTPUT"
+        echo ""
+        return 1
+    fi
+
+    COMPILE_OUTPUT=$(eval "$APP_COMPILE_CMD" 2>&1)
+    COMPILE_EXIT=$?
+    echo "$COMPILE_OUTPUT" >> tmp/gohst.log
+    if [ $COMPILE_EXIT -ne 0 ]; then
+        echo ""
+        echo "❌ Go build failed:"
+        echo "$COMPILE_OUTPUT"
+        echo ""
+        return 1
+    fi
+
+    echo "✅ Build succeeded!"
+    return 0
+}
+
+# Watch for changes in the WATCH_DIR
+watch_for_changes() {
+    # Convert WATCH_DIR to an absolute path
+    WATCH_DIR="$ROOT_DIR"
+
+    echo "🔄 Watching for file changes in $WATCH_DIR - Restarting on changes!"
+     # Restart the application
+    echo "🚀 Starting Gohst server..."
+    cd "$ROOT_DIR" || exit 1
+    gohst_log_header > "tmp/gohst.log"
+    if run_build; then
+        nohup $APP_RUN_CMD >> tmp/gohst.log 2>&1 & disown
+        echo "👻 Gohst server started! 👻"
+        echo "----------------------------"
+        echo "Go to: $APP_URL"
+        echo ""
+    else
+        echo "⚠️  Server not started. Fix the error above and save a file to trigger a rebuild."
+        echo ""
+    fi
+
+    WATCH_CMD=$(get_watch_command)
+
+    eval $WATCH_CMD | while read FILE_CHANGE; do
+        clear
+
+        # Stop Vite
+        "$VITE_PROCESS" "stop"
+
+        # Ensure FILE_CHANGE is not empty
+        if [ -n "$FILE_CHANGE" ]; then
+            echo "🔍 Change detected: $FILE_CHANGE"
+        else
+            echo "❗️ No file change detected! Check $WATCH_DIR path or exclusions."
+            continue
+        fi
+
+        echo "🔄 Detected changes. Restarting server..."
+
+        # Kill process running on APP_PORT
+        echo "🛑 Stopping process on port $APP_PORT..."
+        echo -n "⌛ Waiting for process to fully exit..."
+        # Wait until the port is free
+        until ! lsof -ti :$APP_PORT >/dev/null; do
+            echo -n "."
+            kill -9 $(lsof -ti :$APP_PORT) 2>/dev/null
+            sleep 0.2 # Give it some time to fully release
+        done
+
+        echo ""
+        echo "✅ Process on port $APP_PORT fully stopped!"
+
+        # Restart the application
+        echo "🚀 Restarting Gohst server..."
+        cd "$ROOT_DIR" || exit 1
+        echo "👻 Gohst server restarting..." >> "tmp/gohst.log"
+        if run_build; then
+            nohup $APP_RUN_CMD >> tmp/gohst.log 2>&1 & disown
+            # start Vite
+            "$VITE_PROCESS" "start"
+            echo "👻 Gohst server restarted! 👻"
+            echo ""
+        else
+            echo "⚠️  Server is down. Fix the error above and save a file to trigger a rebuild."
+            echo ""
+            "$VITE_PROCESS" "start"
+        fi
+    done
+
+    # Kill process running on APP_PORT
+    if lsof -ti :$APP_PORT >/dev/null; then
+        echo "🛑 Stopping process on port $APP_PORT..."
+        kill -9 $(lsof -ti :$APP_PORT)
+    fi
+
+    echo ""
+    echo ""
+    echo "=== 👻 Gohst watch interrupted 👻 ===
+    "
+}
+
+# Stop the server
+stop_server() {
+    echo "🛑 Stopping all processes on port $APP_PORT..."
+    lsof -ti :$APP_PORT | xargs kill -9 2>/dev/null
+
+    sleep 2
+
+    # Force kill lingering processes
+    if lsof -ti :$APP_PORT >/dev/null; then
+        lsof -ti :$APP_PORT | xargs kill -9 2>/dev/null
+        echo "🛑 Force killed remaining processes!"
+    fi
+
+    echo "🛑 Stopped all processes on port $APP_PORT!"
+}
+
+# Handle script arguments
+case "$1" in
+    start)
+        watch_for_changes
+        ;;
+    stop)
+        stop_server
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac

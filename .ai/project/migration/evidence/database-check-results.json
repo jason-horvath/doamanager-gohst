@@ -1,0 +1,793 @@
+{
+  "audit_date": "2026-11-16",
+  "source": "local Docker snapshots; not production",
+  "checks": {
+    "doamanager-check-active_contact_duplicate_emails": [
+      {
+        "duplicate_email_groups": "284",
+        "rows_in_groups": "699",
+        "multi_company_groups": "259",
+        "conflicting_nonempty_hash_groups": "0"
+      }
+    ],
+    "doamanager-check-active_orphans": [
+      {
+        "missing_proposal": "172",
+        "missing_billboard": "3973"
+      }
+    ],
+    "doamanager-check-contact_default_duplicates": [
+      {
+        "duplicate_groups": "0",
+        "excess_rows": "0"
+      }
+    ],
+    "doamanager-check-contact_duplicate_emails": [
+      {
+        "duplicate_email_groups": "509",
+        "rows_in_groups": "1233",
+        "excess_rows": "724",
+        "multi_company_groups": "411",
+        "conflicting_nonempty_hash_groups": "1"
+      }
+    ],
+    "doamanager-check-contact_identity": [
+      {
+        "total": "5368",
+        "blank_email": "317",
+        "no_password": "4241",
+        "md5_shaped": "1127",
+        "needs_setup": "1",
+        "active_contacts": "4271",
+        "email_surrounding_whitespace": "28"
+      }
+    ],
+    "doamanager-check-contact_orphans": [
+      {
+        "total": "5368",
+        "missing_company": "15"
+      }
+    ],
+    "doamanager-check-contact_role_values": [
+      {
+        "availability": "availability",
+        "availabilityContact": "NULL",
+        "COUNT(*)": "1020"
+      },
+      {
+        "availability": "availability",
+        "availabilityContact": "0",
+        "COUNT(*)": "3632"
+      },
+      {
+        "availability": "availability",
+        "availabilityContact": "1",
+        "COUNT(*)": "716"
+      },
+      {
+        "availability": "production",
+        "availabilityContact": "0",
+        "COUNT(*)": "5024"
+      },
+      {
+        "availability": "production",
+        "availabilityContact": "2",
+        "COUNT(*)": "343"
+      },
+      {
+        "availability": "production",
+        "availabilityContact": "1",
+        "COUNT(*)": "1"
+      },
+      {
+        "availability": "contracts",
+        "availabilityContact": "0",
+        "COUNT(*)": "5022"
+      },
+      {
+        "availability": "contracts",
+        "availabilityContact": "2",
+        "COUNT(*)": "345"
+      },
+      {
+        "availability": "contracts",
+        "availabilityContact": "1",
+        "COUNT(*)": "1"
+      },
+      {
+        "availability": "billing",
+        "availabilityContact": "0",
+        "COUNT(*)": "5015"
+      },
+      {
+        "availability": "billing",
+        "availabilityContact": "2",
+        "COUNT(*)": "353"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "NULL",
+        "COUNT(*)": "1020"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "0",
+        "COUNT(*)": "3964"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "2",
+        "COUNT(*)": "383"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "1",
+        "COUNT(*)": "1"
+      },
+      {
+        "availability": "pop",
+        "availabilityContact": "0",
+        "COUNT(*)": "5367"
+      },
+      {
+        "availability": "pop",
+        "availabilityContact": "2",
+        "COUNT(*)": "1"
+      },
+      {
+        "availability": "programmatic",
+        "availabilityContact": "0",
+        "COUNT(*)": "4995"
+      },
+      {
+        "availability": "programmatic",
+        "availabilityContact": "2",
+        "COUNT(*)": "373"
+      }
+    ],
+    "doamanager-check-contact_same_company_duplicates": [
+      {
+        "groups_count": "126",
+        "excess_rows": "134"
+      }
+    ],
+    "doamanager-check-coordinate_quality": [
+      {
+        "total": "72049",
+        "incomplete": "0",
+        "zero_pair": "65",
+        "invalid": "2"
+      }
+    ],
+    "doamanager-check-core_counts": [
+      {
+        "proposals": "proposals",
+        "COUNT(*)": "29668"
+      },
+      {
+        "proposals": "billboards",
+        "COUNT(*)": "72049"
+      },
+      {
+        "proposals": "companies",
+        "COUNT(*)": "9998"
+      },
+      {
+        "proposals": "contacts",
+        "COUNT(*)": "5368"
+      },
+      {
+        "proposals": "flights",
+        "COUNT(*)": "35473"
+      },
+      {
+        "proposals": "layouts",
+        "COUNT(*)": "21185"
+      },
+      {
+        "proposals": "layout_fields",
+        "COUNT(*)": "161"
+      },
+      {
+        "proposals": "custom_headings",
+        "COUNT(*)": "16"
+      }
+    ],
+    "doamanager-check-document_links": [
+      {
+        "total": "343454",
+        "missing_document": "4"
+      }
+    ],
+    "doamanager-check-document_storage": [
+      {
+        "gType": "0",
+        "records": "499418",
+        "empty_path": "0",
+        "http_path": "0",
+        "gs_path": "0"
+      },
+      {
+        "gType": "1",
+        "records": "18771",
+        "empty_path": "0",
+        "http_path": "0",
+        "gs_path": "0"
+      }
+    ],
+    "doamanager-check-document_types": [
+      {
+        "file_type": "application/pdf",
+        "records": "305901"
+      },
+      {
+        "file_type": "image/jpeg",
+        "records": "122296"
+      },
+      {
+        "file_type": "image/webp",
+        "records": "35833"
+      },
+      {
+        "file_type": "image/png",
+        "records": "30113"
+      },
+      {
+        "file_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "records": "15536"
+      },
+      {
+        "file_type": "application/vnd.ms-excel",
+        "records": "4181"
+      },
+      {
+        "file_type": "",
+        "records": "1827"
+      },
+      {
+        "file_type": "text/csv",
+        "records": "1300"
+      },
+      {
+        "file_type": "application/octet-stream",
+        "records": "472"
+      },
+      {
+        "file_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "records": "139"
+      },
+      {
+        "file_type": "application/zip",
+        "records": "87"
+      },
+      {
+        "file_type": "application/x-zip-compressed",
+        "records": "85"
+      },
+      {
+        "file_type": "image/heic",
+        "records": "71"
+      },
+      {
+        "file_type": "application/msword",
+        "records": "60"
+      },
+      {
+        "file_type": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+        "records": "58"
+      },
+      {
+        "file_type": "application/vnd.ms-excel.sheet.macroenabled.12",
+        "records": "44"
+      }
+    ],
+    "doamanager-check-email_counts": [
+      {
+        "total": "638086"
+      }
+    ],
+    "doamanager-check-email_delivery_states": [
+      {
+        "rowStatus": "0",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "325"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "620601"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "1",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "8037"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "2",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "1533"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "3",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "161"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "4",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "207"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "5",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "329"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "2916"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "702"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "1",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "197"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "1",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "4"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "2",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "101"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "3",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "100"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "4",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "5"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "5",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "1133"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "5",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "1735"
+      }
+    ],
+    "doamanager-check-email_due_summary": [
+      {
+        "due_under_5": "706",
+        "oldest_due": "2021-03-24 16:34:24"
+      }
+    ],
+    "doamanager-check-flight_dates": [
+      {
+        "total": "35473",
+        "zero_start": "0",
+        "zero_end": "0",
+        "reversed": "55"
+      }
+    ],
+    "doamanager-check-layout_duplicates": [
+      {
+        "duplicate_groups": "0",
+        "excess_rows": "0"
+      }
+    ],
+    "doamanager-check-layout_scopes": [
+      {
+        "layoutType": "0",
+        "total": "21175",
+        "campaign_specific": "21175",
+        "agency_specific": "0",
+        "team_specific": "0"
+      }
+    ],
+    "doamanager-check-objects_counts": [
+      {
+        "views": "views",
+        "COUNT(*)": "34"
+      }
+    ],
+    "doamanager-check-pb_active_duplicates": [
+      {
+        "duplicate_groups": "1821",
+        "excess_rows": "5579"
+      }
+    ],
+    "doamanager-check-pb_orphans": [
+      {
+        "total": "1383118",
+        "missing_proposal": "172",
+        "missing_billboard": "3973"
+      }
+    ],
+    "doamanager-check-proposal_dates": [
+      {
+        "total": "29668",
+        "zero_start": "240",
+        "zero_end": "243",
+        "reversed": "71"
+      }
+    ],
+    "doamanager-check-schema_objects": [
+      {
+        "triggers": "triggers",
+        "COUNT(*)": "0"
+      },
+      {
+        "triggers": "routines",
+        "COUNT(*)": "0"
+      },
+      {
+        "triggers": "scheduled_events",
+        "COUNT(*)": "0"
+      }
+    ],
+    "doamanager-check-spreadsheet_catalog": [
+      {
+        "fields": "161",
+        "formula_fields": "13",
+        "autosuggest_fields": "6"
+      }
+    ],
+    "idon-check-active_contact_duplicate_emails": [
+      {
+        "duplicate_email_groups": "29",
+        "rows_in_groups": "64",
+        "multi_company_groups": "25",
+        "conflicting_nonempty_hash_groups": "0"
+      }
+    ],
+    "idon-check-active_orphans": [
+      {
+        "missing_proposal": "3",
+        "missing_billboard": "3"
+      }
+    ],
+    "idon-check-contact_default_duplicates": [
+      {
+        "duplicate_groups": "0",
+        "excess_rows": "0"
+      }
+    ],
+    "idon-check-contact_duplicate_emails": [
+      {
+        "duplicate_email_groups": "55",
+        "rows_in_groups": "120",
+        "excess_rows": "65",
+        "multi_company_groups": "33",
+        "conflicting_nonempty_hash_groups": "0"
+      }
+    ],
+    "idon-check-contact_identity": [
+      {
+        "total": "691",
+        "blank_email": "170",
+        "no_password": "689",
+        "md5_shaped": "2",
+        "needs_setup": "0",
+        "active_contacts": "564",
+        "email_surrounding_whitespace": "0"
+      }
+    ],
+    "idon-check-contact_orphans": [
+      {
+        "total": "691",
+        "missing_company": "11"
+      }
+    ],
+    "idon-check-contact_role_values": [
+      {
+        "availability": "availability",
+        "availabilityContact": "0",
+        "COUNT(*)": "663"
+      },
+      {
+        "availability": "availability",
+        "availabilityContact": "NULL",
+        "COUNT(*)": "28"
+      },
+      {
+        "availability": "production",
+        "availabilityContact": "0",
+        "COUNT(*)": "691"
+      },
+      {
+        "availability": "contracts",
+        "availabilityContact": "0",
+        "COUNT(*)": "691"
+      },
+      {
+        "availability": "billing",
+        "availabilityContact": "0",
+        "COUNT(*)": "691"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "0",
+        "COUNT(*)": "663"
+      },
+      {
+        "availability": "location",
+        "availabilityContact": "NULL",
+        "COUNT(*)": "28"
+      },
+      {
+        "availability": "pop",
+        "availabilityContact": "0",
+        "COUNT(*)": "691"
+      },
+      {
+        "availability": "programmatic",
+        "availabilityContact": "0",
+        "COUNT(*)": "691"
+      }
+    ],
+    "idon-check-contact_same_company_duplicates": [
+      {
+        "groups_count": "25",
+        "excess_rows": "25"
+      }
+    ],
+    "idon-check-coordinate_quality": [
+      {
+        "total": "72",
+        "incomplete": "0",
+        "zero_pair": "10",
+        "invalid": "0"
+      }
+    ],
+    "idon-check-core_counts": [
+      {
+        "proposals": "proposals",
+        "COUNT(*)": "1468"
+      },
+      {
+        "proposals": "billboards",
+        "COUNT(*)": "72"
+      },
+      {
+        "proposals": "companies",
+        "COUNT(*)": "1897"
+      },
+      {
+        "proposals": "contacts",
+        "COUNT(*)": "691"
+      },
+      {
+        "proposals": "flights",
+        "COUNT(*)": "2104"
+      },
+      {
+        "proposals": "layouts",
+        "COUNT(*)": "27"
+      },
+      {
+        "proposals": "layout_fields",
+        "COUNT(*)": "137"
+      },
+      {
+        "proposals": "custom_headings",
+        "COUNT(*)": "0"
+      }
+    ],
+    "idon-check-document_links": [
+      {
+        "total": "986",
+        "missing_document": "0"
+      }
+    ],
+    "idon-check-document_storage": [
+      {
+        "gType": "0",
+        "records": "1615",
+        "empty_path": "0",
+        "http_path": "0",
+        "gs_path": "0"
+      }
+    ],
+    "idon-check-document_types": [
+      {
+        "file_type": "application/pdf",
+        "records": "1316"
+      },
+      {
+        "file_type": "image/jpeg",
+        "records": "197"
+      },
+      {
+        "file_type": "image/png",
+        "records": "77"
+      },
+      {
+        "file_type": "application/zip",
+        "records": "17"
+      },
+      {
+        "file_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "records": "5"
+      },
+      {
+        "file_type": "",
+        "records": "2"
+      },
+      {
+        "file_type": "text/html",
+        "records": "1"
+      }
+    ],
+    "idon-check-email_backlog": [
+      {
+        "total": "13700",
+        "unsent": "4",
+        "permanent_fail": "0",
+        "body_bytes": "67663119"
+      }
+    ],
+    "idon-check-email_counts": [
+      {
+        "total": "13700"
+      }
+    ],
+    "idon-check-email_delivery_states": [
+      {
+        "rowStatus": "1",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "13693"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "1",
+        "permanentFail": "0",
+        "delivery_state": "sent_timestamp",
+        "records": "3"
+      },
+      {
+        "rowStatus": "0",
+        "failedAttempts": "0",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "1"
+      },
+      {
+        "rowStatus": "1",
+        "failedAttempts": "5",
+        "permanentFail": "0",
+        "delivery_state": "unsent",
+        "records": "3"
+      }
+    ],
+    "idon-check-email_due_summary": [
+      {
+        "due_under_5": "0",
+        "oldest_due": "NULL"
+      }
+    ],
+    "idon-check-flight_dates": [
+      {
+        "total": "2104",
+        "zero_start": "0",
+        "zero_end": "0",
+        "reversed": "2"
+      }
+    ],
+    "idon-check-layout_duplicates": [
+      {
+        "duplicate_groups": "6",
+        "excess_rows": "6"
+      }
+    ],
+    "idon-check-layout_scopes": [
+      {
+        "layoutType": "0",
+        "total": "27",
+        "campaign_specific": "27",
+        "agency_specific": "0",
+        "team_specific": "0"
+      }
+    ],
+    "idon-check-objects_counts": [
+      {
+        "views": "views",
+        "COUNT(*)": "10"
+      }
+    ],
+    "idon-check-pb_active_duplicates": [
+      {
+        "duplicate_groups": "1",
+        "excess_rows": "2"
+      }
+    ],
+    "idon-check-pb_orphans": [
+      {
+        "total": "2885",
+        "missing_proposal": "3",
+        "missing_billboard": "3"
+      }
+    ],
+    "idon-check-proposal_dates": [
+      {
+        "total": "1468",
+        "zero_start": "23",
+        "zero_end": "24",
+        "reversed": "2"
+      }
+    ],
+    "idon-check-schema_objects": [
+      {
+        "triggers": "triggers",
+        "COUNT(*)": "0"
+      },
+      {
+        "triggers": "routines",
+        "COUNT(*)": "0"
+      },
+      {
+        "triggers": "scheduled_events",
+        "COUNT(*)": "0"
+      }
+    ],
+    "idon-check-spreadsheet_catalog": [
+      {
+        "fields": "137",
+        "formula_fields": "14",
+        "autosuggest_fields": "3"
+      }
+    ]
+  },
+  "limitations": [
+    "DOA email body aggregation exceeded 15-second statement cap; query stopped without a result.",
+    "Metadata table_rows and allocation sizes are estimates, separate from exact count queries.",
+    "Source duplicates are candidates for review, not automatic deletion approval.",
+    "Delivery states are historical/local metadata, not proof of actual delivery or authorization to resend."
+  ]
+}

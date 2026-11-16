@@ -1,0 +1,448 @@
+#!/bin/bash
+
+COMMAND="${1:-}"
+
+# Define the root directory of your project
+ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
+TMP_DIR="$ROOT_DIR/tmp"
+CMD_DIR="$ROOT_DIR/cmd"
+CMD_DEV_DIR="$CMD_DIR/dev"
+GOHST_SERVER="$CMD_DEV_DIR/gohst_server"
+DOCKER_SQL_BUILD="$CMD_DEV_DIR/docker_sql_build"
+DOCKER_SQL_CLEAR="$CMD_DEV_DIR/docker_sql_clear"
+STORAGE_MGR="$CMD_DEV_DIR/storage_mgr"
+VITE_PROCESS="$CMD_DEV_DIR/vite_process"
+VITE_PID_FILE="$TMP_DIR/vite.pid"
+
+
+load_env_if_present() {
+    if [ -f "$ROOT_DIR/.env" ]; then
+        source "$ROOT_DIR/.env"
+        return 0
+    fi
+
+    case "$COMMAND" in
+        ""|-h|--help|help|env:init)
+            return 0
+            ;;
+    esac
+
+    echo "❌ .env file not found!"
+    echo "👉 Run: ./gohst env:init [project_name]"
+    echo "👉 Or copy .env.example to .env and configure it before proceeding."
+    exit 1
+}
+
+
+build_project_display_name() {
+    printf '%s' "$1" | awk 'BEGIN { FS = "[-_]"; OFS = " " } {
+        for (i = 1; i <= NF; i++) {
+            if (length($i) > 0) {
+                $i = toupper(substr($i, 1, 1)) tolower(substr($i, 2))
+            }
+        }
+        print
+    }'
+}
+
+
+generate_env_file() {
+    local requested_name="$1"
+    local output_file="${2:-$ROOT_DIR/.env}"
+    local force_overwrite="${3:-false}"
+    local project_slug="$requested_name"
+
+    if [ -z "$project_slug" ]; then
+        project_slug="$(basename "$ROOT_DIR")"
+    fi
+
+    project_slug="$(printf '%s' "$project_slug" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')"
+
+    if [ -z "$project_slug" ]; then
+        echo "❌ Could not determine a valid project name."
+        echo "👉 Usage: ./gohst env:init <project_name> [output_file]"
+        return 1
+    fi
+
+    local project_display
+    project_display="$(build_project_display_name "$project_slug")"
+
+    if [ -f "$output_file" ] && [ "$force_overwrite" != "true" ]; then
+        echo "❌ $(basename "$output_file") already exists."
+        echo "👉 Re-run with: ./gohst env:init --force ${project_slug} ${output_file}"
+        return 1
+    fi
+
+    awk -v project_slug="$project_slug" -v project_display="$project_display" '
+        /^[[:space:]]*#/ { next }
+        {
+            line = $0
+            sub(/[[:space:]]+#.*$/, "", line)
+            gsub(/\r/, "", line)
+            if (line ~ /^[[:space:]]*$/) {
+                next
+            }
+            gsub(/__PROJECT_SLUG__/, project_slug, line)
+            gsub(/__PROJECT_DISPLAY_NAME__/, project_display, line)
+            gsub(/gohst/, project_slug, line)
+            gsub(/Gohst/, project_display, line)
+            print line
+        }
+    ' "$ROOT_DIR/.env.example" > "$output_file"
+
+    echo "✅ Generated $(basename "$output_file") from .env.example"
+    echo "   Project name: $project_slug"
+    echo "   Output: $output_file"
+}
+
+
+run_env_init() {
+    local force_overwrite="false"
+    local project_name=""
+    local output_file=""
+
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --force)
+                force_overwrite="true"
+                ;;
+            -h|--help)
+                echo "Usage: ./gohst env:init [--force] [project_name] [output_file]"
+                echo "  --force      overwrite the output file if it already exists"
+                echo "  project_name defaults to the current folder name"
+                echo "  output_file  defaults to .env"
+                return 0
+                ;;
+            *)
+                if [ -z "$project_name" ]; then
+                    project_name="$1"
+                elif [ -z "$output_file" ]; then
+                    output_file="$1"
+                else
+                    echo "❌ Too many arguments for env:init"
+                    echo "👉 Usage: ./gohst env:init [--force] [project_name] [output_file]"
+                    return 1
+                fi
+                ;;
+        esac
+        shift
+    done
+
+    generate_env_file "$project_name" "$output_file" "$force_overwrite"
+}
+
+
+load_env_if_present
+
+
+wait_for_postgres() {
+    spinner="/|\\-"
+    i=0
+    elapsed=0
+    timeout=30
+    echo "🐘 :: PostgreSQL startup ::"
+    until docker exec "${APP_NAME:-gohst}-postgres" psql -U "$DB_USER" -d "$DB_NAME" -c "SELECT 1" > /dev/null 2>&1; do
+        # Check if container is running
+        if ! docker ps --format "table {{.Names}}" | grep -q "${APP_NAME:-gohst}-postgres"; then
+            echo ""
+            echo "❌ PostgreSQL container is not running!"
+            echo "🔍 Try running: docker compose up -d"
+            return 1
+        fi
+
+        # Check timeout
+        if [ $elapsed -ge $timeout ]; then
+            echo ""
+            echo "❌ Timeout waiting for PostgreSQL to be ready"
+            echo "🔍 Check container logs: docker logs ${APP_NAME:-gohst}-postgres"
+            return 1
+        fi
+
+        i=$(( (i+1) %4 ))
+        printf "\r⏳ Waiting for PostgreSQL %s (${elapsed}s)" "${spinner:$i:1}"
+        sleep 1
+        elapsed=$((elapsed + 1))
+    done
+
+    echo ""
+}
+
+case "$1" in
+    env:init)
+        shift
+        run_env_init "$@"
+        ;;
+    server:start)
+        exec "$GOHST_SERVER" "start"
+        ;;
+    server:stop)
+        exec "$GOHST_SERVER" "stop"
+        ;;
+    docker:sql::build)
+        exec "$DOCKER_SQL_BUILD"
+        ;;
+    docker:sql:clear)
+        exec "$DOCKER_SQL_CLEAR"
+        ;;
+    docker:rebuild)
+        "$DOCKER_SQL_BUILD"
+        sleep 2
+        docker compose down -v
+        docker compose up -d --build
+        ;;
+    build)
+        echo "🚀 Building development environment..."
+
+        # Step 1: Set up Docker postgres initialization
+        echo "🔗 Setting up Docker postgres initialization..."
+        "$DOCKER_SQL_BUILD"
+
+        # Step 2: Build Docker containers
+        echo "🐳 Building Docker containers..."
+        docker compose build
+
+        # Step 3: Start Docker containers
+        echo "🐳 Starting Docker containers..."
+        docker compose up -d
+
+        # Step 4: Wait for PostgreSQL to be ready
+        wait_for_postgres
+
+        # Step 5: Run migrations and seeds
+        echo "🔄 Running database migrations and seeds..."
+        go run cmd/migrate/main.go full
+
+        # Step 6: Install npm dependencies
+        echo "📦📦 Installing NPM Packages  📦📦"
+        cd "$ROOT_DIR" || exit
+        npm install
+
+        "$STORAGE_MGR" "link"
+
+        echo "✅ Gohst is built!"
+        echo "👻 To begin development, run: ./gohst dev"
+        ;;
+    destroy)
+        echo "🔥 Destroying development environment..."
+
+        # Step 1: Bring down Docker
+        echo "🐳 Bringing down Docker containers..."
+        docker compose down --remove-orphans
+
+        # Step 2: Remove volumes (with error handling)
+        echo "🗑️ Removing Docker volumes..."
+        if docker compose down -v; then
+            echo "✅ Docker volumes removed successfully"
+        else
+            echo "⚠️  Some volumes may still be in use, trying to remove them individually..."
+            # Try to remove specific volumes
+            docker volume rm "gohst_gohst-postgres-data" 2>/dev/null && echo "✅ Postgres volume removed" || echo "ℹ️  Postgres volume not found or already removed"
+        fi
+
+        "$DOCKER_SQL_CLEAR"
+
+        # Step 3: Stop Gohst server
+        echo "💨 Stopping Gohst server..."
+
+        # Step 4: Stop Vite if running
+        if [ -f "$VITE_PID_FILE" ]; then
+            echo "🛑 Stopping Vite..."
+            kill $(cat "$VITE_PID_FILE") && rm "$VITE_PID_FILE"
+            echo "✅ Vite stopped."
+        else
+            echo "ℹ️  No Vite process found."
+        fi
+
+        # Step 5: Remove node_modules
+        if [ -d "$ROOT_DIR/node_modules" ]; then
+            echo "🗑 Removing node_modules directory..."
+            rm -rf "$ROOT_DIR/node_modules"
+            echo "✅ node_modules removed."
+        else
+            echo "ℹ️  No node_modules directory found."
+        fi
+
+        # Step 6: Make sure the gohst server is down
+        cd "$ROOT_DIR" || exit
+        exec "$GOHST_SERVER" "stop"
+
+        # Step 7: tmp directory cleanup
+
+        echo "✅ Dev environment is destroyed!"
+        ;;
+    dev)
+        echo ""
+        echo "🚀 Starting development environment..."
+
+        # Step 1: Bring up Docker
+        echo "🐳 Bringing up Docker containers..."
+        docker compose up -d
+
+        # Start Cite
+        "$VITE_PROCESS" "start"
+
+        # Step 4: Wait for Postrgres to be ready
+        #wait_for_postrgres
+        wait_for_postgres
+
+        # Step 5: Start GOHST Server for live-reloading Go server
+        cd "$ROOT_DIR" || exit
+        "$GOHST_SERVER" "start"
+
+        # After killing signal: stop gohst stop Vite, stop Docker
+        echo "🛑 Stopping Gohst server"
+        "$GOHST_SERVER" "stop"
+
+        echo "🛑 Stopping Vite"
+        "$VITE_PROCESS" "stop"
+
+        echo "🛑 Stopping Docker"
+        docker compose stop
+        echo "🛑 Dev environment manually halted!"
+        echo ""
+        ;;
+
+     dev:remote)
+        echo ""
+        echo "🚀 Starting development environment (remote DB, no Docker)..."
+
+        # Start Vite
+        "$VITE_PROCESS" "start"
+
+        # Start GOHST Server for live-reloading Go server
+        cd "$ROOT_DIR" || exit
+        "$GOHST_SERVER" "start"
+
+        # After killing signal: stop gohst, stop Vite (no Docker to stop)
+        echo "🛑 Stopping Gohst server"
+        "$GOHST_SERVER" "stop"
+
+        echo "🛑 Stopping Vite"
+        "$VITE_PROCESS" "stop"
+
+        echo "🛑 Dev environment (remote) manually halted!"
+        echo ""
+        ;;
+
+     dev:down)
+        echo ""
+        echo "🛑 Stopping development environment..."
+
+        # Step 1: Bring down Docker
+        echo "🐳 Bringing down Docker containers..."
+        docker compose stop
+
+         # Step2: Stop Vite if running
+        if [ -f "$VITE_PID_FILE" ]; then
+            echo "🛑 Stopping Vite..."
+            kill $(cat "$VITE_PID_FILE") && rm "$VITE_PID_FILE"
+            echo "✅ Vite stopped."
+        else
+            echo "ℹ️  No Vite process found."
+        fi
+
+        # Step 3: Start Air for live-reloading Go server
+        echo -e "💨 Stopping Gohst Server..."
+        cd "$ROOT_DIR" || exit
+        "$GOHST_SERVER" "stop"
+        docker compose stop
+        echo "🛑 Dev environment is down!"
+        echo ""
+        ;;
+    storage:link)
+        "$STORAGE_MGR" "link"
+        ;;
+    migrate:run)
+        echo "🔄 Running database migrations..."
+        go run cmd/migrate/main.go run
+        ;;
+    migrate:status)
+        echo "📊 Checking migration status..."
+        go run cmd/migrate/main.go status
+        ;;
+    migrate:rollback)
+        echo "⏪ Rolling back last migration batch..."
+        go run cmd/migrate/main.go rollback
+        ;;
+    migrate:create)
+        if [ -z "$2" ]; then
+            echo "❌ Migration name is required"
+            echo "Usage: ./gohst migrate:create <migration_name>"
+            exit 1
+        fi
+        echo "📝 Creating new migration: $2"
+        go run cmd/migrate/main.go create "$2"
+        ;;
+    migrate:seed)
+        echo "🌱 Running database seeds..."
+        go run cmd/migrate/main.go seed
+        ;;
+    migrate:seed:status)
+        echo "📊 Checking seed status..."
+        go run cmd/migrate/main.go seed:status
+        ;;
+    migrate:seed:fresh)
+        echo "🔄 Refreshing seeds..."
+        go run cmd/migrate/main.go seed:fresh
+        ;;
+    migrate:seed:rollback)
+        echo "⏪ Rolling back last seed batch..."
+        go run cmd/migrate/main.go seed:rollback
+        ;;
+    migrate:full)
+        echo "🚀 Running full database setup (migrations + seeds)..."
+        go run cmd/migrate/main.go full
+        ;;
+    migrate:fresh)
+        echo "🔄 Refreshing database (drop all tables + migrate)..."
+        go run cmd/migrate/main.go fresh
+        ;;
+    migrate:fresh:full)
+        echo "🔄 Refreshing database and seeding (drop all + migrate + seed)..."
+        go run cmd/migrate/main.go fresh:full
+        ;;
+    migrate:seed:create)
+        if [ -z "$2" ]; then
+            echo "❌ Seed name is required"
+            echo "Usage: ./gohst migrate:seed:create <seed_name>"
+            exit 1
+        fi
+        echo "📝 Creating new seed: $2"
+        go run cmd/migrate/main.go seed:create "$2"
+        ;;
+    *)
+        echo ""
+        echo -e "====++++====++++====++++====++++====++++====++++====++++====\n"
+        echo -e "      👻👻👻 Usage: gohst <command>:[arguments] 👻👻👻      \n"
+        echo -e "====++++====++++====++++====++++====++++====++++====++++====\n"
+        echo "Available commands:"
+        echo ""
+        echo "  destroy               - Destroy the development environment including docker, sql files: npm, docker, vite, gohst"
+        echo "  build                 - Build the development environment with dockersql files: npm, docker, vite, gohst"
+        echo "  dev                   - Bring up the development environment: npm, docker, vite, gohst"
+        echo "  dev:remote            - Start dev without Docker (connects to remote DB from .env)"
+        echo "  dev:down              - Bring down the development environment: npm, docker, vite, gohst"
+        echo "  env:init              - Generate .env from .env.example, stripping comments and filling project template tokens"
+        echo "                           Add --force to overwrite an existing .env"
+        echo "  server:start          - Start the air application server"
+        echo "  server:stop           - Stop the ghost server"
+        echo "  docker:sql:build      - Set up database migrations & seeds for docker"
+        echo "  docker:sql:clear      - Delete migrations & seeds for docker"
+        echo "  docker:rebuild        - Rebuild docker"
+        echo "  migrate:run           - Run all pending migrations"
+        echo "  migrate:status        - Show migration status"
+        echo "  migrate:rollback      - Rollback the last batch of migrations"
+        echo "  migrate:create        - Create a new migration file"
+        echo "  migrate:seed          - Run all pending seeds"
+        echo "  migrate:seed:status   - Show seed status"
+        echo "  migrate:seed:fresh    - Clear all seed records and re-run all seeds"
+        echo "  migrate:seed:rollback - Rollback the last batch of seeds"
+        echo "  migrate:seed:create   - Create a new seed file"
+        echo "  migrate:full          - Run migrations and seeds together"
+        echo "  migrate:fresh         - Drop all tables and re-run all migrations"
+        echo "  migrate:fresh:full    - Drop all tables, re-run migrations, and run seeds"
+        echo "  storage:link          - Link assets to the static directory"
+        echo ""
+        exit 1
+        ;;
+esac

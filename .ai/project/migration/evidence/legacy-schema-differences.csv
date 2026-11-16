@@ -1,0 +1,75 @@
+table,column,doa_type_nullable,idon_type_nullable,status
+apis,clientId,varchar(50) / NO,int / NO,requires_mapping
+billboard,apparatixUnitId,varchar(64) / YES,int / YES,requires_mapping
+billboard,notificationEmails,varchar(255) / NO,varchar(255) / YES,requires_mapping
+billboard,permUntilDate,date / YES,date / NO,requires_mapping
+billboard,savedAskingPrice,"decimal(8,2) / YES","decimal(6,2) / YES",requires_mapping
+billboard,savedBulletinCost,"decimal(8,2) / YES","decimal(6,2) / YES",requires_mapping
+billboard,savedForcedProduction,int / YES,int / NO,requires_mapping
+billboard,savedInstallationCost,"decimal(8,2) / YES","decimal(6,2) / YES",requires_mapping
+billboard,savedProductionCost,"decimal(8,2) / YES","decimal(6,2) / YES",requires_mapping
+billboard_pop,clientSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+billboard_pop,vendorSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+billboard_tab_data,reach3Plus,int / YES,ABSENT,requires_mapping
+billboard_tab_data,reach3PlusPer,"decimal(10,8) / YES",ABSENT,requires_mapping
+company,accessToken,varchar(64) / YES,varchar(64) / NO,requires_mapping
+company,billingPreference,"enum('STANDARD','ONE_INVOICE_PER_UNIT') / NO","enum('STANDARD','ONE_INVOICE_PER_UNIT') / YES",requires_mapping
+company,isActive,tinyint(1) / YES,ABSENT,requires_mapping
+flight_date,periods,"decimal(6,4) / YES","decimal(4,2) / YES",requires_mapping
+insertion_order,vendorBillingProfileId,int / YES,ABSENT,requires_mapping
+lu_imageissues,content,varchar(64) / NO,varchar(32) / NO,requires_mapping
+lu_spreadsheet_order,display,varchar(36) / NO,varchar(32) / NO,requires_mapping
+proposal,agencyBillboardIdDisplayFormat,"enum('both','id','unitNumber') / NO",ABSENT,requires_mapping
+proposal,quickbooksInvoiceNumber,varchar(512) / YES,varchar(25) / YES,requires_mapping
+proposal_billboard,aiRunId,int / YES,ABSENT,requires_mapping
+proposal_billboard,clientPreviousPurchased,int / YES,ABSENT,requires_mapping
+proposal_billboard,creativeDueToPrinter,date / YES,ABSENT,requires_mapping
+proposal_billboard,creativeDueToVendor,date / YES,ABSENT,requires_mapping
+proposal_billboard,isIlluminated,int / YES,ABSENT,requires_mapping
+proposal_billboard_details,latitude,"decimal(10,7) / YES",ABSENT,requires_mapping
+proposal_billboard_details,longitude,"decimal(10,7) / YES",ABSENT,requires_mapping
+proposal_pop,installationDate,date / YES,ABSENT,requires_mapping
+proposal_spreadsheet,adLength_loopLength,int / NO,ABSENT,requires_mapping
+proposal_spreadsheet,apexSavings,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,assetRequired,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,benchmarkCPM,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,benchmarkCycleCost,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,benchmarkTotalCost,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,cbsaId,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,closestLocationAndDistance,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,closestLocationWAddress,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,creativeDueToPrinter,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,creativeDueToVendor,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,doaColumn,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,impressionsSource,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,latitude_longitude,int / NO,ABSENT,requires_mapping
+proposal_spreadsheet,locationsInRange,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,shipTo_city,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,shipTo_locationName,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,shipTo_stateAbbreviation,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,shipTo_street,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,shipTo_zip,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,specSheet,int / YES,ABSENT,requires_mapping
+proposal_spreadsheet,spots,int / NO,ABSENT,requires_mapping
+quickbooks_export,billErrors,text / YES,ABSENT,requires_mapping
+quickbooks_export,billRequestPayload,json / YES,ABSENT,requires_mapping
+quickbooks_export,billResponsePayload,json / YES,ABSENT,requires_mapping
+quickbooks_export,exportedItems,json / YES,ABSENT,requires_mapping
+quickbooks_export,invoiceErrors,text / YES,ABSENT,requires_mapping
+quickbooks_export,invoiceRequestPayload,json / YES,ABSENT,requires_mapping
+quickbooks_export,invoiceResponsePayload,json / YES,ABSENT,requires_mapping
+quickbooks_export,proposalId,int / YES,ABSENT,requires_mapping
+tab_demo_category,segmentId,int / YES,ABSENT,requires_mapping
+users,receivePopEmailNotifications,tinyint(1) / NO,ABSENT,requires_mapping
+v_billingPerDiem,clientSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+v_billingPerDiem,totalPeriods,"decimal(6,4) / YES","decimal(4,2) / YES",requires_mapping
+v_billingPerDiem,vendorSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+v_billingPerDiem_hold_and_job,clientSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+v_billingPerDiem_hold_and_job,totalPeriods,"decimal(6,4) / YES","decimal(4,2) / YES",requires_mapping
+v_billingPerDiem_hold_and_job,vendorSpots,"decimal(8,4) / YES","decimal(8,2) / YES",requires_mapping
+v_working_proposal_billing,clientCurrentlyDue,"decimal(36,6) / YES","decimal(34,4) / YES",requires_mapping
+v_working_proposal_billing,clientRate,"decimal(26,6) / YES","decimal(24,4) / YES",requires_mapping
+v_working_proposal_billing,periods,"decimal(16,4) / YES","decimal(14,2) / YES",requires_mapping
+v_working_proposal_billing,totalPeriods,"decimal(6,4) / YES","decimal(4,2) / YES",requires_mapping
+v_working_proposal_billing,vendorCurrentlyDue,"decimal(36,6) / YES","decimal(34,4) / YES",requires_mapping
+v_working_proposal_billing,vendorQuote,"decimal(26,6) / YES","decimal(24,4) / YES",requires_mapping
