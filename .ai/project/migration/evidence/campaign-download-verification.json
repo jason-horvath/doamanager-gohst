@@ -1,0 +1,18 @@
+{
+  "go_suite": true,
+  "go_vet": true,
+  "race_services_storage_downloads": true,
+  "typescript_and_vite_build": true,
+  "disposable_source_command_browser_harness": true,
+  "pdf_content_and_page_checks": true,
+  "pdf_png_visual_review": true,
+  "desktop_and_mobile_review": true,
+  "main_preview_read_only_check": {
+    "markets": 5,
+    "assigned_photos": 6,
+    "jobs": 0
+  },
+  "private_pdf_vite_request_status": 403,
+  "background_go_ready": true,
+  "background_vite_ready": true
+}
