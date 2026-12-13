@@ -1,0 +1,16 @@
+{
+  "cancel_retry_expired_lease": true,
+  "idempotency_and_concurrency": true,
+  "immutable_snapshot_artifact_and_download_integrity": true,
+  "map_entries": 7,
+  "pdf_bytes": 473491,
+  "revocation_cross_campaign_vendor_denials": true,
+  "selected_occurrences": 6,
+  "sha256": "fc035b8a72cde60106bcea06cc211cfb3376ef79134dd361fa09e68dee3e9237",
+  "source_campaign": 29624,
+  "source_order_and_identifiers_match": true,
+  "source_warnings": 10,
+  "street_map_provider": "not configured; coordinate layout draft reviewed",
+  "unresolved_entries_kept_visible": 1,
+  "verified_at": "2026-12-13T00:20:12.718509Z"
+}
