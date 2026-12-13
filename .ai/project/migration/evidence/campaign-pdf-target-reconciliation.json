@@ -1,0 +1,9 @@
+{
+  "source_campaign": 28536,
+  "mode": "read-only main preview versus read-only original PHP calculation before any PDF/file/provider work",
+  "target_count": 7,
+  "map_boards": 5,
+  "target_ids_match": true,
+  "closest_and_radius_counts_match": true,
+  "source_mile_coefficient_preserved": true
+}
