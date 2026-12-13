@@ -8,17 +8,16 @@ package pages
 import "github.com/a-h/templ"
 import templruntime "github.com/a-h/templ/runtime"
 
-import "gohst/internal/render"
+import (
+	"gohst/internal/render"
+	"gohst/views/components"
+)
 
-// IndexPage returns a Page for the home/index view.
 func IndexPage() render.Page {
-	return render.Page{
-		Title:   "Gohst - The Go Web Framework",
-		Content: indexContent(),
-	}
+	return render.Page{Title: "DOA Manager · Digital Outdoor Advertising", Content: indexContent()}
 }
 
-func svgIcon(name string, classes string) templ.Component {
+func indexContent() templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -39,105 +38,23 @@ func svgIcon(name string, classes string) templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templ.Raw(string(render.Icon(name, classes))).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"mx-auto max-w-7xl px-6 py-14 lg:px-12 lg:py-20\"><section class=\"grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16\"><div><p class=\"mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700\"><span class=\"h-px w-8 bg-brand-600\" aria-hidden=\"true\"></span>Your out-of-home workspace</p><h1 class=\"max-w-xl text-5xl font-semibold leading-[1.08] tracking-[-0.04em] text-slate-950 sm:text-6xl lg:text-7xl\">Big ideas.<br>Every detail.<br><span class=\"text-brand-600\">All together.</span></h1><p class=\"mt-7 max-w-md text-lg leading-8 text-slate-500\">A single place to plan campaigns and coordinate the people, inventory, and documents behind them.</p><div class=\"mt-9 flex flex-wrap items-center gap-6\"><a href=\"/dashboard\" class=\"inline-flex items-center gap-4 rounded-lg bg-brand-950 px-6 py-3.5 text-sm font-semibold text-white hover:bg-brand-700\">Open your workspace <span aria-hidden=\"true\">→</span></a> <a href=\"#workspace\" class=\"text-sm font-medium text-slate-600 underline decoration-slate-300 underline-offset-4 hover:text-brand-700\">Explore the workspace</a></div><p class=\"mt-5 text-xs text-slate-400\">Sign in with your DOA Manager account to continue.</p></div><div class=\"relative overflow-hidden rounded-2xl bg-brand-950 px-8 py-10 text-white shadow-xl shadow-slate-900/10 sm:px-10 sm:py-12\"><div class=\"flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-6 text-xs tracking-wider text-slate-300\"><span>DOA MANAGER</span><span>OUT-OF-HOME, CONNECTED</span></div><p class=\"mt-12 text-5xl font-medium leading-[1.1] tracking-tight sm:text-6xl\">From the<br>first idea<br>to out there.</p><div class=\"mt-12 space-y-4 text-sm\"><div class=\"flex items-center gap-4 border-t border-white/15 pt-4\"><span class=\"text-sky-300\">01</span><span>Plan with perspective</span></div><div class=\"flex items-center gap-4 border-t border-white/15 pt-4\"><span class=\"text-sky-300\">02</span><span>Keep everyone connected</span></div><div class=\"flex items-center gap-4 border-t border-white/15 pt-4\"><span class=\"text-sky-300\">03</span><span>Bring every detail together</span></div></div><div class=\"absolute bottom-0 right-8 flex gap-2\" aria-hidden=\"true\"><span class=\"h-7 w-1.5 bg-red-500\"></span><span class=\"h-12 w-1.5 bg-sky-500\"></span><span class=\"h-9 w-1.5 bg-green-500\"></span></div></div></section><section id=\"workspace\" aria-labelledby=\"workspace-title\" class=\"mt-20 pb-4 lg:mt-24\"><div class=\"mb-8 flex flex-wrap items-end justify-between gap-3\"><h2 id=\"workspace-title\" class=\"text-2xl font-semibold tracking-tight text-slate-900\">One workspace. A clearer picture.</h2><p class=\"text-sm text-slate-500\">Built around the way your team works.</p></div><div class=\"grid gap-8 md:grid-cols-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		return nil
-	})
-}
-
-func indexContent() templ.Component {
-	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
-		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
-		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
-			return templ_7745c5c3_CtxErr
-		}
-		templ_7745c5c3_Buffer, templ_7745c5c3_IsBuffer := templruntime.GetBuffer(templ_7745c5c3_W)
-		if !templ_7745c5c3_IsBuffer {
-			defer func() {
-				templ_7745c5c3_BufErr := templruntime.ReleaseBuffer(templ_7745c5c3_Buffer)
-				if templ_7745c5c3_Err == nil {
-					templ_7745c5c3_Err = templ_7745c5c3_BufErr
-				}
-			}()
-		}
-		ctx = templ.InitializeContext(ctx)
-		templ_7745c5c3_Var2 := templ.GetChildren(ctx)
-		if templ_7745c5c3_Var2 == nil {
-			templ_7745c5c3_Var2 = templ.NopComponent
-		}
-		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"mx-auto max-w-7xl\"><!-- Hero Section --><div class=\"relative overflow-hidden shadow-2xl rounded-xl bg-gradient-to-br from-sky-800 to-blue-900\"><div class=\"absolute inset-0 bg-[url('/static/images/grid-pattern.svg')] opacity-20\"></div><div class=\"relative px-8 py-16 text-center\"><img src=\"")
+		templ_7745c5c3_Err = components.Feature("01 / PLANNING", "The campaign, in context", "Keep campaign goals, inventory choices, and flight details in view.").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		var templ_7745c5c3_Var3 string
-		templ_7745c5c3_Var3, templ_7745c5c3_Err = templ.JoinStringErrs(render.AppURL() + "/static/images/logo-transparent.png")
-		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `views/pages/index.templ`, Line: 23, Col: 70}
-		}
-		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var3))
+		templ_7745c5c3_Err = components.Feature("02 / COLLABORATION", "People on the same page", "Bring your team and vendor conversations around the work that matters.").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "\" alt=\"Gohst\" class=\"mx-auto mb-6 w-100\"><p class=\"max-w-2xl mx-auto text-xl text-sky-100\">A lightweight Go web application starter kit with modern frontend capabilities and built-in developer tools.</p></div></div><!-- Features Section --><div class=\"mt-16\"><h2 class=\"mb-12 text-3xl font-bold text-center\">Core Features</h2><div class=\"grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3\"><!-- Feature 1 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
+		templ_7745c5c3_Err = components.Feature("03 / COORDINATION", "The details that deliver", "Connect the documents, creative, and evidence behind each campaign.").Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = svgIcon("fire-solid", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 3, "</div><h3 class=\"mb-2 text-xl font-semibold\">Hot-Reloading</h3><p class=\"text-gray-300\">Enjoy seamless development with automatic Gohst server restarts on code changes.</p></div><!-- Feature 2 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("code-bracket-solid", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 4, "</div><h3 class=\"mb-2 text-xl font-semibold\">Modern Frontend</h3><p class=\"text-gray-300\">Built-in Vite, Tailwind CSS, Alpine.js, and TypeScript for a responsive and interactive UI.</p></div><!-- Feature 3 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("circle-stack-outline", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "</div><h3 class=\"mb-2 text-xl font-semibold\">Database Ready</h3><p class=\"text-gray-300\">Containerized Postgres database with migrations and seeding capability for fast setup.</p></div><!-- Feature 4 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("key-solid", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "</div><h3 class=\"mb-2 text-xl font-semibold\">Secure Sessions</h3><p class=\"text-gray-300\">Built-in session manager support for file-based or Redis storage systems with CSRF tokens.</p></div><!-- Feature 5 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("puzzle-piece-solid", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 7, "</div><h3 class=\"mb-2 text-xl font-semibold\">Templ Components</h3><p class=\"text-gray-300\">Flexible templ components with layouts, partials, and type-safe component-based architecture.</p></div><!-- Feature 6 --><div class=\"p-6 transition-all border rounded-lg bg-sky-900/30 border-sky-700/50 hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-900/20\"><div class=\"flex items-center justify-center w-12 h-12 mb-4 rounded-full bg-sky-800\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("computer-desktop-solid", "w-6 h-6 text-sky-200").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 8, "</div><h3 class=\"mb-2 text-xl font-semibold\">CLI Tools</h3><p class=\"text-gray-300\">Integrated command-line interface for managing your development workflow with ease.</p></div></div></div><!-- Architecture Section --><div class=\"px-6 py-12 mt-20 border rounded-xl bg-gradient-to-r from-sky-800/40 to-blue-900/40 border-sky-800/50\"><h2 class=\"mb-8 text-3xl font-bold text-center\">Clean Architecture</h2><div class=\"flex flex-col gap-8 md:flex-row\"><div class=\"flex-1\"><h3 class=\"pb-2 mb-4 border-b border-sky-700\">Backend Structure</h3><ul class=\"space-y-2 text-gray-300\"><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 rounded-full bg-sky-400\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">cmd/</code> - Application entrypoints</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 rounded-full bg-sky-400\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">internal/</code> - Core framework logic</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 rounded-full bg-sky-400\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">database/</code> - Migrations and seeds</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 rounded-full bg-sky-400\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">routes/</code> - URL and endpoint handling</span></li></ul></div><div class=\"flex-1\"><h3 class=\"pb-2 mb-4 border-b border-sky-700\">Frontend Structure</h3><ul class=\"space-y-2 text-gray-300\"><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 bg-indigo-400 rounded-full\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">views/</code> - Templ components</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 bg-indigo-400 rounded-full\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">assets/</code> - CSS, JS, and images</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 bg-indigo-400 rounded-full\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">static/</code> - Compiled assets</span></li><li class=\"flex items-center\"><span class=\"inline-block w-3 h-3 mr-2 bg-indigo-400 rounded-full\"></span> <span><code class=\"px-1 rounded bg-sky-900/50\">vite.config.js</code> - Build configuration</span></li></ul></div></div></div><!-- Getting Started --><div class=\"mt-16\"><h2 class=\"mb-8 text-3xl font-bold text-center\">Get Started in Seconds</h2><div class=\"p-6 mb-8 border rounded-lg bg-sky-950/60 border-sky-900\"><div class=\"space-y-4 font-mono text-sm\"><div class=\"flex items-center\"><span class=\"mr-2 text-sky-500\">$</span> <code class=\"text-gray-300\">git clone https://github.com/Larzilla-Labs/gohst.git</code></div><div class=\"flex items-center\"><span class=\"mr-2 text-sky-500\">$</span> <code class=\"text-gray-300\">cd gohst</code></div><div class=\"flex items-center\"><span class=\"mr-2 text-sky-500\">$</span> <code class=\"text-gray-300\">cp .env.example .env</code></div><div class=\"flex items-center\"><span class=\"mr-2 text-sky-500\">$</span> <code class=\"text-gray-300\">./gohst build</code></div></div></div><div class=\"text-center\"><a href=\"https://github.com/Larzilla-Labs/gohst\" class=\"inline-flex items-center gap-2 px-6 py-3 font-medium text-white transition-colors rounded-lg bg-sky-700 hover:bg-sky-600\" target=\"_blank\" rel=\"noopener noreferrer\">")
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = svgIcon("github-solid", "w-8 h-8").Render(ctx, templ_7745c5c3_Buffer)
-		if templ_7745c5c3_Err != nil {
-			return templ_7745c5c3_Err
-		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 9, "View on GitHub</a></div></div><!-- Contact --><div class=\"pb-10 mt-20 text-center\"><p class=\"mb-1 text-sky-300\">Created and maintained by</p><h3 class=\"mb-2 text-2xl font-bold text-white\">Jason Horvath</h3><a href=\"mailto:jason.horvath@larzilla.com\" class=\"text-sky-400 hover:text-sky-300\">jason.horvath@larzilla.com</a></div></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "</div></section></div>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
