@@ -36,7 +36,7 @@ func CheckBoxInput(v ft.CheckBox) templ.Component {
 			return templ_7745c5c3_Err
 		}
 		for _, opt := range v.Options {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<label class=\"flex items-center gap-2 cursor-pointer\"><input class=\"w-4 h-4 rounded border-gray-300 text-sky-600 focus:ring-sky-500 dark:border-gray-600 dark:bg-gray-800\"")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 2, "<label class=\"flex items-center gap-2 cursor-pointer\"><input class=\"w-4 h-4 rounded border-slate-300 bg-white text-brand-600 focus:ring-brand-600\"")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
