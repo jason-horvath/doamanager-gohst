@@ -1,0 +1,38 @@
+{
+  "source_revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_files": {
+    "summaryProposal_gridWizard.php": "9ff79cc18df7915a94937792c8524b4277ac4f275ae4a229e93da4629b1a6645",
+    "grid_wizard.php": "20a8117eb77df4a2a9050ceeb9f5e7a841ce912fcf2a61bddaea79e9c4439397",
+    "js/grid_wizard.js": "0b4fb59c3cd85534febed26459ad243e1d5ebe437ae258df5aa7e020d1fcde95",
+    "api/grid_wizard.php": "b1c0e2c6f6660afa11a5db404f2e6e7ae97461d5540220cd74be226e18bc8a60",
+    "core/GridWizard/GridWizardService.php": "427a2759420e9d6537a8ff51fd2cc11814286558cfa44cea5b1c0527e588522a",
+    "core/GridWizard/WorkbookReaderWriter.php": "5c4bd8eac67d841d6d31b958fd1acb1e1a106e53c660405356cb7f95ca4316d2",
+    "core/GridWizard/FieldRegistry.php": "b0a6348cf4369b0cb905a664a7449a7a7bad9b006daa93cf36432b08f5bbbe8b",
+    "core/GridWizard/MappingEngine.php": "73eb8717d9a40889a67ffe7128814b6274f970fdc574c0f75cb64a2508f5b343",
+    "core/GridWizard/ValueNormalizer.php": "11cd899ad8b2efa93e308a64800061b5b0392673e2fc141011bc1ba27e017ddc",
+    "core/GridWizard/ProposalSourceProvider.php": "2a0b3c39355eb5cf5bd4404f0c91f0fec565c7bb9be33aa86523e95b0871ab43",
+    "core/GridWizard/InventorySourceProvider.php": "c46cb36c9d7a17ad2ca17db95e64c95e645d7d02a601b7dc4d7923847c8207ef",
+    "core/GridWizard/GridWizardRepository.php": "d8cbe79b163d3738338ac05912d6f254bc1ebcc23ac4fda726ec09a11de3961b",
+    "core/GridWizard/GeminiMappingAdvisor.php": "5ddcffa46d32607499a2f40da8e42bc39989eb55a83c3c44fb019629e302aca5",
+    "includes/class/class.proposalSpreadsheet.php": "6ce2e75559005ceaab9aeb49ded7ab2e4daa49e7761b798916ae5cf8ca28b7f3",
+    "includes/class/class.proposalCustomField.php": "deb11234a84427797a20c824ffc8d823f200e732094a54643517d886184a9c89"
+  },
+  "canonical_fields": 108,
+  "normalization_cases": 2160,
+  "header_cases": 877,
+  "imported_counts": {
+    "grid_wizard_run": 33,
+    "grid_wizard_mapping_template": 2,
+    "grid_wizard_mapping_field": 54,
+    "grid_wizard_value_alias": 5,
+    "lu_advertisingtypeparent": 6,
+    "geopath_demo_category": 12242,
+    "billboard_tab_data": 78800,
+    "proposal_tab": 9124,
+    "lu_spreadsheet_order": 161,
+    "proposal_spreadsheet": 21185,
+    "proposalCustomFields": 16,
+    "location": 1359371
+  },
+  "total_imported_rows": 1480999
+}
