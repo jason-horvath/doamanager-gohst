@@ -55,10 +55,17 @@ Tailwind-only applies to application and new document styling. Existing signed P
 
 ## Export acceptance gates
 
-1. Every legacy layout/field/custom heading maps or has an explained exception, independently for DOA and IDON.
+1. Every DOA legacy layout/field/custom heading maps or has an explained exception. IDON remains on its existing production application and is outside this cutover.
 2. All dataset modes, expanded demographics, workbook mapping/alias flows and contract ordering have target services and fixture scenarios.
 3. Server totals agree across UI, API, XLSX and PDF; intentional corrections to old calculations are documented and reviewed.
 4. Representative PDFs are rendered and visually reviewed for clipping, blank pages, table breaks, legibility, maps/images and signatures. Extracted text alone is insufficient.
 5. Workbook verification compares actual structure/formulas/types/formats and calculated values, not binary equality of ZIP files or only header names.
 6. Upload parsing, job retries, duplicate requests, unavailable assets/converters, cancellation, artifact authorization and expiry have failure/recovery cases.
 7. Existing original signed/issued documents remain accessible and are never overwritten during migration.
+
+## Current Grid Wizard implementation
+
+The staff six-step Grid Wizard and audited Campaign Fields editor are implemented; [workflow, source parity, workbook verification and explicit gates](proposal-grid.md). XLSX/CSV/TSV output uses frozen reviewed data and private retained jobs. XLS/ODS source reads work; styled legacy destinations require the converter. The optional private mapping gateway is explicit and cannot approve its suggestions. Original export-byte transfer, PowerPoint and other presentation layouts remain separate acceptance items.
+
+
+Proposal photo ZIPs and market asset packages now have their own [business contract and verification](campaign-downloads.md). Campaign PDFs reuse the offline Chromium adapter. Production specification sheets use ReportLab vector drawing and flowing tables as an intentional document-renderer exception: it is an offline PDF adapter, with no second web CSS framework. The application UI remains Tailwind. Both adapters are replaceable application ports; no DOA logic moved into internal/.
