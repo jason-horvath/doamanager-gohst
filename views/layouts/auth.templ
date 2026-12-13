@@ -1,42 +1,34 @@
 package layouts
 
 import (
-	"gohst/internal/render"
-	"gohst/views/partials"
+ "gohst/internal/render"
+ "gohst/views/partials"
 )
 
 templ Auth(title string, meta *render.PageMeta) {
-	{{ m := resolvePageMeta(ctx, title, meta) }}
-	<!DOCTYPE html>
-	<html lang="en">
-		<head>
-			<meta charset="UTF-8"/>
-			<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-			<title>{ m.Title }</title>
-			<link rel="icon" type="image/x-icon" href={ render.AppURL() + "/static/images/favicon.ico" }/>
-			<meta name="robots" content="noindex, nofollow"/>
-			@templ.Raw(string(render.AssetsHead()))
-		</head>
-		<body class="text-white bg-zinc-700">
-			<main class="flex flex-col h-screen bg-gradient-to-b from-zinc-800 to-zinc-700">
-				<div class="flex flex-col items-center flex-1 md:flex-row">
-					<div class="flex items-center justify-center w-full py-6 md:w-1/2 md:py-0">
-						<a href={ render.AppURL() }>
-							<img
-								src={ render.AppURL() + "/static/images/logo-transparent.png" }
-								alt="Gohst"
-								class="w-1/2 h-auto mx-auto md:w-3/5"
-							/>
-						</a>
-					</div>
-					<div class="flex items-center justify-center w-full md:w-1/2">
-						{ children... }
-					</div>
-				</div>
-				<div class="mt-auto">
-					@partials.Footer()
-				</div>
-			</main>
-		</body>
-	</html>
+ <!DOCTYPE html>
+ <html lang="en">
+  <head>
+   <meta charset="UTF-8"/>
+   <meta name="viewport" content="width=device-width, initial-scale=1"/>
+   <title>{ title }</title>
+   <meta name="robots" content="noindex, nofollow"/>
+   <link rel="icon" type="image/x-icon" href="/brand/favicon.ico"/>
+   @templ.Raw(string(render.AssetsHead(ctx)))
+  </head>
+  <body class="min-h-screen bg-white">
+   <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-4">Skip to content</a>
+   @partials.Header()
+   <main id="main" class="mx-auto grid min-h-[calc(100vh-190px)] max-w-7xl items-center gap-12 px-6 py-14 lg:grid-cols-2 lg:gap-24 lg:px-12">
+    <section class="hidden max-w-md lg:block">
+     <p class="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-700">DOA Manager</p>
+     <h1 class="text-5xl font-semibold leading-[1.12] tracking-tight text-slate-950">Good campaigns.<br/>Great coordination.</h1>
+     <p class="mt-6 text-lg leading-8 text-slate-500">A focused workspace for the people and details behind your out-of-home campaigns.</p>
+     <div class="mt-12 flex gap-2" aria-hidden="true"><span class="h-1 w-10 bg-red-500"></span><span class="h-1 w-10 bg-brand-600"></span><span class="h-1 w-10 bg-green-500"></span></div>
+    </section>
+    <div class="mx-auto w-full max-w-md">{ children... }</div>
+   </main>
+   @partials.Footer()
+  </body>
+ </html>
 }
