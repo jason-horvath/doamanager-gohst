@@ -1,0 +1,12 @@
+{
+  "snapshot_id": 1,
+  "base_snapshot_id": 7,
+  "captured_at": "2026-12-09T13:44:44.198959Z",
+  "source_rows": 26990,
+  "canonical_rows": 26990,
+  "untouched_field_differences": 0,
+  "unresolved_vendors": 0,
+  "unresolved_campaigns": 0,
+  "native_rows": 0,
+  "corrected_source_rows": 0
+}
