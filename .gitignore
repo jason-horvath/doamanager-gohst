@@ -59,3 +59,15 @@ static/*
 
 # pgAdmin
 docker/pgadmin/servers.json
+
+# Private host-backed development services and backups
+.local/
+
+# Successful Go rebuild notification for the Vite refresh plugin.
+.gohst-reload
+
+# Python development helper caches
+__pycache__/
+
+# Generated PDF previews may contain private campaign data.
+output/
