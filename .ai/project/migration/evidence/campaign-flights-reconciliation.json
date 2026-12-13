@@ -1,0 +1,25 @@
+{
+  "base_snapshot_unchanged": true,
+  "bulk_rate_match_count": 5000,
+  "bulk_rate_match_local_ms": 9910,
+  "deletion_differences": 0,
+  "field_differences": 0,
+  "php_coverage_checked": true,
+  "php_period_cases": 1812,
+  "source_counts": {
+    "billboard_pop": 53772,
+    "conflicting_ads": 0,
+    "content_group": 78,
+    "creative": 35682,
+    "creative_dimensions": 0,
+    "data_connection": 0,
+    "dynamic_content": 0,
+    "flight_date": 35476,
+    "lu_alignment": 4,
+    "lu_dynamicContentType": 3,
+    "lu_font": 7,
+    "lu_overflow": 4,
+    "lu_periodtypes": 4
+  },
+  "workflow_tests_passed": true
+}
