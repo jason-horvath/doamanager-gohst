@@ -1,77 +1,92 @@
 #!/bin/bash
+set -eu
 SCRIPT_ROOT="$(cd "$(dirname "$0")" && pwd)"
 ROOT_DIR="$(cd "$SCRIPT_ROOT/../.." && pwd)"
 TMP_DIR="$ROOT_DIR/tmp"
 VITE_PID_FILE="$TMP_DIR/vite.pid"
+cd "$ROOT_DIR"
+mkdir -p "$TMP_DIR"
 
-# Load .env file if it exists
-if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs)
-fi
+# Match Vite's dotenv precedence without shell-evaluating configuration values.
+VITE_PORT="$(node --input-type=module -e 'import "dotenv/config"; console.log(process.env.VITE_PORT || "5173")')"
+VITE_ORIGIN="$(node --input-type=module -e 'import "dotenv/config"; console.log(process.env.VITE_ORIGIN || `http://localhost:${process.env.VITE_PORT || "5173"}`)')"
 
-start_refresh_server() {
-    echo "🌐 Starting WebSocket refresh server..."
-    nohup node -e "
-    const WebSocket = require('ws');
-    const wss = new WebSocket.Server({ port: $VITE_PORT });
-    setTimeout(() => {
-      wss.clients.forEach(client => client.send('reload'));
-      process.exit();
-    }, 2000);
-    " > /dev/null 2>&1 &
+owns_vite() {
+    local pid="$1" cwd command
+    [[ "$pid" =~ ^[0-9]+$ ]] || return 1
+    command="$(ps -p "$pid" -o command= 2>/dev/null)" || return 1
+    case "$command" in *vite*|*"npm run dev"*) ;; *) return 1 ;; esac
+    cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')"
+    [ "$cwd" = "$ROOT_DIR" ]
+}
+
+ready() {
+    curl --fail --silent --max-time 1 "$VITE_ORIGIN/@vite/client" > /dev/null
 }
 
 vite_start() {
-    # Step 4: Start Vite in the background
-    echo "🔥 Starting Vite in the background..."
-    cd "$ROOT_DIR" || exit 1
-    nohup npm run dev > tmp/vite.log 2>&1 &
-    echo $! > "$VITE_PID_FILE"
-    echo "✅ Vite started with PID $(cat "$VITE_PID_FILE")"
+    local pid attempt
+    # Adopt a surviving Vite listener for this checkout after a terminal restart.
+    pid="$(lsof -nP -tiTCP:"$VITE_PORT" -sTCP:LISTEN 2>/dev/null | head -n 1 || true)"
+    if [ -n "$pid" ]; then
+        if owns_vite "$pid" && ready; then
+            echo "$pid" > "$VITE_PID_FILE"
+            echo "✅ Vite already ready at $VITE_ORIGIN (PID: $pid)."
+            return 0
+        fi
+        echo "❌ Port $VITE_PORT is occupied or Vite is unreachable at $VITE_ORIGIN; see tmp/vite.log." >&2
+        return 1
+    fi
+    touch "$ROOT_DIR/.gohst-reload"
+    # Track the actual Node listener, not npm's parent, so stop leaves no orphan.
+    nohup node "$ROOT_DIR/node_modules/vite/bin/vite.js" < /dev/null > "$TMP_DIR/vite.log" 2>&1 &
+    pid=$!
+    echo "$pid" > "$VITE_PID_FILE"
+    for attempt in {1..100}; do
+        if ! kill -0 "$pid" 2>/dev/null; then
+            echo "❌ Vite exited during startup; see tmp/vite.log." >&2
+            rm -f "$VITE_PID_FILE"
+            return 1
+        fi
+        if ready; then
+            echo "✅ Vite ready at $VITE_ORIGIN (PID: $pid)."
+            return 0
+        fi
+        sleep 0.1
+    done
+    echo "❌ Vite did not become ready at $VITE_ORIGIN; see tmp/vite.log." >&2
+    vite_stop
+    return 1
 }
 
-vite_start_refresh() {
-    # Step 4: Start Vite in the background
-    start_refresh_server
-    echo "🔥 Starting Vite in the background..."
-    cd "$ROOT_DIR" || exit 1
-    nohup npm run dev > tmp/vite.log 2>&1 &
-    echo $! > "$VITE_PID_FILE"
-    echo "✅ Vite started with PID $(cat "$VITE_PID_FILE")"
+stop_tree() {
+    local pid="$1" child
+    for child in $(pgrep -P "$pid" 2>/dev/null || true); do
+        stop_tree "$child"
+    done
+    kill -TERM "$pid" 2>/dev/null || true
 }
 
 vite_stop() {
-    if [ -f "$VITE_PID_FILE" ]; then
-        VITE_PID=$(cat "$VITE_PID_FILE")
-
-        # Check if the process is actually running before killing
-        if ps -p "$VITE_PID" > /dev/null 2>&1; then
-            kill "$VITE_PID"
-            echo "🛑 Vite stopped (PID: $VITE_PID)."
-        else
-            echo "🛑 Vite process (PID: $VITE_PID) not found, may have already stopped."
-        fi
-
-        # Remove the PID file
-        rm "$VITE_PID_FILE"
-    else
-        echo "🛑 No Vite PID file found. Vite may not be running."
+    local pid="" attempt
+    [ ! -f "$VITE_PID_FILE" ] || pid="$(cat "$VITE_PID_FILE")"
+    if [ -z "$pid" ] || ! owns_vite "$pid"; then
+        pid="$(lsof -nP -tiTCP:"$VITE_PORT" -sTCP:LISTEN 2>/dev/null | head -n 1 || true)"
     fi
+    if [ -n "$pid" ] && owns_vite "$pid"; then
+        stop_tree "$pid"
+        for attempt in {1..30}; do
+            kill -0 "$pid" 2>/dev/null || break
+            sleep 0.1
+        done
+        if owns_vite "$pid"; then kill -KILL "$pid" 2>/dev/null || true; fi
+        echo "🛑 Stopped this project's Vite (PID: $pid)."
+    fi
+    rm -f "$VITE_PID_FILE"
 }
 
-
-case "$1" in
-    start)
-        vite_start
-        ;;
-    start:refresh)
-        vite_start_refresh
-        ;;
-    stop)
-        vite_stop
-        ;;
-    *)
-        echo "ℹ️  Usage: $0 {start|stop}"
-        exit 1
-        ;;
+case "${1:-}" in
+    start|start:refresh) vite_start ;;
+    stop) vite_stop ;;
+    *) echo "Usage: $0 {start|stop}"; exit 1 ;;
 esac
