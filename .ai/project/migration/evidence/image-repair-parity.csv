@@ -1,0 +1,32 @@
+action,source,target,status,evidence
+Proposal attention/banner and route,summary_proposal.php One Sheet Issues,Overview banner and Images / inventory issues link,implemented_workflow,scripts/verify_image_repair.py; image-repair-reconciliation.json
+Distinct source missing-image queue,Proposal::getMissingOneSheetImages,Missing-image queue and original unit ordering,implemented_workflow,Independent MySQL comparison for four campaigns
+Unavailable source files,Current image reference versus physical file,Separate missing/unavailable-file scope,implemented_workflow,Private file checks; explicit missing-file indicators
+Missing inventory report,getInventoryIncompleteBaseSqlConditions/getInventoryMissingData,"Missing-data view, issue labels, full CSV",implemented_workflow,Original PHP method executed offline; original matching units retained
+Queue navigation/resume,campaign_image_queue.js,"Previous, skip, local resume, refresh/retry, Save + next",implemented_workflow,scripts/verify_image_repair.py; image-repair-reconciliation.json; production browser Save + next
+Unsaved changes,canLeaveBillboardImageEditor,Explicit discard before navigation/source switch,implemented_workflow,Editor guard; successful saves clear dirty state
+Vendor/current source choice,ImageWorkflow::source,Vendor-first source selector and private downloads,implemented_workflow,Owner-scoped resolver; no arbitrary URL/document authorization
+Replacement file,Legacy board image intake,Shared dotted drag/drop area and local preview,implemented_workflow,Decoded JPEG/PNG limits; preview does not mutate inventory
+Crop and aspect choices,billboard_image_editor_modal.php crop controls,Rectangle and eleven aspect/center-crop choices,implemented_workflow,Browser recipe and exact saved result
+Blur boxes and lasso,Manual masks and confirmed regions,Rectangle/lasso blur,implemented_workflow,Separate suggested versus confirmed region records
+Clone stamp,Clone source/brush size/opacity,Clone source and brush controls,implemented_workflow,Ordered recipe and result retained
+Arrow annotations,Source arrows,Color/thickness and placement tool,implemented_workflow,Browser preview/export includes annotation
+Protected creative,Protect Ad,Selected protected region and server compositor,implemented_workflow,Local provider test verifies protected pixels unchanged
+Ad panels,AdPanelSelection,Four-corner panels and corner adjustment,implemented_workflow,Convex/noncrossing/bounds validation; maximum six
+Adjustments,Brightness/contrast/saturation/sharpness,Four adjustment controls,implemented_workflow,Browser rendering/export and retained recipe
+Undo/reset/clear/compare/download,Source manual toolbox,Equivalent manual editor actions,implemented_workflow,Browser compare and retained result checks
+Quality review,ImageWorkflow::insertReview,"Rating, usability, needs-edit, vehicle presence and fourteen flags",implemented_workflow,Review-only command and form restoration; immutable reviews
+Exact source/result retention,ImageWorkflow::saveEditedImage,"Starting-photo, prior-current and edited result versions",implemented_workflow,scripts/verify_image_repair.py; image-repair-reconciliation.json; exact original bytes and restoration
+Save side effects,saveDataUrlAsDocument,Document/link/current pointer/approval reset/output intent/activity,implemented_workflow,Original flags matched; transactional audit and receipt
+Specification corrections,proposal_inventoryMissingData.php Edit,Typed full specification form,implemented_workflow,"Lookup/numeric validation, revisions and indexed projection checks"
+Connected readers,Refresh Billboard outputs,Effective Media/PDF/Contracts/directory/market/RFP reads,implemented_workflow,Media/Flights/Contracts/PDF regression harnesses
+Retained source history,billboard_image_review/flag/ai_score/detection/edit,Independent history import and page evidence,implemented_workflow,740 complete original/lookup rows; immutable source payloads
+Private versions and restore,Source originals and edit history,Scoped retained downloads and append-only restore,implemented_workflow,scripts/verify_image_repair.py; image-repair-reconciliation.json; checksum checks and ownership
+Preview lifecycle,Provider edit then explicit save,"Durable preview jobs, receipt, status, cancellation and lease recovery",implemented_workflow,scripts/verify_image_repair.py; image-repair-reconciliation.json; cancellation cannot revive a job
+Python quality/render tools,ImageClient analyze/score/render,Configured signal adapter,implemented_workflow,Local HTTP contract tests; current image unchanged until save
+Gemini badge/remaster/sales tools,GeminiImageEditorClient,Configured image adapter and reviewed options,implemented_workflow,Input echo/refusal/empty result rejected; local fixtures
+Street View source,streetViewMeta/streetViewSnapshot,Near/Medium/Far captured views; heading/pitch/FOV,implemented_workflow,"Scoped canonical coordinates, panorama identity/date/attribution; local fixture"
+Source refresh conflicts,Original board evidence,Sparse overlay plus import drift gate,implemented_workflow,Source drift rejected; originals retained
+Atomic failures/security,Source multi-call mutation replaced,"Current staff account, CSRF, revisions, receipt and audit",implemented_workflow,"Race, stale, cross-campaign/vendor and rollback tests"
+Live provider/asset acceptance,Operational provider credentials and actual referenced files,Go deployment configuration and asset migration,configuration_and_asset_gate,No live paid request; missing original bytes remain an explicit gate
+POP proof edits and version restoration,popProofEnhance / PopImageHistory,Separate POP evidence workflow,pending_connected_workflow,Inventory repair does not expose arbitrary POP document IDs
