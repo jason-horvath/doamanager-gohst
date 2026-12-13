@@ -1,0 +1,254 @@
+[
+  {
+    "code": "proposal_intake_received",
+    "label": "Imported RFP received",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "proposal_intake_created",
+    "label": "DoMedia RFP created",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "proposal_intake_source_changed",
+    "label": "Imported RFP changed",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "proposal_intake_claimed",
+    "label": "Imported RFP assigned",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_intake_linked",
+    "label": "Imported RFP linked",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_intake_reviewed",
+    "label": "Imported RFP reviewed",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "billboard_image_bulk_approved",
+    "label": "Billboard images bulk approved",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "billboard_image_updated",
+    "label": "Billboard image updated",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "billboard_import_completed",
+    "label": "Billboard import completed",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "bulk_company_import_completed",
+    "label": "Company import completed",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "activity_shared",
+    "label": "Activity shared",
+    "category": "sales",
+    "configurable": false
+  },
+  {
+    "code": "company_agency_created",
+    "label": "Agency created",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "company_client_created",
+    "label": "Client created",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "company_vendor_created",
+    "label": "Vendor created",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "insertion_order_generated",
+    "label": "Insertion order generated",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "insertion_order_internal_signed",
+    "label": "Internal signed insertion order",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "insertion_order_vendor_signed",
+    "label": "Vendor signed insertion order",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "pop_processed",
+    "label": "POP processed",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "pop_uploaded",
+    "label": "POP uploaded",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "proposal_activity_completed",
+    "label": "Proposal activity completed",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_activity_scheduled",
+    "label": "Proposal activity scheduled",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_created",
+    "label": "Proposal created",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_document_attached",
+    "label": "Proposal document attached",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_pop_uploaded",
+    "label": "Proposal POP uploaded",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_updated",
+    "label": "Proposal updated",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "proposal_won",
+    "label": "Proposal won",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "rfp_response_coverage_complete",
+    "label": "RFP response coverage complete",
+    "category": "system",
+    "configurable": true
+  },
+  {
+    "code": "vendor_billboard_image_uploaded",
+    "label": "Vendor billboard image uploaded",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_custom_spec_sheet_uploaded",
+    "label": "Vendor custom spec sheet uploaded",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_document_uploaded",
+    "label": "Vendor document uploaded",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_apparatix_linked",
+    "label": "Vendor linked to Apparatix",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_hold_response_submitted",
+    "label": "Vendor hold response submitted",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_missing_inventory_completed",
+    "label": "Vendor completed missing inventory details",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_response_declined",
+    "label": "Vendor response declined",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "vendor_response_submitted",
+    "label": "Vendor response submitted",
+    "category": "vendor",
+    "configurable": true
+  },
+  {
+    "code": "company_updated",
+    "label": "Company updated",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "company_deleted",
+    "label": "Company deleted",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "company_restored",
+    "label": "Company restored",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "contact_updated",
+    "label": "Contact updated",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "contact_deleted",
+    "label": "Contact deleted",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "contact_restored",
+    "label": "Contact restored",
+    "category": "sales",
+    "configurable": true
+  },
+  {
+    "code": "campaign_brief_updated",
+    "label": "Campaign brief updated",
+    "category": "sales",
+    "configurable": true
+  }
+]
