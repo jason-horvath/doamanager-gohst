@@ -1,0 +1,1635 @@
+[
+    {
+        "name": "billboard_id",
+        "label": "Billboard ID",
+        "type": "integer",
+        "required": false,
+        "description": "Internal DOA billboard/face id. Vendor templates may call this inventory number, face id, or vendor inventory id.",
+        "aliases": [
+            "billboard id",
+            "doa unit #",
+            "doa unit",
+            "inventory number",
+            "vendor inventory id",
+            "face id",
+            "frame.mediaownerreference",
+            "unit id"
+        ]
+    },
+    {
+        "name": "iuid",
+        "label": "IUID",
+        "type": "text",
+        "required": false,
+        "description": "Internal unique inventory identifier when available.",
+        "aliases": [
+            "iuid",
+            "inventory unique id",
+            "internal unique id"
+        ]
+    },
+    {
+        "name": "unit_number",
+        "label": "Unit Number",
+        "type": "text",
+        "required": true,
+        "description": "Vendor-facing board/unit identifier. Often distinct from the DOA billboard id.",
+        "aliases": [
+            "unit",
+            "unit #",
+            "unit no",
+            "unit number",
+            "site / unit #",
+            "vendor unit #",
+            "vendor board nbr",
+            "board number",
+            "board #",
+            "structure",
+            "panel id",
+            "plant unit",
+            "location id"
+        ]
+    },
+    {
+        "name": "external_unique_unit_id",
+        "label": "External Unique Unit ID",
+        "type": "text",
+        "required": false,
+        "description": "Collision-safe unit identifier for exports to external agency/vendor systems. Combines vendor context with the unit number when plain unit numbers may overlap across vendors.",
+        "aliases": [
+            "external unique unit id",
+            "unique unit id",
+            "unique inventory id",
+            "external unique id",
+            "agency unit id",
+            "agency inventory id",
+            "external system unit id",
+            "vendor unit key",
+            "unique asset id"
+        ]
+    },
+    {
+        "name": "unit_collision_warning",
+        "label": "Unit Number Collision Warning",
+        "type": "text",
+        "required": false,
+        "description": "Warning that a plain unit number appears on multiple active faces/vendors and should not be exported as the only external unique key.",
+        "aliases": [
+            "unit collision warning",
+            "duplicate unit warning",
+            "collision warning",
+            "unit number collision",
+            "duplicate unit number"
+        ]
+    },
+    {
+        "name": "vendor",
+        "label": "Vendor",
+        "type": "text",
+        "required": false,
+        "description": "Actual media owner/vendor name, or an intentional override source such as DOA/Digital Outdoor Advertising when the export should show DOA as the media owner.",
+        "aliases": [
+            "vendor",
+            "media owner",
+            "media partner",
+            "partner",
+            "owner",
+            "plant",
+            "operator",
+            "company",
+            "supplier",
+            "doa",
+            "digital outdoor advertising",
+            "vendor override doa",
+            "vendor override digital outdoor advertising",
+            "media owner override doa",
+            "media owner override digital outdoor advertising",
+            "doa vendor override",
+            "digital outdoor advertising vendor override"
+        ]
+    },
+    {
+        "name": "market",
+        "label": "Market",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "market",
+            "dma",
+            "dma short",
+            "cbsa",
+            "market name"
+        ]
+    },
+    {
+        "name": "location",
+        "label": "Location",
+        "type": "text",
+        "required": false,
+        "description": "Human-readable media name, site name, intersection, or location description. This may be a name rather than a postal street address.",
+        "aliases": [
+            "location",
+            "location name",
+            "media name",
+            "site name",
+            "title",
+            "display label",
+            "location description",
+            "intersection",
+            "intersection name",
+            "street location",
+            "address/location",
+            "site location",
+            "frame location location",
+            "framelocation.location",
+            "full address"
+        ]
+    },
+    {
+        "name": "address",
+        "label": "Address",
+        "type": "text",
+        "required": false,
+        "description": "Postal/physical street address when stored separately from the media/location name.",
+        "aliases": [
+            "address",
+            "street address",
+            "street address 1",
+            "location address",
+            "physical address",
+            "site address",
+            "address line 1",
+            "roadline one",
+            "roadline two"
+        ]
+    },
+    {
+        "name": "full_address",
+        "label": "Full Address",
+        "type": "text",
+        "required": false,
+        "description": "Combined address, city, state, and ZIP. Use when a destination wants one complete physical address string.",
+        "aliases": [
+            "full address",
+            "complete address",
+            "formatted address",
+            "mailing address",
+            "physical location"
+        ]
+    },
+    {
+        "name": "city",
+        "label": "City",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "city",
+            "town",
+            "town name",
+            "municipality"
+        ]
+    },
+    {
+        "name": "state",
+        "label": "State",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "state",
+            "stateish",
+            "st",
+            "province"
+        ]
+    },
+    {
+        "name": "zip",
+        "label": "Zip",
+        "type": "zip",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "zip",
+            "zipcode",
+            "zip code",
+            "postal code",
+            "mail code"
+        ]
+    },
+    {
+        "name": "county",
+        "label": "County",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "county",
+            "parish"
+        ]
+    },
+    {
+        "name": "latitude",
+        "label": "Latitude",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "latitude",
+            "lat",
+            "y coordinate"
+        ]
+    },
+    {
+        "name": "longitude",
+        "label": "Longitude",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "longitude",
+            "long",
+            "lng",
+            "lon",
+            "x coordinate"
+        ]
+    },
+    {
+        "name": "direction_facing",
+        "label": "Direction Facing",
+        "type": "direction",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "direction",
+            "direction facing",
+            "facing",
+            "face",
+            "dir",
+            "orientation",
+            "face direction",
+            "face bearing degrees",
+            "frame.facingdirection",
+            "facing direction"
+        ]
+    },
+    {
+        "name": "read",
+        "label": "Read",
+        "type": "read",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "read",
+            "board read",
+            "bb read",
+            "approach",
+            "traffic read",
+            "hand read",
+            "lead read",
+            "rhr/lhr",
+            "cross street description"
+        ]
+    },
+    {
+        "name": "media_type",
+        "label": "Media Type",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "media type",
+            "type",
+            "format",
+            "product",
+            "product category",
+            "advertising type",
+            "ad medium",
+            "medium / format type",
+            "media format",
+            "vendor media format name",
+            "unit type",
+            "format.type"
+        ]
+    },
+    {
+        "name": "static_digital",
+        "label": "Static/Digital",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "static/digital",
+            "static or digital",
+            "digital",
+            "classic or digital",
+            "frame.type",
+            "unit type"
+        ]
+    },
+    {
+        "name": "dimensions",
+        "label": "Dimensions",
+        "type": "dimensions",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "dimensions",
+            "size",
+            "display size",
+            "panel size",
+            "face size",
+            "h x w",
+            "billboard hxw",
+            "billboard h x w",
+            "width x height",
+            "size (h x w)",
+            "size (wxh)"
+        ]
+    },
+    {
+        "name": "height",
+        "label": "Height",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "height",
+            "face height",
+            "face height feet",
+            "frame dimension height",
+            "framedimension.height"
+        ]
+    },
+    {
+        "name": "width",
+        "label": "Width",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "width",
+            "face width",
+            "face width feet",
+            "frame dimension width",
+            "framedimension.width"
+        ]
+    },
+    {
+        "name": "width_height_unit",
+        "label": "Width/Height Unit",
+        "type": "text",
+        "required": false,
+        "description": "Unit of measure for physical face width and height values.",
+        "aliases": [
+            "width/height unit",
+            "width height unit",
+            "width-height unit",
+            "dimension unit",
+            "dimensions unit",
+            "size unit",
+            "unit of measure",
+            "frame dimension unit"
+        ]
+    },
+    {
+        "name": "pixel_height",
+        "label": "Pixel Height",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "pixel height",
+            "ad height",
+            "art height pixels",
+            "file dimensions height",
+            "height (pixels)",
+            "frame dimension pixel height",
+            "framedimension.pixelheight"
+        ]
+    },
+    {
+        "name": "pixel_width",
+        "label": "Pixel Width",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "pixel width",
+            "ad width",
+            "art width pixels",
+            "file dimensions width",
+            "width (pixels)",
+            "frame dimension pixel width",
+            "framedimension.pixelwidth"
+        ]
+    },
+    {
+        "name": "file_resolution",
+        "label": "File Resolution",
+        "type": "text",
+        "required": false,
+        "description": "Digital file resolution or DPI value when stored separately from pixel dimensions.",
+        "aliases": [
+            "file resolution",
+            "file resolution dpi",
+            "file resolution (dpi)",
+            "dpi",
+            "file dpi"
+        ]
+    },
+    {
+        "name": "pixel_dimensions",
+        "label": "Pixel Size (H x W)",
+        "type": "text",
+        "required": false,
+        "description": "Digital file pixel dimensions, usually sourced from the Ad HxW campaign field.",
+        "aliases": [
+            "pixel size h x w",
+            "pixel size hxw",
+            "pixel size h w digital only",
+            "pixel size h x w digital only",
+            "ad hxw",
+            "ad h x w",
+            "pixel dimensions",
+            "file dimensions",
+            "file size h x w",
+            "resolution"
+        ]
+    },
+    {
+        "name": "file_dimension_unit",
+        "label": "File Dimensions Unit",
+        "type": "text",
+        "required": false,
+        "description": "Unit of measure for digital file dimensions, usually pixels.",
+        "aliases": [
+            "file dimensions unit",
+            "file dimension unit",
+            "file_dimensions_unit",
+            "pixel unit",
+            "ad dimension unit"
+        ]
+    },
+    {
+        "name": "impressions",
+        "label": "Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "impressions",
+            "weekly impressions",
+            "total impressions",
+            "imps",
+            "total imps",
+            "non audited impressions"
+        ]
+    },
+    {
+        "name": "four_week_impressions",
+        "label": "4-Week Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "Four-week impressions for a proposal billboard line. In proposal media sources, this prefers the proposal-selected demo, then Geopath 18+, then DEC times 28.",
+        "aliases": [
+            "4-week impressions",
+            "4 week impressions",
+            "four week impressions",
+            "4-week imps",
+            "4 week imps",
+            "four week imps",
+            "4-week dec imps",
+            "4 week dec imps",
+            "4-week dec imps if eoi n/a",
+            "4 week dec imps if eoi n/a",
+            "4-week dec impressions",
+            "4 week dec impressions",
+            "4-week dec impressions if eoi n/a",
+            "4 week dec impressions if eoi n/a",
+            "dec x28",
+            "dec 28",
+            "dec28",
+            "impressions per cycle",
+            "4-week impression estimate",
+            "4 week impression estimate"
+        ]
+    },
+    {
+        "name": "dec",
+        "label": "DEC",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "dec",
+            "daily effective circulation",
+            "daily traffic estimate",
+            "daily circulation",
+            "circulation"
+        ]
+    },
+    {
+        "name": "tab_impressions",
+        "label": "TAB/Geopath Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "tab",
+            "geopath",
+            "geopath impressions"
+        ]
+    },
+    {
+        "name": "geopath_18_weekly_impressions",
+        "label": "Geopath 18+ Weekly Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "Weekly A18+ Geopath impressions stored on the billboard.",
+        "aliases": [
+            "tab 18+",
+            "tab18plus",
+            "geopath 18+",
+            "geopath impressions per week",
+            "geopath weekly 18+ impressions",
+            "geopath 18+ weekly impressions",
+            "a18+ weekly impressions",
+            "a18 weekly impressions",
+            "a18+ / weekly impressions",
+            "weekly geopath impressions",
+            "geopath impressions weekly"
+        ]
+    },
+    {
+        "name": "geopath_18_four_week_impressions",
+        "label": "Geopath 18+ 4-Week Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "Four-week A18+ Geopath impressions, normally weekly A18+ impressions multiplied by four.",
+        "aliases": [
+            "geopath 18+ 4-week impressions",
+            "geopath 18+ 4 week impressions",
+            "geopath 18+ x4",
+            "geopath 18+ * 4",
+            "a18+ 4-week impressions",
+            "a18+ 4 week impressions",
+            "a18+ / 4-week impressions",
+            "a18+ / 4 week impressions",
+            "tab18plusx4",
+            "geopath total 18 impressions",
+            "total campaign imps",
+            "total campaign impressions"
+        ]
+    },
+    {
+        "name": "selected_geopath_demo",
+        "label": "Selected Geopath Demo",
+        "type": "text",
+        "required": false,
+        "description": "Name of the first proposal-selected Geopath demographic segment.",
+        "aliases": [
+            "selected geopath demo",
+            "selected demo",
+            "campaign demo",
+            "campaign demographic",
+            "geopath demo selected with campaign",
+            "geopath demographic selected with campaign"
+        ]
+    },
+    {
+        "name": "selected_demo_impressions",
+        "label": "Selected Demo Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "Impressions for the proposal-selected Geopath demographic, using the proposal range/ratings settings when available.",
+        "aliases": [
+            "selected demo impressions",
+            "selected geopath impressions",
+            "campaign demo impressions",
+            "geopath demo data selected with campaign",
+            "geopath demo impressions selected with campaign",
+            "demo impressions"
+        ]
+    },
+    {
+        "name": "selected_demo_four_week_impressions",
+        "label": "Selected Demo 4-Week Impressions",
+        "type": "integer",
+        "required": false,
+        "description": "Four-week impressions for the proposal-selected Geopath demographic, using the proposal range/ratings settings when available.",
+        "aliases": [
+            "selected demo 4-week impressions",
+            "selected demo 4 week impressions",
+            "selected geopath 4-week impressions",
+            "selected geopath 4 week impressions",
+            "campaign demo 4-week impressions",
+            "campaign demo 4 week impressions",
+            "geopath demo 4-week impressions selected with campaign",
+            "geopath demo 4 week impressions selected with campaign"
+        ]
+    },
+    {
+        "name": "geopath_id",
+        "label": "Geopath ID",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "geopath id",
+            "geopath panel id",
+            "geopathpanelid",
+            "geopath unique id",
+            "audit spot ref",
+            "external source id",
+            "external source id only if assets are geopath audited",
+            "tab id",
+            "tabid"
+        ]
+    },
+    {
+        "name": "rate",
+        "label": "Rate",
+        "type": "currency",
+        "required": false,
+        "description": "Generic media rate. In proposal media sources this is client-facing and mirrors Client Rate.",
+        "aliases": [
+            "rate",
+            "media rate",
+            "period cost",
+            "cost",
+            "net media"
+        ]
+    },
+    {
+        "name": "client_rate",
+        "label": "Client Rate",
+        "type": "currency",
+        "required": false,
+        "description": "Client-facing proposal media cost from proposal_billboard.clientRate, or generated from Rate Card using the proposal Client Rate Card % when no saved client rate exists.",
+        "aliases": [
+            "client rate",
+            "ad/client rate",
+            "client media cost",
+            "total media cost",
+            "media cost to client",
+            "client period rate",
+            "agency/client rate",
+            "4-week net negotiated rate",
+            "4 week net negotiated rate",
+            "net negotiated rate"
+        ]
+    },
+    {
+        "name": "client_rate_card_percent",
+        "label": "Client Rate Card %",
+        "type": "number",
+        "required": false,
+        "description": "Proposal markup percentage used to generate client-facing media rates from Rate Card values.",
+        "aliases": [
+            "client rate card %",
+            "client rate card percent",
+            "client rate percent",
+            "client rate markup",
+            "client markup percent",
+            "rate card percent",
+            "rate card markup",
+            "cr percent",
+            "cr%",
+            "cr pct"
+        ]
+    },
+    {
+        "name": "client_rate_card",
+        "label": "Client Rate Card",
+        "type": "currency",
+        "required": false,
+        "description": "Client-facing rate-card amount generated by applying the proposal Client Rate Card % to the negotiated client rate.",
+        "aliases": [
+            "client rate card",
+            "4-week net rate card",
+            "4 week net rate card",
+            "net rate card amount",
+            "marked up rate card"
+        ]
+    },
+    {
+        "name": "client_period_cost",
+        "label": "Client Period Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Assigned per-flight client period cost from billboard_pop when the board has flight-specific billing rows.",
+        "aliases": [
+            "client period cost",
+            "client period rate",
+            "flight client cost",
+            "flight client period cost",
+            "client cost per period",
+            "total media cost/cycle"
+        ]
+    },
+    {
+        "name": "rate_card",
+        "label": "Rate Card",
+        "type": "currency",
+        "required": false,
+        "description": "Rate-card or market-rate value, preferring proposal availability market rate before billboard rate fields.",
+        "aliases": [
+            "rate card",
+            "rate card per cycle",
+            "net rate card",
+            "net rate card 4 weeks",
+            "net rate card (4 weeks)",
+            "rack rate",
+            "market rate",
+            "published rate",
+            "rate card/cycle"
+        ]
+    },
+    {
+        "name": "four_week_rate",
+        "label": "Four Week Rate",
+        "type": "currency",
+        "required": false,
+        "description": "Four-week or monthly board/media asking rate. In OOH templates, a monthly board ask is usually equivalent to a four-week board rate unless the template definition says otherwise.",
+        "aliases": [
+            "four week rate",
+            "4 week rate",
+            "four-week rate",
+            "4-week rate",
+            "monthly rate",
+            "monthly board ask",
+            "monthly board rate",
+            "monthly media ask",
+            "monthly ask",
+            "board ask",
+            "four week board ask",
+            "4 week board ask"
+        ]
+    },
+    {
+        "name": "vendor_rate",
+        "label": "Vendor Rate",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor rate",
+            "vendor quote",
+            "vendor media cost",
+            "vendor four week",
+            "vendor 4 week rate",
+            "vendor four week rate",
+            "vendor monthly rate",
+            "vendor monthly board ask",
+            "vendor period cost",
+            "price/cycle",
+            "vendor price/cycle"
+        ]
+    },
+    {
+        "name": "vendor_period_cost",
+        "label": "Vendor Period Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Assigned per-flight vendor period cost from billboard_pop when the board has flight-specific billing rows.",
+        "aliases": [
+            "vendor period cost",
+            "vendor period rate",
+            "flight vendor cost",
+            "flight vendor period cost",
+            "vendor cost per period"
+        ]
+    },
+    {
+        "name": "production_cost",
+        "label": "Production Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Generic production cost. In proposal media sources this prefers client production cost before vendor production.",
+        "aliases": [
+            "production",
+            "production cost",
+            "prod cost",
+            "print charge",
+            "impact production cost",
+            "impact prod cost",
+            "impact cost"
+        ]
+    },
+    {
+        "name": "install_cost",
+        "label": "Install Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Generic install cost. In proposal media sources this prefers client install cost before vendor install.",
+        "aliases": [
+            "install",
+            "installation",
+            "install charge",
+            "install cost",
+            "installation cost"
+        ]
+    },
+    {
+        "name": "client_production_cost",
+        "label": "Client Production Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "client production cost",
+            "client prod",
+            "client prod cost",
+            "client print charge",
+            "total production cost",
+            "production cost to client"
+        ]
+    },
+    {
+        "name": "client_install_cost",
+        "label": "Client Install Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "client install cost",
+            "client installation cost",
+            "client install",
+            "client inst",
+            "total install cost",
+            "install cost to client",
+            "installation cost to client"
+        ]
+    },
+    {
+        "name": "vendor_production_cost",
+        "label": "Vendor Production Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor production cost",
+            "vendor prod",
+            "vendor prod cost",
+            "vendor print charge",
+            "media owner production cost"
+        ]
+    },
+    {
+        "name": "vendor_install_cost",
+        "label": "Vendor Install Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor install cost",
+            "vendor installation cost",
+            "vendor install",
+            "media owner install cost",
+            "media owner installation cost"
+        ]
+    },
+    {
+        "name": "availability_asking_price",
+        "label": "Availability Asking Price",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "availability asking price",
+            "asking price",
+            "availability rate",
+            "availability price"
+        ]
+    },
+    {
+        "name": "availability_market_rate",
+        "label": "Availability Market Rate",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "availability market rate",
+            "market rate",
+            "availability rate card"
+        ]
+    },
+    {
+        "name": "flight_production_cost",
+        "label": "Flight Production Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "flight production cost",
+            "assigned production cost",
+            "pop production cost",
+            "flight prod cost"
+        ]
+    },
+    {
+        "name": "flight_install_cost",
+        "label": "Flight Install Cost",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "flight install cost",
+            "assigned install cost",
+            "pop install cost",
+            "flight installation cost"
+        ]
+    },
+    {
+        "name": "flight_spots",
+        "label": "Flight Spots",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "flight spots",
+            "assigned spots",
+            "pop spots"
+        ]
+    },
+    {
+        "name": "flight_start",
+        "label": "Flight Start",
+        "type": "date",
+        "required": false,
+        "description": "Board-specific assigned flight start date, falling back to proposal flight dates only when the board has no assigned date.",
+        "aliases": [
+            "flight start",
+            "start date",
+            "vendor start date",
+            "campaign start",
+            "run start",
+            "posting start date",
+            "board start date"
+        ]
+    },
+    {
+        "name": "flight_end",
+        "label": "Flight End",
+        "type": "date",
+        "required": false,
+        "description": "Board-specific assigned flight end date, falling back to proposal flight dates only when the board has no assigned date.",
+        "aliases": [
+            "flight end",
+            "end date",
+            "vendor end date",
+            "campaign end",
+            "run end",
+            "posting end date",
+            "board end date"
+        ]
+    },
+    {
+        "name": "flight_dates",
+        "label": "Flight Dates",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "flight dates",
+            "flight date",
+            "run dates",
+            "campaign dates",
+            "posting dates",
+            "date range",
+            "in market dates"
+        ]
+    },
+    {
+        "name": "cycle_type",
+        "label": "Cycle Type",
+        "type": "text",
+        "required": false,
+        "description": "Campaign billing cycle label, typically 4-week or Monthly.",
+        "aliases": [
+            "cycle type",
+            "cycle type 4-week monthly etc",
+            "cycle type 4 week monthly etc",
+            "period type",
+            "period-type",
+            "billing cycle",
+            "billing period type"
+        ]
+    },
+    {
+        "name": "periods",
+        "label": "Periods",
+        "type": "number",
+        "required": false,
+        "description": "Number of campaign cycles or periods for this row.",
+        "aliases": [
+            "periods",
+            "# of cycles",
+            "number of cycles",
+            "cycles",
+            "total periods",
+            "# cycles",
+            "total cycles"
+        ]
+    },
+    {
+        "name": "total_net_media_cost",
+        "label": "Total Net Media Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Optional rolled-up net media cost; proposal spreadsheet sources may intentionally leave this blank.",
+        "aliases": [
+            "total net media cost",
+            "net media cost total"
+        ]
+    },
+    {
+        "name": "agency_fee",
+        "label": "Agency Fee",
+        "type": "currency",
+        "required": false,
+        "description": "Optional agency fee; proposal spreadsheet sources may intentionally leave this blank.",
+        "aliases": [
+            "agency fee"
+        ]
+    },
+    {
+        "name": "tax",
+        "label": "Tax",
+        "type": "currency",
+        "required": false,
+        "description": "Optional tax column; proposal spreadsheet sources may intentionally leave this blank.",
+        "aliases": [
+            "tax",
+            "other fees"
+        ]
+    },
+    {
+        "name": "total_program_cost",
+        "label": "Total Program Cost",
+        "type": "currency",
+        "required": false,
+        "description": "Optional total program cost; proposal spreadsheet sources may intentionally leave this blank.",
+        "aliases": [
+            "total program cost",
+            "total net campaign cost",
+            "total campaign cost"
+        ]
+    },
+    {
+        "name": "vendor_start_date_iso",
+        "label": "Vendor Start Date ISO",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor start date iso",
+            "start date iso",
+            "iso start date",
+            "yyyy-mm-dd start"
+        ]
+    },
+    {
+        "name": "vendor_end_date_iso",
+        "label": "Vendor End Date ISO",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor end date iso",
+            "end date iso",
+            "iso end date",
+            "yyyy-mm-dd end"
+        ]
+    },
+    {
+        "name": "vendor_start_date_abbrev",
+        "label": "Vendor Start Date Abbrev Month",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor start date abbrev month",
+            "start date abbrev month",
+            "abbreviated month start date",
+            "mmm d yyyy start"
+        ]
+    },
+    {
+        "name": "vendor_end_date_abbrev",
+        "label": "Vendor End Date Abbrev Month",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor end date abbrev month",
+            "end date abbrev month",
+            "abbreviated month end date",
+            "mmm d yyyy end"
+        ]
+    },
+    {
+        "name": "vendor_start_date_full",
+        "label": "Vendor Start Date Full Month",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor start date full month",
+            "start date full month",
+            "full month start date",
+            "month day year start"
+        ]
+    },
+    {
+        "name": "vendor_end_date_full",
+        "label": "Vendor End Date Full Month",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "vendor end date full month",
+            "end date full month",
+            "full month end date",
+            "month day year end"
+        ]
+    },
+    {
+        "name": "availability_start_date",
+        "label": "Availability Start Date",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "availability start date",
+            "available start date",
+            "avail start date"
+        ]
+    },
+    {
+        "name": "availability_end_date",
+        "label": "Availability End Date",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "availability end date",
+            "available end date",
+            "avail end date"
+        ]
+    },
+    {
+        "name": "proposal_start_date",
+        "label": "Proposal Start Date",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "proposal start date",
+            "overall start date",
+            "global start date"
+        ]
+    },
+    {
+        "name": "proposal_end_date",
+        "label": "Proposal End Date",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "proposal end date",
+            "overall end date",
+            "global end date"
+        ]
+    },
+    {
+        "name": "creative_due_to_printer",
+        "label": "Creative Due To Printer",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "creative due to printer",
+            "printer due date",
+            "production due date",
+            "creative printer due date"
+        ]
+    },
+    {
+        "name": "creative_due_to_vendor",
+        "label": "Creative Due To Vendor",
+        "type": "date",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "creative due date",
+            "creative due to vendor",
+            "artwork due date",
+            "artwork deadline",
+            "creative deadline"
+        ]
+    },
+    {
+        "name": "illumination",
+        "label": "Illumination",
+        "type": "boolean",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "illumination",
+            "illumination yes/no",
+            "illumination yes no",
+            "illuminated",
+            "is illuminated y/n",
+            "lighting",
+            "lighting text",
+            "lights",
+            "lit"
+        ]
+    },
+    {
+        "name": "spot_length",
+        "label": "Spot Length",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "spot length",
+            "spot duration",
+            "ad length",
+            "seconds",
+            "digital spot length"
+        ]
+    },
+    {
+        "name": "loop_length",
+        "label": "Loop Length",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "loop length",
+            "loop",
+            "loop duration"
+        ]
+    },
+    {
+        "name": "spot_loop_length",
+        "label": "Spot/Spots/Loop",
+        "type": "text",
+        "required": false,
+        "description": "Digital spot length, spots per loop, and loop length, commonly formatted as :8/8/:64.",
+        "aliases": [
+            "spot/spots/loop",
+            "ad length / loop length",
+            "length of spot/# of spots per loop/length of loop",
+            "length of spot/# of spots per loop/length of loop (:8/8/:60)",
+            "length of spot # of spots per loop length of loop",
+            "length of spot # of spots per loop length of loop 8 8 60",
+            "spot length spots loop length",
+            "spot loop length",
+            "ad length loop length"
+        ]
+    },
+    {
+        "name": "share_of_voice",
+        "label": "Share Of Voice",
+        "type": "number",
+        "required": false,
+        "description": "Digital share of voice, usually spots divided by max advertisers.",
+        "aliases": [
+            "share of voice",
+            "sov",
+            "% sov",
+            "percent sov",
+            "share of voice %",
+            "sov %"
+        ]
+    },
+    {
+        "name": "static_full_motion",
+        "label": "Static or Full Motion",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "static or full motion",
+            "static / full motion",
+            "static vs full motion",
+            "static vs. full motion",
+            "motion",
+            "motion type",
+            "digital type static full motion 3d"
+        ]
+    },
+    {
+        "name": "face_count",
+        "label": "Face Count",
+        "type": "integer",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "face count",
+            "faces quantity",
+            "quantity",
+            "panel count",
+            "# of units",
+            "number of units",
+            "frame.facecount"
+        ]
+    },
+    {
+        "name": "image_url",
+        "label": "Image/Spec URL",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "image",
+            "image url",
+            "photo",
+            "photo url",
+            "photo filename",
+            "primary photo",
+            "primary photo filename",
+            "primary image",
+            "primary image filename",
+            "spec",
+            "spec sheet",
+            "spec url",
+            "image/spec",
+            "image 1",
+            "image 2",
+            "image 3"
+        ]
+    },
+    {
+        "name": "spec_sheet_url",
+        "label": "Spec Sheet URL",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "spec sheet url",
+            "spec sheet link",
+            "production specifications file",
+            "production url",
+            "url",
+            "spec sheet"
+        ]
+    },
+    {
+        "name": "sales_sheet_url",
+        "label": "Sales Sheet URL",
+        "type": "text",
+        "required": false,
+        "description": "Billboard one-sheet or sales sheet document link when available.",
+        "aliases": [
+            "sales sheet url",
+            "sales sheet link",
+            "one sheet url",
+            "one-sheet url",
+            "one sheet link",
+            "unit sheet url",
+            "billboard sales sheet"
+        ]
+    },
+    {
+        "name": "rate_card_file_url",
+        "label": "Rate Card File URL",
+        "type": "text",
+        "required": false,
+        "description": "Document link used when a workbook asks for a rate-card file or link instead of the numeric Rate Card value.",
+        "aliases": [
+            "rate card file url",
+            "rate card url",
+            "rate card file",
+            "rate card link",
+            "rate sheet url",
+            "rate sheet link",
+            "rate card document"
+        ]
+    },
+    {
+        "name": "description",
+        "label": "Description",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "description",
+            "comments optional",
+            "format description",
+            "client description"
+        ]
+    },
+    {
+        "name": "closest_location",
+        "label": "Closest Location",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "closest location",
+            "closest poi",
+            "poi",
+            "nearest location",
+            "nearest poi"
+        ]
+    },
+    {
+        "name": "distance_to_closest_location",
+        "label": "Distance to Closest Location",
+        "type": "number",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "distance to closest location",
+            "distance to poi",
+            "closest distance",
+            "distance from poi",
+            "distance to nearest location"
+        ]
+    },
+    {
+        "name": "closest_location_and_distance",
+        "label": "Closest Location and Distance",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "closest location and distance",
+            "closest location distance",
+            "closest location/distance",
+            "closest location / distance",
+            "rationale",
+            "client rationale",
+            "rationale distance",
+            "description/rationale"
+        ]
+    },
+    {
+        "name": "impressions_source",
+        "label": "Impressions Source",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "impressions source",
+            "source of impressions",
+            "source of impressions geopath insights suite dec etc",
+            "source of impressions geopath insights suite, dec, etc.",
+            "data impressions source"
+        ]
+    },
+    {
+        "name": "restrictions",
+        "label": "Restrictions",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "restrictions",
+            "restrictions description",
+            "has restrictions",
+            "cannabis friendly"
+        ]
+    },
+    {
+        "name": "cancellation_policy",
+        "label": "Cancellation Policy",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "cancellation policy",
+            "cancel policy"
+        ]
+    },
+    {
+        "name": "cpm",
+        "label": "CPM",
+        "type": "currency",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "cpm",
+            "cost per thousand"
+        ]
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "status",
+            "asset status",
+            "current disposition",
+            "inventory status"
+        ]
+    },
+    {
+        "name": "notes",
+        "label": "Notes",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "notes",
+            "comments",
+            "remarks",
+            "description notes",
+            "vendor notes",
+            "closest targeted data",
+            "closest targetd data"
+        ]
+    },
+    {
+        "name": "orion_eligible",
+        "label": "Orion Eligible (Y/N)",
+        "type": "boolean",
+        "required": false,
+        "description": "Optional Orion eligibility flag; proposal spreadsheet sources may intentionally leave this blank.",
+        "aliases": [
+            "orion eligible",
+            "orion eligible y/n",
+            "orion eligible yes no",
+            "orion"
+        ]
+    },
+    {
+        "name": "shipping_address",
+        "label": "Shipping Address",
+        "type": "text",
+        "required": false,
+        "description": "Production shipping address or production email when the board is digital.",
+        "aliases": [
+            "shipping address",
+            "ship to address",
+            "ship to",
+            "ship-to address",
+            "ship address"
+        ]
+    },
+    {
+        "name": "ship_to_street",
+        "label": "Ship To Street",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "ship to street",
+            "shipping street",
+            "shipping address line 1"
+        ]
+    },
+    {
+        "name": "ship_to_location_name",
+        "label": "Ship To Location Name",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "ship to location name",
+            "shipping location name"
+        ]
+    },
+    {
+        "name": "ship_to_city",
+        "label": "Ship To City",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "ship to city",
+            "shipping city"
+        ]
+    },
+    {
+        "name": "ship_to_state",
+        "label": "Ship To State",
+        "type": "text",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "ship to state",
+            "shipping state"
+        ]
+    },
+    {
+        "name": "ship_to_zip",
+        "label": "Ship To Zip",
+        "type": "zip",
+        "required": false,
+        "description": "",
+        "aliases": [
+            "ship to zip",
+            "shipping zip",
+            "shipping postal code"
+        ]
+    }
+]
