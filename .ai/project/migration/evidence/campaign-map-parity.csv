@@ -1,0 +1,24 @@
+application_function,source,target,status,verification
+Market map scopes,summaryProposal_map.php getDMA; mapTemplate marketId,/campaigns/{id}/map?market_id=...,implemented,Actual PHP sets; market choices; foreign market denial; market-card links
+Selected / map-only boards,mapTemplate proposal_billboard status / leaveOnMap / rowStatus,shared geographic snapshot + state filter,implemented,Source selected/all comparisons; native remove/keep-on-map audit and stale fingerprint
+Keep association occurrences,mapTemplate groups source boards,location key retains exact entries; coordinate marker groups,intentional improvement,Duplicate associations retained; same-coordinate popup; key pagination
+Grouped pin labels and key,mapTemplate alreadyUsed and locationRows,shared PDF pin plan and paginated location key,implemented with modern ordering,Duplicate coordinates; key focus and map hover; current PDF identifiers/order
+Physical board positions,mapTemplate raw latitude/longitude,minimal point DTO; direction as label,implemented,Source coordinates; invalid/nonfinite/archived/hidden/missing exclusions
+Digital/print and removed state,mapTemplate pin colors,typed point flags; digital/print colors; map-only outline,implemented,Category filters; mixed coordinate groups retain every entry
+Identifier preference,Proposal getAgencyBillboardIdDisplayFormat / formatBillboardIdentifier,shared snapshot defaults and view override,implemented,Saved PDF settings; both/id/unitNumber behavior; exact CSV values
+Vendor-name preference,mapTemplate vendorOnMap,saved default plus local show/hide,implemented,Browser/API hidden-vendor fields omitted
+Client target scope,mapTemplate proposal_locations/location lookup,shared authorized list-first target reader,implemented with owner safeguards,Duplicate links deduplicated; wrong-client/deleted/far targets; absent cohort
+Nearest target / radius count,mapTemplate toDistance closest/inRange,shared PDFMiles and AssignPDFTargets,implemented,Source distance characterization; fixture nearest/radius; hidden boards cannot attract targets
+Client target key,mapTemplate clientLocationRows,T-labelled paginated target key,implemented,Target focus and distinct board/target labels
+Map pan / zoom / fit,mapTemplate Google Maps bounds,Leaflet activated on demand,implemented,Lazy imports; real CSP; tiles loaded; focus; fit all
+Hover highlights,mapTemplate mapPinHover,map event callback to keyed row state,implemented,Typed exact entry IDs; no coordinate-derived CSS selector
+Client/agency purchased indicators,mapTemplate pp agencyPrevPurchased/clientPrevPurchased,distinct exact-party completed-campaign counts,intentional correction,Corrected source SELECT matches native; duplicate history/status/deletion cases
+Inventory and Media context,mapTemplate billboard links/hover,inventory plus exact Media entry links,implemented,Typed association IDs; absent inventory remains text/reviewable
+Specification generation,mapTemplate generateSpecSheets,existing exact-entry Downloads/specification service,connected implemented workflow,Exact entry links; existing PDF/package service gates retained
+One-sheet output,mapTemplate openFile onesheet,existing exact-entry campaign PDF service,connected implemented workflow,Exact entry link; actual-source PDF command/browser regression
+Campaign/map PDF output,mapTemplate createPDF,existing campaign PDF setup/jobs/private artifacts,connected implemented workflow,Actual-source PDF workflow; shared data and source/asset gates
+Print current key,mapTemplate print layout,page print action and server-rendered key,implemented,Small TypeScript entry; key works without map activation
+Search/category/vendor filters and CSV,modern enhancement,same query service for HTML/API/points/CSV,implemented enhancement,Pagination; privacy; CSV escaping; stale rejection; no private file keys
+Database performance,legacy unbounded joins and repeated distance inputs,snapshot-bound selection; list-first targets; board-bounded history,measured correction,Target and history old/new multisets equal; real EXPLAIN ANALYZE
+Frontend isolation,legacy inline setupMaps/jquery scripts,TypeScript entry with dynamic Leaflet import,implemented,Build guard; strict TS; unrelated proposal page excludes map bundles
+Saved layers/shapes/drawing,edit_marketMap.php,separate saved map editing workflow,pending separate screen,Not represented as complete by this calculated map
