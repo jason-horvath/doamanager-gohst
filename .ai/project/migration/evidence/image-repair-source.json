@@ -1,0 +1,50 @@
+{
+  "revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": [
+    {
+      "path": "summary_proposal.php",
+      "sha256": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba"
+    },
+    {
+      "path": "proposal_inventoryMissingData.php",
+      "sha256": "75922a03b4cfbea1ab6ddbe11a60dc7911b772f6f8af75e953220a258efbb818"
+    },
+    {
+      "path": "js/campaign_image_queue.js",
+      "sha256": "453504445da9655b26117e386c250eb3eb92b0d3246056cf0d14fce00e08d241"
+    },
+    {
+      "path": "includes/billboard_image_editor_modal.php",
+      "sha256": "efb7398d54c63c04186b946b44b82f094518171f978cfd3f94d02c87df4a60da"
+    },
+    {
+      "path": "includes/class/class.proposal.php",
+      "sha256": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e"
+    },
+    {
+      "path": "api/billboard_images.php",
+      "sha256": "f2591fb577aac746f6fb6a419769683e35fe169530236f28a19f2334e69b2c37"
+    },
+    {
+      "path": "core/BillboardImage/ImageWorkflow.php",
+      "sha256": "e0a3de0ecd6ed7ceea60c5cce5b2526603f7832e081a382ffc235f9c4c01312f"
+    },
+    {
+      "path": "core/AI/Image/AdPanelSelection.php",
+      "sha256": "0b84f871c5955269f3dc242fb05cef5f58eae84b9c8d8d1d39900ec05f3d235b"
+    },
+    {
+      "path": "core/AI/Image/GeminiImageEditorClient.php",
+      "sha256": "f545a72628d15e85d009a76229763f12a7a4f249c95141dab473cb0909c02727"
+    },
+    {
+      "path": "core/AI/Signal/ImageClient.php",
+      "sha256": "12e595d08589ee7c17e824fadc630c6986f87232ac9cccceb43446c11096b9a0"
+    }
+  ],
+  "history_rows": 740,
+  "history_tables": 7,
+  "live_paid_provider_requests": 0,
+  "scope": "Inventory image/specification repair; POP evidence is a separate workflow."
+}
