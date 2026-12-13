@@ -1,6 +1,7 @@
 services:
   postgres:
-    image: postgres:16
+    build: ./docker/postgres
+    image: ${APP_NAME:-gohst}-postgres-postgis:16
     container_name: ${APP_NAME:-gohst}-postgres
     environment:
       POSTGRES_USER: ${DB_USER}
@@ -9,8 +10,23 @@ services:
     ports:
       - "${DB_PORT:-5432}:5432"
     volumes:
-      - gohst-postgres-data:/var/lib/postgresql/data
+      - ${DOA_POSTGRES_DATA_DIR:-gohst-postgres-data}:/var/lib/postgresql/data
       - ./docker/postgres/data:/docker-entrypoint-initdb.d
+    networks:
+      - gohst-network
+
+  signal:
+    profiles: ["signal"]
+    build:
+      context: ${DOA_SIGNAL_REPO:-../doa-signal}
+    container_name: ${APP_NAME:-gohst}-signal
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DOA_SIGNAL_PORT:-8092}:8091"
+    environment:
+      DOA_SIGNAL_MODEL_DIR: /app/models
+    volumes:
+      - ${DOA_SIGNAL_REPO:-../doa-signal}/models:/app/models:ro
     networks:
       - gohst-network
 
