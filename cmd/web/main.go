@@ -1,56 +1,153 @@
 package main
 
 import (
-	"log"
-	"net/http"
-	"strconv"
-
-	"gohst/app/config"
+	"context"
+	"errors"
+	appConfig "gohst/app/config"
+	"gohst/app/integrationconfig"
+	boardsignal "gohst/app/integrations/signal"
+	"gohst/app/repositories/postgres"
 	appRoutes "gohst/app/routes"
+	"gohst/app/services"
+	"gohst/app/storage"
+	"gohst/internal/config"
+	"gohst/internal/db"
 	"gohst/internal/render"
 	"gohst/internal/routes"
-	"gohst/views/layouts"
-
-	coreConfig "gohst/internal/config"
-	"gohst/internal/db"
 	"gohst/internal/session"
+	"gohst/views/layouts"
+	"log/slog"
+	"net/http"
+	"os"
+	"os/signal"
+	"strconv"
+	"syscall"
+	"time"
+	_ "time/tzdata" // Keep Eastern RFP deadlines available in minimal deployment images.
 )
 
 func main() {
-	defer func() {
-        if r := recover(); r != nil {
-            log.Println("Recovered from panic:", r)
-        }
-    }()
-
-	coreConfig.RegisterAppConfig(config.InitAppConfig())
-	coreConfig.InitConfig()    // Initialize app-specific config
-
-	dbConfigs := config.CreateDBConfigs()   // Initialize database configurations
-	session.Init()
-	db.InitDBPool(dbConfigs) // Initialize database connections
+	if _, err := os.Stat(".env"); err == nil {
+		if err := config.LoadEnv(".env"); err != nil {
+			slog.Error("configuration unavailable", "error", err)
+			os.Exit(1)
+		}
+	}
+	config.RegisterAppConfig(appConfig.InitAppConfig())
+	config.InitConfig()
+	db.InitDBPool(appConfig.CreateDBConfigs())
 	defer db.CloseDBPool()
-
-	// Register layouts
+	pool := db.GetPrimaryDB().DB
+	pool.SetMaxOpenConns(10)
+	pool.SetMaxIdleConns(5)
+	pool.SetConnMaxLifetime(30 * time.Minute)
+	session.Init()
+	accounts, err := services.NewAccountService(postgres.NewAccounts(pool))
+	if err != nil {
+		slog.Error("account service unavailable", "error", err)
+		os.Exit(1)
+	}
 	render.RegisterLayout("layouts/default", layouts.Default)
 	render.RegisterLayout("layouts/auth", layouts.Auth)
-
-	if config.App.IsDevelopment() {
-
-		log.Println("appConfig.App:", config.App)
-		log.Println("config.Vite:", coreConfig.Vite)
+	render.RegisterLayout("layouts/workspace", layouts.Workspace)
+	render.RegisterLayout("layouts/portal", layouts.Portal)
+	directory := services.NewDirectoryService(postgres.NewDirectory(pool))
+	campaigns := services.NewCampaignService(postgres.NewCampaigns(pool))
+	activityFiles, err := storage.NewActivityLocal(os.Getenv("ACTIVITY_ASSET_ROOT"))
+	if err != nil {
+		slog.Error("activity storage unavailable", "error", err)
+		os.Exit(1)
 	}
-
-	appRouter := appRoutes.NewAppRouter()
-	mux := routes.RegisterRouter(appRouter)
-	port := strconv.Itoa(config.App.Port)
-	server := http.Server{
-		Addr: ":" + port,
-		Handler: mux,
+	defer activityFiles.Close()
+	flightRoot := os.Getenv("FLIGHT_ASSET_ROOT")
+	if flightRoot == "" {
+		flightRoot = ".local/flight-assets"
 	}
-
-	log.Println("Starting server on port:" , port)
-	if err := server.ListenAndServe(); err != nil {
-		log.Fatal(err)
+	flightFiles, err := storage.NewFlightLocal(flightRoot, activityFiles)
+	if err != nil {
+		slog.Error("creative storage unavailable", "error", err)
+		os.Exit(1)
 	}
+	defer flightFiles.Close()
+	contractRoot := os.Getenv("CONTRACT_ASSET_ROOT")
+	if contractRoot == "" {
+		contractRoot = ".local/contract-assets"
+	}
+	contractFiles, err := storage.NewFlightLocal(contractRoot, activityFiles)
+	if err != nil {
+		slog.Error("contract storage unavailable", "error", err)
+		os.Exit(1)
+	}
+	defer contractFiles.Close()
+	pdfRoot := os.Getenv("CAMPAIGN_PDF_ROOT")
+	if pdfRoot == "" {
+		pdfRoot = ".local/campaign-pdfs"
+	}
+	pdfFiles, err := storage.NewCampaignPDFLocal(pdfRoot)
+	if err != nil {
+		slog.Error("campaign PDF storage unavailable", "error", err)
+		os.Exit(1)
+	}
+	defer pdfFiles.Close()
+	settingsVault, err := integrationconfig.LoadVault(os.Getenv("APP_SETTINGS_ENCRYPTION_KEY"), ".local/integration-settings.key", appConfig.App.IsDevelopment())
+	if err != nil {
+		slog.Error("Integration encryption key is invalid")
+		os.Exit(1)
+	}
+	integrationEnvironment := map[string]string{}
+	for _, definition := range integrationconfig.Definitions {
+		integrationEnvironment[definition.Environment] = os.Getenv(definition.Environment)
+	}
+	integrationSettings := services.NewIntegrationSettingsService(postgres.NewIntegrationSettings(pool), settingsVault, integrationEnvironment, appConfig.App.IsDevelopment())
+	pdfs := services.NewCampaignPDFService(postgres.NewCampaignPDFs(pool), &storage.CampaignLocalRenderer{Files: &storage.DocumentLocal{FlightLocal: contractFiles}, Maps: &storage.GoogleCampaignMap{Settings: integrationSettings, Key: os.Getenv("CAMPAIGN_STATIC_MAP_KEY")}}, pdfFiles)
+	imageRepair := services.NewImageRepairService(postgres.NewImageRepair(pool), &storage.DocumentLocal{FlightLocal: contractFiles}).WithProcessor(&storage.InventoryImageProcessor{Settings: integrationSettings, SignalURL: os.Getenv("IMAGE_SIGNAL_URL"), GeminiKey: os.Getenv("IMAGE_GEMINI_KEY"), GeminiModel: os.Getenv("IMAGE_GEMINI_MODEL"), StreetViewKey: os.Getenv("IMAGE_STREETVIEW_KEY")})
+	go imageRepair.RunPreviews(context.Background())
+	activity := services.NewActivityService(postgres.NewActivity(pool), activityFiles)
+	gridRoot := os.Getenv("GRID_ASSET_ROOT")
+	if gridRoot == "" {
+		gridRoot = ".local/grids"
+	}
+	gridFiles, err := storage.NewFlightLocal(gridRoot, activityFiles)
+	if err != nil {
+		slog.Error("Grid storage could not be opened", "error", err)
+		os.Exit(1)
+	}
+	defer gridFiles.Close()
+	grids := services.NewCampaignGridService(postgres.NewCampaignGrid(pool), &storage.GridWorkbook{}, &storage.GridLocal{FlightLocal: gridFiles}).WithAdvisor(&storage.HTTPGridAdvisor{URL: os.Getenv("GRID_ADVISOR_URL"), Key: os.Getenv("GRID_ADVISOR_KEY")})
+	downloadRoot := os.Getenv("CAMPAIGN_DOWNLOAD_ROOT")
+	if downloadRoot == "" {
+		downloadRoot = ".local/downloads"
+	}
+	downloadFiles, err := storage.NewDownloadLocal(downloadRoot)
+	if err != nil {
+		slog.Error("Download storage unavailable", "error", err)
+		os.Exit(1)
+	}
+	defer downloadFiles.Close()
+	downloads := services.NewCampaignDownloadService(postgres.NewCampaignDownloads(pool), &storage.DocumentLocal{FlightLocal: contractFiles}, downloadFiles, &storage.DownloadSpecs{Files: downloadFiles}, &storage.CampaignLocalRenderer{Files: &storage.DownloadDocuments{Store: downloadFiles}, Maps: &storage.GoogleCampaignMap{Settings: integrationSettings, Key: os.Getenv("CAMPAIGN_STATIC_MAP_KEY")}}).WithProductionPhone(os.Getenv("DOA_PRODUCTION_PHONE"))
+	productionPrinterID, _ := strconv.ParseInt(os.Getenv("PRODUCTION_BRIDGE_PRINTER_ID"), 10, 64)
+	plannerService := services.NewPlannerService(postgres.NewPlanner(pool), &boardsignal.ConfiguredClient{Settings: integrationSettings}, services.NewGeographyService(postgres.NewGeography(pool)))
+	server := &http.Server{Addr: ":" + strconv.Itoa(appConfig.App.Port), Handler: routes.RegisterRouter(appRoutes.NewAppRouter(accounts, directory, campaigns, services.NewCRMService(postgres.NewCRM(pool)), activity, services.NewVendorService(postgres.NewVendors(pool), accounts, appConfig.App.URL), services.NewRFPService(postgres.NewRFPs(pool)), services.NewNoteService(postgres.NewNotes(pool)), services.NewCampaignContactService(postgres.NewCampaignContacts(pool))).WithIntegrationSettings(integrationSettings).WithPlanner(plannerService).WithGeography(services.NewGeographyService(postgres.NewGeography(pool))).WithCampaignMap(services.NewCampaignMapService(postgres.NewCampaignMap(pool))).WithBilling(services.NewCampaignBillingService(postgres.NewCampaignBilling(pool))).WithAudit(services.NewAuditService(postgres.NewAudit(pool))).WithFlights(services.NewFlightService(postgres.NewFlights(pool)), flightFiles).WithContracts(services.NewContractService(postgres.NewContracts(pool)).WithFiles(contractFiles), contractFiles, &storage.ContractLocalPDF{}).WithContractWorkbook(&storage.ContractLocalWorkbook{}).WithDocuments(services.NewDocumentService(postgres.NewDocuments(pool), &storage.DocumentLocal{FlightLocal: contractFiles})).WithDocumentLibrary(services.NewDocumentLibraryService(postgres.NewDocumentLibrary(pool), &storage.DocumentLocal{FlightLocal: contractFiles})).WithVendorNotes(services.NewVendorNoteService(postgres.NewVendorNotes(pool))).WithRFPCoverage(services.NewRFPCoverageService(postgres.NewRFPCoverage(pool))).WithCampaignPDFs(pdfs).WithMedia(services.NewCampaignMediaService(postgres.NewCampaignMedia(pool))).WithImageRepair(imageRepair).WithGrids(grids).WithDownloads(downloads).WithProduction(services.NewCampaignProductionService(postgres.NewProduction(pool), &storage.ProductionBridge{URL: os.Getenv("PRODUCTION_BRIDGE_URL"), Key: os.Getenv("PRODUCTION_BRIDGE_KEY"), PrinterID: productionPrinterID}))), ReadHeaderTimeout: 5 * time.Second, ReadTimeout: 15 * time.Second, WriteTimeout: 30 * time.Second, IdleTimeout: 60 * time.Second}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	go plannerService.Run(ctx)
+	go pdfs.Run(ctx)
+	go grids.Run(ctx)
+	go downloads.Run(ctx)
+	shutdownDone := make(chan struct{})
+	go func() {
+		defer close(shutdownDone)
+		<-ctx.Done()
+		shutdown, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if err := server.Shutdown(shutdown); err != nil {
+			slog.Error("HTTP shutdown failed", "error", err)
+		}
+	}()
+	slog.Info("DOA Manager listening", "address", server.Addr)
+	if err := server.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		slog.Error("HTTP server stopped", "error", err)
+		os.Exit(1)
+	}
+	<-shutdownDone
 }
