@@ -1,0 +1,263 @@
+{
+  "verified_at": "2026-12-13T00:24:04.475774+00:00",
+  "feature": "Proposal campaign map; TypeScript enforcement; shared service/API and measured database query improvements",
+  "source_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_worktree_clean": true,
+  "source_files_sha256": {
+    "summaryProposal_map.php": "4567d8f7f74b99ea347da938e6b65b9182c0e0aa9156acda17814af528f4268f",
+    "mapTemplate.php": "df1e5b3a7c99deebe50e15c0f9b266ef112889ed5a24f892e51e3f78b6e3675a",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.billboard.php": "b87f02cd53ebfaf554933ac60ccb54e25c6ce07a5c31b7f9d98a40b6f48fc93a",
+    "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6"
+  },
+  "source_comparisons": {
+    "cases": [
+      {
+        "campaign_id": 50,
+        "state": "selected",
+        "source_unique_boards": 98,
+        "native_matching_entries": 98,
+        "native_pins": 83,
+        "targets": 0,
+        "unmapped_retained": 0,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 1608
+      },
+      {
+        "campaign_id": 50,
+        "state": "all",
+        "source_unique_boards": 98,
+        "native_matching_entries": 98,
+        "native_pins": 83,
+        "targets": 0,
+        "unmapped_retained": 0,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 803
+      },
+      {
+        "campaign_id": 29624,
+        "state": "selected",
+        "source_unique_boards": 6,
+        "native_matching_entries": 7,
+        "native_pins": 6,
+        "targets": 0,
+        "unmapped_retained": 1,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 166
+      },
+      {
+        "campaign_id": 29624,
+        "state": "all",
+        "source_unique_boards": 6,
+        "native_matching_entries": 7,
+        "native_pins": 6,
+        "targets": 0,
+        "unmapped_retained": 1,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 123
+      },
+      {
+        "campaign_id": 29662,
+        "state": "selected",
+        "source_unique_boards": 2,
+        "native_matching_entries": 2,
+        "native_pins": 1,
+        "targets": 1,
+        "unmapped_retained": 0,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 76
+      },
+      {
+        "campaign_id": 29662,
+        "state": "all",
+        "source_unique_boards": 2,
+        "native_matching_entries": 2,
+        "native_pins": 1,
+        "targets": 1,
+        "unmapped_retained": 0,
+        "completed_history_matches_corrected_source": true,
+        "html_and_points_request_ms": 68
+      }
+    ],
+    "billingExcludesMapBundles": true,
+    "sourceAccess": "SELECT-only captured original mapTemplate query; source DB transaction read-only; no rendering/provider/file operations."
+  },
+  "browser": {
+    "staffOnly": true,
+    "keyPreservesUnknownRows": true,
+    "mapOnly": true,
+    "duplicateCoordinatePopup": true,
+    "distinctPurchaseCounts": true,
+    "targetScope": true,
+    "sharedHTMLandAPI": true,
+    "privateCSV": true,
+    "staleMapConflict": true,
+    "filteredVendorVisibility": true,
+    "lazyLeafletAndTiles": true,
+    "focusAndTargetRadii": true,
+    "linkedSpecsAndPDF": true,
+    "responsive": true,
+    "noBrowserErrors": true
+  },
+  "database_plans": {
+    "target_locations": {
+      "before": {
+        "execution_ms": 4126.042,
+        "planning_ms": 69.24,
+        "returned_rows": 1,
+        "indexes": [
+          "coverage_campaign_list",
+          "source_pkey",
+          "states_pkey"
+        ],
+        "asset_lookup_plan_nodes": 0
+      },
+      "after": {
+        "execution_ms": 2.499,
+        "planning_ms": 61.463,
+        "returned_rows": 1,
+        "indexes": [
+          "coverage_campaign_list",
+          "coverage_location_list",
+          "source_pkey"
+        ],
+        "asset_lookup_plan_nodes": 0
+      },
+      "row_multiset_equivalence": {
+        "old_rows": 1,
+        "new_rows": 1,
+        "missing_rows": 0,
+        "extra_rows": 0
+      }
+    },
+    "completed_purchase_counts": {
+      "before": {
+        "execution_ms": 869.61,
+        "planning_ms": 12.2,
+        "returned_rows": 1,
+        "indexes": [
+          "campaign_agency",
+          "campaign_client",
+          "flights_board"
+        ],
+        "asset_lookup_plan_nodes": 0
+      },
+      "after": {
+        "execution_ms": 74.894,
+        "planning_ms": 65.933,
+        "returned_rows": 1,
+        "indexes": [
+          "campaigns_pkey",
+          "flights_board",
+          "media_entry_unit",
+          "media_purchase_unit"
+        ],
+        "asset_lookup_plan_nodes": 0
+      },
+      "row_multiset_equivalence": {
+        "old_rows": 1,
+        "new_rows": 1,
+        "differences": 0
+      }
+    },
+    "geographic_data_assets": {
+      "before": {
+        "execution_ms": 32.134,
+        "planning_ms": 71.581,
+        "returned_rows": 7,
+        "indexes": [
+          "campaign_market_scope",
+          "campaign_media_parent",
+          "companies_pkey",
+          "directions_pkey",
+          "files_pkey",
+          "media_entry_campaign",
+          "records_pkey"
+        ],
+        "asset_lookup_plan_nodes": 2
+      },
+      "lightweight_map_after": {
+        "execution_ms": 23.277,
+        "planning_ms": 12.33,
+        "returned_rows": 7,
+        "indexes": [
+          "campaign_market_scope",
+          "campaign_media_parent",
+          "companies_pkey",
+          "directions_pkey",
+          "media_entry_campaign",
+          "records_pkey"
+        ],
+        "asset_lookup_plan_nodes": 0
+      },
+      "note": "Interactive map mode omits private photo/document/logo subqueries; full PDF capture retains them."
+    },
+    "new_indexes": 0,
+    "schema_changes": 0,
+    "timing_scope": "Local EXPLAIN ANALYZE samples; not a production latency guarantee."
+  },
+  "architecture": {
+    "html": "/campaigns/{id}/map",
+    "api": "/api/v1/campaigns/{id}/map",
+    "points": "/api/v1/campaigns/{id}/map/points",
+    "csv": "/api/v1/campaigns/{id}/map/export.csv",
+    "service": "CampaignMapService",
+    "repository_contract": "CampaignMapRepository",
+    "same_service_for_html_api_points_csv": true,
+    "controllers_own_routes": true,
+    "application_specific_code_in_internal": false,
+    "existing_audited_media_commands_update_map": true,
+    "history_grain": "Distinct completed campaigns for exact agency/client; active assignment + selected active association; actual current campaign excluded."
+  },
+  "frontend": {
+    "all_maintained_browser_sources_typescript": true,
+    "strict_typecheck": true,
+    "build_guard": "scripts/check_frontend.py",
+    "guard_rejects": [
+      "authored JavaScript/JSX/MJS/CJS under assets/public/non-dist static",
+      "inline executable template scripts/events",
+      "bare file inputs outside shared UploadArea"
+    ],
+    "map_entry": "js/campaignMap.CLMbWCTq.js",
+    "map_entry_bytes": 3017,
+    "dynamic_map_renderer": "js/campaign-map.D6kSgIOe.js",
+    "renderer_bytes": 2851,
+    "leaflet_loaded_only_after_map_activation": true,
+    "private_key_data_omitted_from_map_dto": true,
+    "map_image_policy": "App-owned route-group middleware adds exact tile image origin; existing Activity/RFP policies consolidated; other CSP directives retained.",
+    "real_street_map_visually_verified": true,
+    "real_tile_natural_width": 256,
+    "real_street_map_console_errors": 0
+  },
+  "verification": {
+    "all_70_migrations_in_disposable_database": true,
+    "real_repository_and_native_overlay_audit_under_race": true,
+    "native_map_flag_remove_restore_and_stale_point_rejection": true,
+    "duplicate_assignments_count_once_per_completed_campaign": true,
+    "duplicate_location_links_and_wrong_client_target_gates": true,
+    "missing_imports_remain_unknown": true,
+    "oversize_scope_rejected_without_truncation": true,
+    "account_version_and_foreign_market_denial": true,
+    "full_go_tests": true,
+    "go_vet": true,
+    "targeted_service_middleware_routes_race": true,
+    "production_map_browser": true,
+    "read_only_php_source_and_corrected_history_browser": true,
+    "real_source_pdf_command_and_production_browser_regression": true,
+    "document_library_and_audit_browser_regression": true,
+    "typescript_and_vite_build": true
+  },
+  "limits": {
+    "media_associations": 2000,
+    "target_candidates": 10000,
+    "point_records": 12000,
+    "key_rows_per_page": 25,
+    "popup_entries_per_coordinate": 25,
+    "tooltip_pin_labels_per_coordinate": 4
+  },
+  "remaining_gates": [
+    "Saved market-map layers/shapes/drawing are a separate pending workflow.",
+    "Development source cohorts are not continuous synchronization; these samples are not full migration/cutover reconciliation.",
+    "Final PDF and asset/provider requirements remain in existing export feature contracts."
+  ]
+}
