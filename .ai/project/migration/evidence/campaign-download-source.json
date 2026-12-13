@@ -1,0 +1,38 @@
+{
+  "source_revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_worktree_clean": true,
+  "captured_at": "2026-12-12T04:54:03.592831+00:00",
+  "files": {
+    "core/Downloads/Api.php": "c215465cd54549436a4cc77187c6bfdfc79bbd2494afa3bd80f0f82c574f3679",
+    "core/Downloads/PhotoJobs.php": "e85898a1248ba8b441c43fffa0f39a2a25d932ba877441d67e092371dad0abd6",
+    "core/Downloads/AssetPackage.php": "778baf53183ebfd7f9e004b1caf687132c86344f51c3f986809223b8b69ba12e",
+    "core/Downloads/AssetRenderer.php": "e3c511c25e11dc2617d3d3aaa74d02c0328c5d982991f4b3e11d056b5e0c4cb7",
+    "core/Downloads/bin/render-asset.php": "eb8790e22b71def87c8c7463270f29c03afd532942f24325e4ff29a1207a67f1",
+    "includes/campaign_asset_package.php": "e069b2aabdb6091c9e12cf4a8b40576e163bc04ae3f6cbb239777af63f31950e",
+    "js/campaign_asset_package.js": "a91e2d12a501d7e3ee1df981beb3a72e5076f72bb88d3a944dc8ca89bc50e5c8",
+    "generatespecsheets.php": "ac0fcf3a7901de5bfa1aecdad5361dfa7f6350cccedd46cda8ba1b2fdc77f3a0",
+    "proposal_campaignPDF.php": "90ac1bd6af5a3c36c5601f14396975d83a933eebb10f3948485ee272a3ec8235",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6"
+  },
+  "cohorts": [
+    29624,
+    50,
+    28536,
+    29631
+  ],
+  "photos": "Active selected occurrences with assigned imageId; archived inventory remains eligible; no-photo assignments excluded; unavailable assigned bytes become notices.",
+  "markets": "Active selected occurrences, active inventory and an existing market; distinct-board counts; alphabetical market options; numeric market/type canonical plan.",
+  "corrections": [
+    "Freeze business metadata and available source bytes at request.",
+    "Append original custom spec PDFs; explicit standard-sheet fallback for unavailable/invalid originals.",
+    "Five actual weekdays for digital delivery; seven calendar days for static materials."
+  ],
+  "asset_verification": "Byte preservation uses a controlled photo fixture; this does not assert full transfer of production originals.",
+  "boundaries": [
+    "staff only",
+    "no production cutover",
+    "no vendor delivery or printing submission",
+    "no paid map calls in verification"
+  ]
+}
