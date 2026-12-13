@@ -142,7 +142,7 @@ func (rsm *RedisSessionManager) SetValue(sessionID string, key string, value int
 	// Get current session data
 	sessionData, err := rsm.GetSessionByID(ctx, sessionID)
 	if err != nil {
-		log.Println("Session not found:", sessionID)
+		log.Println("Session not found in Redis")
 		return
 	}
 
