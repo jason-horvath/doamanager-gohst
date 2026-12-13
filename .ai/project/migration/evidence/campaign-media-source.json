@@ -1,0 +1,52 @@
+{
+  "source_revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "source_files": [
+    {
+      "path": "summary_proposal.php",
+      "sha256": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba"
+    },
+    {
+      "path": "summaryProposal_billboards.php",
+      "sha256": "f9542cf36219b4f928bdab9c71840159acc2c22b9b0dd0b7b77cd2238befbac5"
+    },
+    {
+      "path": "summaryProposal_billboardsNotUsed.php",
+      "sha256": "6fed78f4835721ab735293badb21b4f130d8245f77c47cb043ba12a818525b7a"
+    },
+    {
+      "path": "summaryProposal_vendorResponses.php",
+      "sha256": "a25c9c9a8c501f6766e2caaa56c1de5d8e7a906208eee17532d7dc248adff847"
+    },
+    {
+      "path": "search_billboards.php",
+      "sha256": "bd2172d8c04618f5df83d4a5b3d3f718929ff27bd7c86918a3c4cb8e39e8648b"
+    },
+    {
+      "path": "edit_proposal.php",
+      "sha256": "eca7a16ec3f7aa5aa3a407d14aef1c68d9fe9496d15c5514d56d19be09420b8b"
+    },
+    {
+      "path": "includes/class/class.proposal.php",
+      "sha256": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e"
+    },
+    {
+      "path": "includes/class/class.proposalBillboard.php",
+      "sha256": "77f424ad4710559d918e4d7e77c9818e59640db7ed5fb52cc9c1f4368d0583d9"
+    },
+    {
+      "path": "summaryProposal_blacklist_billboards.php",
+      "sha256": "b2d7b558c41d9ddabd771c4cba072924272f924ac0c1f3561e159009b43a10cb"
+    },
+    {
+      "path": "search_billboards_blacklist.php",
+      "sha256": "7344814e69a33339cc8feeee30598aadfed3efc4dae60335aae3f3b39084d43f"
+    },
+    {
+      "path": "includes/class/class.proposalBillboardBlacklist.php",
+      "sha256": "79b38a608f49b6ea408ccde7fc9a981970c5a99b43ed9e8825cbc2cd9e3293bd"
+    }
+  ],
+  "source_numeric_markup_cases": 63,
+  "scope": "Core Media selection/pricing/exclusions and connected consumers; pending tools enumerated in campaign-media-parity.csv"
+}
