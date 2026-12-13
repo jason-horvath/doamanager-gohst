@@ -1,0 +1,19 @@
+{
+  "source_snapshot_id": 2,
+  "source_companies": 9998,
+  "canonical_companies": 9998,
+  "source_contacts": 5368,
+  "canonical_contacts": 5368,
+  "company_profile_differences": 0,
+  "company_address_differences": 0,
+  "contact_profile_differences": 0,
+  "contact_address_differences": 0,
+  "company_address_rows": 19996,
+  "contact_address_rows": 5368,
+  "billing_address_differences": 0,
+  "resolved_contact_company_differences": 0,
+  "unresolved_contact_companies": 15,
+  "duplicate_email_groups": 509,
+  "invented_legacy_deletion_times": 0,
+  "new_app_audit_events": 0
+}
