@@ -1,0 +1,24 @@
+{
+  "source_revision": "2cdee8a2b586e3f1faed377827068f11168cb7e0",
+  "source_worktree_clean": true,
+  "files": {
+    "summary_documents.php": "eb3073b16b92e6e1dfbbd462be9ea93d7b5df9b999b85ebb217b2fdba8286bc5",
+    "edit_document.php": "db7c26998acb97d6c595b9e10b03128fa346e940aa7e0f01435e7921463585ec",
+    "downloadFile.php": "8b499f6f15a6dd359b5e88fec1e41104fa1347064a2012fe0d9cdeed1b99f73f",
+    "summaryProposal_vendorDocs.php": "343fe005042c4dcd8a8f992de130107b3023139a13d1be3babee0f03697b9847",
+    "vendor-actions/campaignDocuments.php": "4370126386e57464dbdaf53c2c6763b332615e591dbc523e71cd3299e61f5ab7",
+    "vendor-actions/rfpResponse.php": "4b24c53eb83382b9948e02ead9fe1a866a5db81eeabb266eb63e2c91c7822bbe",
+    "vendor-actions/insertionOrder.php": "628cf390c8a747d0b4fca67f6aacfd58deb0eb7cfee5beef43af1b7e540670b4",
+    "proposal_pdfGen.php": "5046247cc0ec26ffa49f38eb60489234e4bb6696306d22301dc7f4fbb5251dac",
+    "api/documents.php": "96ba4e4a016aae20a79ee01051695a1f96fb2c24ea93ec2325693d6127087cea",
+    "includes/class/class.document.php": "a1719aededf7749ad7f4a57c41fb4586b158d4642ba8af8e44a685b3847c242e",
+    "includes/class/class.documentLookup.php": "ea024fce2fa9f833ba98f644a03bc4ac2847867a774a58495d08dcebb1dcb530",
+    "includes/class/class.proposalVendorDocument.php": "4d2fa0408361592efa6b3f3bda0846e4eb6a17dba8ba116a14dc32130a164ff2",
+    "includes/class/class.proposalOrderDocument.php": "3e1b7a79b6852c08ada26482f911569a596f866b0a219c78bbadd06dd6808a94",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.insertionOrder.php": "c33d58e9c690bfe032f3adaa5ea2bc2179381c5c77dd5857c06c353d4207eb2d",
+    "js/main.js": "fd81d0eee79222e5d3030bcf11a35c7c6877403bc18405e8f99dd682432c0a27",
+    "migrations/2026_04_22_120000_insert_vendor_shared_document_type.sql": "a023fac10c7e236fdb536bc132f0211a69ba845a6284c36ec55eb13bc59ea01e",
+    "migrations/2026_08_14_111900_insert_custom_spec_sheet_document_type.sql": "597bc151dfdfef66190d5083e159976f0e45c597bdbb37e5c316d23c190a1330"
+  }
+}
