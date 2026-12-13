@@ -134,6 +134,22 @@ run_env_init() {
 
 load_env_if_present
 
+# A background job is the sole owner of this checkout's development servers.
+# Re-running the usual foreground command reuses it instead of spawning rivals.
+if [[ "$(uname -s)" == "Darwin" ]]; then
+    case "$COMMAND" in
+        dev|dev:remote|server:start)
+            if python3 "$CMD_DEV_DIR/dev_service.py" running >/dev/null 2>&1; then
+                exec python3 "$CMD_DEV_DIR/dev_service.py" status
+            fi
+            ;;
+        dev:down|destroy|server:stop)
+            if python3 "$CMD_DEV_DIR/dev_service.py" running >/dev/null 2>&1; then
+                python3 "$CMD_DEV_DIR/dev_service.py" stop || exit 1
+            fi
+            ;;
+    esac
+fi
 
 wait_for_postgres() {
     spinner="/|\\-"
@@ -168,6 +184,18 @@ wait_for_postgres() {
 }
 
 case "$1" in
+    dev:background)
+        exec python3 "$CMD_DEV_DIR/dev_service.py" start
+        ;;
+    dev:status)
+        exec python3 "$CMD_DEV_DIR/dev_service.py" status
+        ;;
+    dev:logs)
+        exec python3 "$CMD_DEV_DIR/dev_service.py" logs
+        ;;
+    dev:stop)
+        exec python3 "$CMD_DEV_DIR/dev_service.py" stop
+        ;;
     env:init)
         shift
         run_env_init "$@"
@@ -420,6 +448,10 @@ case "$1" in
         echo "  destroy               - Destroy the development environment including docker, sql files: npm, docker, vite, gohst"
         echo "  build                 - Build the development environment with dockersql files: npm, docker, vite, gohst"
         echo "  dev                   - Bring up the development environment: npm, docker, vite, gohst"
+        echo "  dev:background        - Run Go and Vite independently of the terminal (macOS; existing DB)"
+        echo "  dev:status            - Check the background service and both HTTP servers"
+        echo "  dev:logs              - Follow Go, Vite and background service logs"
+        echo "  dev:stop              - Stop background Go/Vite; keep databases running"
         echo "  dev:remote            - Start dev without Docker (connects to remote DB from .env)"
         echo "  dev:down              - Bring down the development environment: npm, docker, vite, gohst"
         echo "  env:init              - Generate .env from .env.example, stripping comments and filling project template tokens"
