@@ -1,0 +1,180 @@
+{
+  "verified_at": "2026-12-12T18:10:32.790081+00:00",
+  "scope": "Proposal Billing Dates and contextual TypeScript/upload follow-through",
+  "source_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_worktree_clean": true,
+  "source_files_sha256": {
+    "summaryProposal_billing.php": "f4777d9e47e2bbbfa62f98bbd3e9b9279bb048c4c8dc4807409e4532356de0bb",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.sql.php": "10bd961ae4f78e5cb479e8dcd2352de59990e8a2a13d04566fb11664b4862ec2",
+    "migrations/2025_01_08_090000_quickbooks_company_table_fields.sql": "7639fe4a8614a2eec644098d4288fb26c5a19db100208be5151cb52107b12ffb"
+  },
+  "source_oracle": {
+    "cases": [
+      {
+        "campaign_id": 30,
+        "basis": "Four-week installments",
+        "source_lines": 8,
+        "native_lines": 8,
+        "matched_cells": 8,
+        "matched_cents": "0",
+        "diagnostic_codes": [],
+        "request_ms": 127
+      },
+      {
+        "campaign_id": 2152,
+        "basis": "Calendar-month installments",
+        "source_lines": 12,
+        "native_lines": 12,
+        "matched_cells": 12,
+        "matched_cents": "720000",
+        "diagnostic_codes": [],
+        "request_ms": 49
+      },
+      {
+        "campaign_id": 2782,
+        "basis": "Whole flight at start",
+        "source_lines": 5,
+        "native_lines": 10,
+        "matched_cells": 5,
+        "matched_cents": "10560000",
+        "diagnostic_codes": [
+          "whole-flight-group"
+        ],
+        "request_ms": 34
+      },
+      {
+        "campaign_id": 7570,
+        "basis": "Custom per diem",
+        "source_lines": 0,
+        "native_lines": 0,
+        "matched_cells": 0,
+        "matched_cents": "0",
+        "diagnostic_codes": [],
+        "request_ms": 32
+      },
+      {
+        "campaign_id": 8277,
+        "basis": "One period at start",
+        "source_lines": 1,
+        "native_lines": 1,
+        "matched_cells": 1,
+        "matched_cents": "277500",
+        "diagnostic_codes": [],
+        "request_ms": 60
+      },
+      {
+        "campaign_id": 29624,
+        "basis": "Four-week installments",
+        "source_lines": 6,
+        "native_lines": 6,
+        "matched_cells": 6,
+        "matched_cents": "1450625",
+        "diagnostic_codes": [],
+        "request_ms": 47
+      },
+      {
+        "campaign_id": 21172,
+        "performance_sample": true,
+        "request_ms": 112,
+        "matching_rows": 1,
+        "matching_dates": 13,
+        "matching_charges": 13
+      }
+    ],
+    "comparison": "Rounded source charge cents grouped by date and board/custom line; native creative assignments remain distinct.",
+    "per_diem_limit": "No active per-diem source campaign exists in the inspected source; inactive case plus independent leap-year/month-end fixtures cover this basis."
+  },
+  "billing_browser": {
+    "matrix": true,
+    "filters": true,
+    "exactCSV": true,
+    "staleExportConflict": true,
+    "private": true,
+    "anonymousDenied": true,
+    "stickyOffsets": true,
+    "responsive": true,
+    "scopedTypeScript": true,
+    "variantUploadBundle": true,
+    "dottedDropArea": true,
+    "actualDrop": true,
+    "clearSelection": true,
+    "noBrowserErrors": true
+  },
+  "verification": {
+    "full_go_tests": true,
+    "go_vet": true,
+    "billing_services_routes_race_tests": true,
+    "fresh_70_migrations": true,
+    "postgres_billing_with_audited_edits_delete_restore_race": true,
+    "native_history_actor_timestamp_saved_amount_asserted": true,
+    "production_billing_browser": true,
+    "actual_php_read_only_oracle_browser": true,
+    "document_library_and_record_audit_disposable_browser_regression": true,
+    "real_source_flights_53772_assignments_and_native_command_race_regression": true,
+    "production_flights_full_workflow_browser": true,
+    "typescript_strict_typecheck_and_vite_build": true
+  },
+  "performance": {
+    "campaign": 21172,
+    "assignment_query": {
+      "planning_ms": 5.956,
+      "execution_ms": 24.463,
+      "result_rows": 210,
+      "indexes": [
+        "flights_parent"
+      ]
+    },
+    "selected_media_before": {
+      "planning_ms": 55.54,
+      "execution_ms": 481.188,
+      "result_rows": 1,
+      "indexes": [
+        "media_entry_campaign"
+      ]
+    },
+    "selected_media_after": {
+      "planning_ms": 67.631,
+      "execution_ms": 1.198,
+      "result_rows": 1,
+      "indexes": [
+        "campaign_media_parent",
+        "media_entry_campaign"
+      ]
+    },
+    "inventory_labels_query": {
+      "planning_ms": 8.679,
+      "execution_ms": 6.665,
+      "result_rows": 1,
+      "indexes": [
+        "companies_pkey",
+        "flights_parent",
+        "markets_pkey",
+        "records_pkey"
+      ]
+    },
+    "correction": "Explicit current snapshot bind uses the existing snapshot-leading selected-Media index; no index/schema added."
+  },
+  "assets": {
+    "billing_entry": "js/campaignBilling.DKavMgqI.js",
+    "billing_entry_bytes": 445,
+    "billing_imports": [],
+    "document_form_composition_entry": "js/documentLibraryForm.BJ6DV02H.js",
+    "raw_file_input_only_in_shared_upload_component": true,
+    "existing_uploads_dotted": true,
+    "sized_variant_upload_bundle": true,
+    "grid_upload_only_capture_page": true
+  },
+  "document_architecture": "Existing one master catalog, immutable file versions and typed durable associations retained; owner-picker and upload composition entries separated.",
+  "runtime": {
+    "go_ready": "http://localhost:62389",
+    "vite_ready": "http://127.0.0.1:62401"
+  },
+  "limitations": [
+    "Samples are not exhaustive historical financial reconciliation.",
+    "No active per-diem source campaign with billable assignments was present; all per-diem bases and calendar/stage gates have independent fixtures.",
+    "Per-diem source media-only/unmultiplied spot rule retained; saved one-off extras explicitly unallocated.",
+    "Billing is the calculated schedule; invoice/payment/provider-export workflows remain separate.",
+    "Source archive/file transfer and production cutover remain governed by existing migration gates."
+  ]
+}
