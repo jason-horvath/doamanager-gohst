@@ -1,0 +1,128 @@
+{
+  "verified_at": "2026-12-13T03:54:01.910234+00:00",
+  "scope": "Core Signal/native planner and single-installation encrypted integration settings; full legacy planner parity remains gated in proposal-planner.md.",
+  "source": {
+    "php_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "php_worktree_clean": true,
+    "signal_head": "6bab758380d46b79e6606b9d131583d38dc93e80",
+    "signal_existing_local_edits_preserved": true,
+    "exclusion_memberships_captured": 0,
+    "source_access": "Read-only source inspection/export and pure PHP feature characterization; no source changes."
+  },
+  "verification": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_production_build": true,
+    "original_feature_vector_comparison": true,
+    "fresh_migrations": 77,
+    "isolated_postgres_and_race_checks": true,
+    "actual_local_signal_inference": true,
+    "actual_model": "board-ranker-geo-v1",
+    "record_accountability_regression": true,
+    "shared_map_geography_regression": true,
+    "main_business_records_unchanged_by_qa": true
+  },
+  "browser": {
+    "actualModel": "board-ranker-geo-v1",
+    "frozenSource": true,
+    "completeRankedSet": true,
+    "cardPagination": true,
+    "lazyPhotos": true,
+    "checkedAcrossPages": true,
+    "linkedPlanningMap": true,
+    "atomicReviewedSynchronize": true,
+    "baselineReview": true,
+    "csrf": true,
+    "staleReject": true,
+    "privatePayload": true,
+    "responsive": true,
+    "noBrowserErrors": true
+  },
+  "settings_browser": {
+    "staffOnly": true,
+    "maskedSecret": true,
+    "blankPreservesKey": true,
+    "explicitClear": true,
+    "environmentOverride": true,
+    "sameConfigurationAcrossHosts": true,
+    "csrf": true,
+    "staleRevision": true
+  },
+  "main_read_only_smoke": {
+    "readOnlyBusinessData": true,
+    "results": [
+      {
+        "path": "/admin/integrations",
+        "status": 200,
+        "mainCount": 1,
+        "headingCount": 1,
+        "bodyWidth": 1440,
+        "viewport": 1440,
+        "secretValues": false,
+        "assets": [
+          "http://127.0.0.1:62401/@vite/client",
+          "http://127.0.0.1:62401/assets/js/pages/integration-settings.ts",
+          "http://127.0.0.1:62401/assets/js/components/notifications.ts",
+          "http://127.0.0.1:62401/assets/js/components/downloads-status.ts"
+        ]
+      },
+      {
+        "path": "/campaigns/29624/planner",
+        "status": 200,
+        "mainCount": 1,
+        "headingCount": 1,
+        "bodyWidth": 1440,
+        "viewport": 1440,
+        "secretValues": false,
+        "assets": [
+          "http://127.0.0.1:62401/@vite/client",
+          "http://127.0.0.1:62401/assets/js/pages/planner.ts",
+          "http://127.0.0.1:62401/assets/js/components/notifications.ts",
+          "http://127.0.0.1:62401/assets/js/components/downloads-status.ts"
+        ]
+      }
+    ]
+  },
+  "performance_changes": [
+    "Forty-card indexed batches; batched quote/history reads; no per-card provider calls.",
+    "Polling, card-page authorization and baseline authorization exclude frozen payload from run reads.",
+    "Transactional bulk COPY for completed card results.",
+    "Page-specific TypeScript, lazy Leaflet/geography and 400px lazy photo observer."
+  ],
+  "docker": {
+    "existing_shared_service_reused": "http://127.0.0.1:8091",
+    "compose_profile_validated": true,
+    "optional_new_image_build_verified": false,
+    "build_limit": "Docker Hub metadata fetch for python:3.13-slim-bookworm timed out; shared container was not modified."
+  },
+  "logs": {
+    "tmp/planner-verification.log": {
+      "sha256": "687efc32676636946be93b94bde20e56e0dec3f515984623c4b64599a467c76a",
+      "bytes": 7961
+    },
+    "tmp/planner-all-go.log": {
+      "sha256": "c50c9fd34b4e2e438e267dda7c7725fa194c675a97ec49fd157677c344626818",
+      "bytes": 2090
+    },
+    "tmp/planner-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-feature-parity.log": {
+      "sha256": "5bea73b34773095ce21d9db02156cf1bcbda9f343d2a1f79a521a6a0a8f307b4",
+      "bytes": 273
+    },
+    "tmp/planner-build.log": {
+      "sha256": "59e8d4db3d6dc5e567c9332f7f5350641b0d89c958c3270ac64f53f54a595dfa",
+      "bytes": 2934
+    },
+    "tmp/planner-audit-verification.log": {
+      "sha256": "9ab18b22d301ddc0c4c709e9156de55b8857e09e94508c5b8a1c0736bebf13f9",
+      "bytes": 7183
+    },
+    "tmp/planner-geography-regression.log": {
+      "sha256": "768ccfa709110e17756e38da36d3d8cc6f5b98f8001b3cec40e64e90e2bdd898",
+      "bytes": 7305
+    }
+  }
+}
