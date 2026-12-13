@@ -2,6 +2,8 @@
 
 User direction: keep every AI feature and use the newer AI Planner's layout/interaction patterns as the main UI reference. Rebuild the patterns using templ, Tailwind and scoped TypeScript rather than copying its mixed PHP/CSS/JavaScript implementation.
 
+The [AI image-tool parity contract](ai-image-tools.md) separately inventories analysis/scoring, Gemini cleanup/remastering, sales enhancement, POP editing/history/restore, manual tools and their asset/database side effects. These are required migration features, not just provider integrations.
+
 ## What was verified from source
 
 `summaryProposal_aiPlanner.php` is a full-viewport modal workspace: white surface, restrained slate/blue colors, compact actions, expandable planning inputs, plan-history tabs, selection metrics, contextual help, comparison detail, and a split map/inventory review. It exposes distinct actions to add checked units and to synchronize the entire selected plan, preserving removed association history. It is approximately 480 KB of mixed server/UI code; use its product behavior and visual hierarchy, not its file boundaries.
