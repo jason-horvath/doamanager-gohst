@@ -2,6 +2,8 @@
 
 Audit: November 16, 2026, read-only local Docker snapshots. Proposed target entities below are design candidates, not an approved physical schema or executed migration.
 
+User-confirmed semantics: `rowStatus` is soft deletion; `status` is a separate business state. Preserve both independently. Unknown deletion dates need source-marker provenance rather than an invented import-time timestamp. See the [column-level ledger](evidence/legacy-field-parity.csv) for discovered fields and open mappings.
+
 ## Measured baseline
 
 | Observation | DOA (`doa_manager`) | IDON (`doa_idon_manager`) |
@@ -46,7 +48,7 @@ Partition only when measured retention/query volume justifies it, particularly e
 
 | Area | Proposed entities / relationships | Migration intent |
 | --- | --- | --- |
-| Installation | Installation configuration; per-installation databases and storage namespace | Keep DOA and IDON isolated; explicit host mapping, same schema migration version |
+| Application | Explicit DOA deployment configuration and environment-separated database/storage | One DOA application; no IDON import, host-based pool selection or tenant framework |
 | Organizations and identity | `accounts`, account emails/credentials; company contacts, account-company memberships, membership roles, contact responsibilities, recipient defaults, invitations/recovery tokens | Separate authentication from CRM contacts; preserve multi-company relationships and notification routing; see [identity plan](identity.md) |
 | Companies | Companies with explicit kinds, addresses/billing profiles, associations, teams/plants/memberships | Preserve parent/corporate/agency/vendor distinctions and scoped settings |
 | Inventory | Units/faces, vendor ownership history, external references, specifications, market/location, rate history, images/assets/spec sheets | Preserve physical identity and history across owner changes; no new cloned-unit identity for a routine transfer |
@@ -104,3 +106,5 @@ PostGIS should replace slow/manual spatial evaluation where semantics match. pgv
 Resolve with business owners: ambiguous duplicate selections; missing parent references; original vs corrected dates; unknown coordinates; retain/archive horizons; canonical unit identity after transfers; billing/proration/rounding edge cases; layout fallback precedence; contact responsibility/default-recipient semantics; and which older views/reports are active. Do not silently resolve these by copying whichever row MySQL returns first.
 
 The full source export/import and row-accounting contract is defined in [data export/import](data-export-and-import.md). Historical data remains retrievable in the replacement application. Mail history is preserved in full but is not automatically eligible for dispatch; see [email delivery](email-delivery.md).
+
+[Purchase/financial history and analytics](financial-history.md) is a mandatory acceptance contract. Preserve every legacy fact and file, stage foreign-key repairs with retained source IDs/exception records, reconcile exact historical values and label any corrected analytical definitions. Do not satisfy new constraints by discarding historical children or fabricating business parents.
