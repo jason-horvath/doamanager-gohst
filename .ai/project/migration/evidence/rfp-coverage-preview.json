@@ -1,0 +1,14 @@
+{
+  "snapshot_id": 1,
+  "base_snapshot_id": 7,
+  "captured_at": "2026-12-09T14:28:42.088452Z",
+  "index_counts": {
+    "location": 1359371,
+    "location_lists": 12058,
+    "proposal_locations": 10382,
+    "rfp_queue_cohort": 239945
+  },
+  "original_type_1_queue_rows": 371051,
+  "source_marked_sent_rows_not_transport_confirmation": 368361,
+  "count_differences": 0
+}
