@@ -6,13 +6,14 @@ APP_BUILD_CMD="templ generate"
 APP_COMPILE_CMD="go build -o tmp/main ./cmd/web/main.go"
 APP_RUN_CMD="./tmp/main"
 
-# Load .env file if it exists
-if [ -f .env ]; then
-    export $(grep -v '^#' .env | xargs)
-fi
-
-# Read APP_PORT from the environment or default to 5000
-APP_PORT=${APP_PORT:-3030}
+# The application loads its own .env on each restart. Read only public runner
+# settings here; do not export a stale copy of every secret into future builds.
+load_app_location() {
+    cd "$ROOT_DIR" || return 1
+    APP_PORT="$(node --input-type=module -e 'import "dotenv/config"; console.log(process.env.APP_PORT || "3030")')"
+    APP_URL="$(node --input-type=module -e 'import "dotenv/config"; console.log(process.env.APP_URL || `http://localhost:${process.env.APP_PORT || "3030"}`)')"
+}
+load_app_location
 
 gohst_log_header() {
     echo "
@@ -34,32 +35,55 @@ gohst_log_header() {
 "
 }
 
-# Function to determine the correct watch command based on OS
+# Watch source inputs only. Database files, uploads, generated assets and
+# sessions are deliberately outside this set. Vite owns CSS/TypeScript watching.
 get_watch_command() {
-    # Mac OS
+    local watch_paths
+    local paths=("$ROOT_DIR/app" "$ROOT_DIR/internal" "$ROOT_DIR/cmd/web" "$ROOT_DIR/views" "$ROOT_DIR/go.mod" "$ROOT_DIR/go.sum")
+    [ ! -f "$ROOT_DIR/.env" ] || paths+=("$ROOT_DIR/.env")
+    printf -v watch_paths '%q ' "${paths[@]}"
     if [[ "$(uname -s)" == "Darwin" ]]; then
-        echo "fswatch -r --event Updated --event Created --event Removed \
-            -e '/\.git/' \
-            -e '/\.git/index.lock' \
-            -e '/vendor/' \
-            -e '/cmd/dev/' \
-            -e '/tmp/' \
-            -e '/node_modules/' \
-            -e '/static/dist/' \
-            -e '/static/.vite/' \
-            -e '/logs/' \
-            -e '\.rdb$' \
-            -e '_templ\.go$' \
-            \"$WATCH_DIR_ABS\""
-    # Linux Distros
+        echo "fswatch -r --latency 1 --event Updated --event Created --event Removed -e '_templ\\.go$' $watch_paths"
     elif [[ "$(uname -s)" == "Linux" ]]; then
-        echo "inotifywait -m -r -e modify,create,delete \
-            --exclude '(\.git|vendor|cmd/dev|tmp|node_modules|static/dist|static/.vite|logs|\.rdb|_templ\.go)' \
-            \"$WATCH_DIR_ABS\""
+        echo "inotifywait -m -r -e modify,create,delete --format '%w%f' --exclude '_templ\\.go$' $watch_paths"
     else
-        echo "❌❌❌ Unsupported OS. Exiting. ❌❌❌" >&2
-        exit 1
+        echo "Unsupported watcher platform" >&2
+        return 1
     fi
+}
+
+signal_browser_reload() {
+    local attempt
+    for attempt in {1..50}; do
+        if curl --fail --silent --max-time 1 "http://localhost:$APP_PORT/" > /dev/null; then
+            touch "$ROOT_DIR/.gohst-reload"
+            return 0
+        fi
+        sleep 0.1
+    done
+    echo "Server did not become ready; see tmp/gohst.log." >&2
+    return 1
+}
+
+# Scope process control to this checkout's listener. Browser connections and
+# another project's listener must never be terminated by a development reload.
+stop_app_listener() {
+    local pid cwd attempt
+    for pid in $(lsof -nP -tiTCP:"$APP_PORT" -sTCP:LISTEN 2>/dev/null); do
+        cwd="$(lsof -a -p "$pid" -d cwd -Fn 2>/dev/null | sed -n 's/^n//p')"
+        if [ "$cwd" != "$ROOT_DIR" ]; then
+            echo "Port $APP_PORT belongs to a different project; refusing to stop it." >&2
+            return 1
+        fi
+        kill -TERM "$pid" 2>/dev/null || true
+        for attempt in {1..30}; do
+            lsof -a -p "$pid" -iTCP:"$APP_PORT" -sTCP:LISTEN >/dev/null 2>&1 || break
+            sleep 0.1
+        done
+        if lsof -a -p "$pid" -iTCP:"$APP_PORT" -sTCP:LISTEN >/dev/null 2>&1; then
+            kill -KILL "$pid" 2>/dev/null || true
+        fi
+    done
 }
 
 # Run the build command and surface errors in the terminal.
@@ -98,15 +122,17 @@ run_build() {
 # Watch for changes in the WATCH_DIR
 watch_for_changes() {
     # Convert WATCH_DIR to an absolute path
-    WATCH_DIR="$ROOT_DIR"
+    WATCH_DIR="$ROOT_DIR (source inputs only)"
 
     echo "🔄 Watching for file changes in $WATCH_DIR - Restarting on changes!"
      # Restart the application
     echo "🚀 Starting Gohst server..."
     cd "$ROOT_DIR" || exit 1
     gohst_log_header > "tmp/gohst.log"
+    stop_app_listener || return 1
     if run_build; then
-        nohup $APP_RUN_CMD >> tmp/gohst.log 2>&1 & disown
+        nohup $APP_RUN_CMD < /dev/null >> tmp/gohst.log 2>&1 & disown
+        signal_browser_reload
         echo "👻 Gohst server started! 👻"
         echo "----------------------------"
         echo "Go to: $APP_URL"
@@ -118,11 +144,9 @@ watch_for_changes() {
 
     WATCH_CMD=$(get_watch_command)
 
-    eval $WATCH_CMD | while read FILE_CHANGE; do
+    eval "$WATCH_CMD" | while IFS= read -r FILE_CHANGE; do
         clear
 
-        # Stop Vite
-        "$VITE_PROCESS" "stop"
 
         # Ensure FILE_CHANGE is not empty
         if [ -n "$FILE_CHANGE" ]; then
@@ -134,41 +158,25 @@ watch_for_changes() {
 
         echo "🔄 Detected changes. Restarting server..."
 
-        # Kill process running on APP_PORT
-        echo "🛑 Stopping process on port $APP_PORT..."
-        echo -n "⌛ Waiting for process to fully exit..."
-        # Wait until the port is free
-        until ! lsof -ti :$APP_PORT >/dev/null; do
-            echo -n "."
-            kill -9 $(lsof -ti :$APP_PORT) 2>/dev/null
-            sleep 0.2 # Give it some time to fully release
-        done
+        stop_app_listener || continue
 
-        echo ""
-        echo "✅ Process on port $APP_PORT fully stopped!"
-
+        load_app_location
         # Restart the application
         echo "🚀 Restarting Gohst server..."
         cd "$ROOT_DIR" || exit 1
         echo "👻 Gohst server restarting..." >> "tmp/gohst.log"
         if run_build; then
-            nohup $APP_RUN_CMD >> tmp/gohst.log 2>&1 & disown
-            # start Vite
-            "$VITE_PROCESS" "start"
+            nohup $APP_RUN_CMD < /dev/null >> tmp/gohst.log 2>&1 & disown
+            signal_browser_reload
             echo "👻 Gohst server restarted! 👻"
             echo ""
         else
             echo "⚠️  Server is down. Fix the error above and save a file to trigger a rebuild."
             echo ""
-            "$VITE_PROCESS" "start"
         fi
     done
 
-    # Kill process running on APP_PORT
-    if lsof -ti :$APP_PORT >/dev/null; then
-        echo "🛑 Stopping process on port $APP_PORT..."
-        kill -9 $(lsof -ti :$APP_PORT)
-    fi
+    stop_app_listener
 
     echo ""
     echo ""
@@ -178,18 +186,7 @@ watch_for_changes() {
 
 # Stop the server
 stop_server() {
-    echo "🛑 Stopping all processes on port $APP_PORT..."
-    lsof -ti :$APP_PORT | xargs kill -9 2>/dev/null
-
-    sleep 2
-
-    # Force kill lingering processes
-    if lsof -ti :$APP_PORT >/dev/null; then
-        lsof -ti :$APP_PORT | xargs kill -9 2>/dev/null
-        echo "🛑 Force killed remaining processes!"
-    fi
-
-    echo "🛑 Stopped all processes on port $APP_PORT!"
+    stop_app_listener
 }
 
 # Handle script arguments
