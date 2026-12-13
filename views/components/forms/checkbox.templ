@@ -7,7 +7,7 @@ templ CheckBoxInput(v ft.CheckBox) {
 		for _, opt := range v.Options {
 			<label class="flex items-center gap-2 cursor-pointer">
 				<input
-					class="w-4 h-4 rounded border-gray-300 text-sky-600 focus:ring-sky-500 dark:border-gray-600 dark:bg-gray-800"
+					class="w-4 h-4 rounded border-slate-300 bg-white text-brand-600 focus:ring-brand-600"
 					{ v.TemplAttrs()... }
 					type="checkbox"
 					id={ opt.ID }
