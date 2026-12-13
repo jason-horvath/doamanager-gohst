@@ -1,679 +1,147 @@
-# Gohst 👻
+# DOA Manager on GOHST
 
-A modern Go web framework with clean architecture and powerful development tools. Gohst provides a solid foundation for building scalable web applications with a clear separation between framework and application code.
+This is the Go/PostgreSQL replacement for DOA Manager. The current implementation includes staff authentication, the shared left-navigation shell and company/contact/inventory directories and a campaign workspace with market breakdowns backed by real partial legacy snapshots. Company/contact profile and billing editing, responsibility defaults, soft delete/restore, change history and Tiptap campaign brief editing are implemented. The workstream, notification bell/inbox, personalized event subscriptions and transactional activity for current edits are implemented. Vendor access now has explicit company memberships, single-use invitations and account self-service. The core RFP workflow supports staff recipient/batch publication, vendor drafts/autosave and submit/decline, and staff review/reopen with real migrated availability history. Financial workflows, remaining vendor campaign workflows, broader editing and the full legacy/file migration remain planned work.
 
-## Architecture
+Read [.ai/project/scope.md](.ai/project/scope.md) first, then the [migration plan](.ai/project/migration/plan.md) and [implementation status](.ai/project/migration/implementation-status.md). The target is DOA only; existing IDON production/charting stays in place.
 
-Gohst follows a **layered architecture** with clean separation of concerns:
+Campaign Notes now supports imported history, formatted create/edit, search/sort/pagination, revision protection, audit and soft delete/restore at `/campaigns/{id}/notes`. All 2,291 original notes and 2,291 ownership rows are preserved in a separate source stream. Run `go run ./cmd/legacy export-notes -out tmp/private-notes.ndjson`, then `go run ./cmd/legacy import-notes -file tmp/private-notes.ndjson` against this application's development database after migrations. `go run ./cmd/legacy verify-notes` reports aggregate reconciliation; `python3 scripts/verify_campaign_notes.py` verifies commands and browser behavior in disposable databases. Source changes require a reviewed merge before reimport; shared cross-record edits require ownership review. The campaign [checklist](.ai/project/migration/evidence/campaign-summary-parity.csv) tracks remaining workflows section by section.
 
-- **Framework Layer** (`internal/`) - Core framework functionality that can be reused across projects
-- **Application Layer** (`app/`) - Your specific business logic and application configuration
-- **Interface-based Dependency Injection** - Framework depends on app through well-defined interfaces
+Campaign Contacts at `/campaigns/{id}/contacts` provides the four responsibility selections, vendor/contact defaults, inventory/media/history filters, expandable vendor groups, explicit native contact/vendor creation and selection history shared with RFP publication. Saves preserve omitted/filtered rows and reject stale revisions. Adding a business contact creates no account, membership or mail. `PATCH /api/v1/campaigns/{id}/contacts` accepts `items` with `contact_id`, the current `revision` (zero for an unassigned contact), and a complete four-boolean `roles` object; incomplete role objects are rejected to prevent accidental clearing. Run `python3 scripts/verify_campaign_contacts.py` for independent current-MySQL eligibility/default checks and isolated command/browser verification. Existing development source snapshots are retained; fresh-data reconciliation fixtures do not overwrite reviewed canonical CRM changes.
 
-This design allows the framework to evolve independently while keeping your application code clean and testable.
+## Local development
 
-## Features
+Requirements: Go matching `go.mod`, Node/npm, Docker, and the `templ` CLI.
 
-- 🏗️ **Clean Architecture** - Separation between framework and application layers
-- � **Interface-based DI** - Framework depends on app through interfaces, not direct coupling
-- �🚀 **Hot-reloading** - Go server using Air for rapid development
-- 🎨 **Modern Frontend** - Vite for asset building with TypeScript, Tailwind CSS
-- 🐳 **Docker Development** - Postgres and PgAdmin in containers
-- 📦 **Flexible Sessions** - File or Redis-based session storage
-- 🗄️ **Advanced Database** - Multi-database support with generic models and relationships
-- 🔄 **Robust Migrations** - Database migrations and seeding with batch tracking
-- 🛠️ **Template System** - HTML rendering with layouts, partials, and custom functions
-- ⚙️ **Rich Configuration** - Environment-based config with feature flags and validation
-- 🔐 **Authentication** - Built-in auth with role-based permissions
-- 📝 **Form Handling** - Type-safe forms with validation and error handling
+1. Copy `.env.example` to `.env`, set a unique database password and choose available app/database ports. Use `SESSION_STORE=file` locally. The default PostgreSQL port is 5547, separate from legacy MySQL.
+2. Run `docker compose up -d postgres`.
+3. Run `go run ./cmd/migrate run` against this application's **new development database**. This creates the foundation schema; it does not import legacy data.
+4. Run `npm ci` and `npm run dev` in one terminal, then `go run ./cmd/web` in another.
+5. Open the configured `APP_URL`. `/` is public; `/auth/login` signs in; `/dashboard`, `/account`, the directories and their APIs require an active staff administrator account.
 
-## Directory Structure
+On macOS, run Go and Vite independently of the terminal/Codex using the existing configured database:
 
-```
-gohst/
-├── app/                        # 🏢 APPLICATION LAYER
-│   ├── config/                 # App-specific configuration
-│   │   ├── app.go             # Feature flags, pagination, uploads
-│   │   ├── db.go              # Database connections setup
-│   │   └── README.md          # Configuration documentation
-│   ├── controllers/           # Application controllers
-│   ├── helpers/               # App-specific template functions
-│   ├── models/                # Business domain models
-│   ├── routes/                # Application route definitions
-│   └── services/              # Business logic services
-├── internal/                   # 🔧 FRAMEWORK LAYER
-│   ├── auth/                  # Authentication framework
-│   ├── config/                # Framework configuration & interfaces
-│   ├── controllers/           # Base controller functionality
-│   ├── db/                    # Database connection management
-│   ├── forms/                 # Form handling and validation
-│   ├── middleware/            # HTTP middleware (auth, CSRF, logging)
-│   ├── migration/             # Database migration engine
-│   ├── models/                # Generic model base with relationships
-│   ├── render/                # Template rendering and asset management
-│   ├── routes/                # Route registration and handling
-│   ├── session/               # Session management (file/Redis)
-│   ├── utils/                 # Framework utilities
-│   └── validation/            # Input validation framework
-├── cmd/                        # 🚀 COMMANDS
-│   ├── migrate/               # Database migration CLI
-│   ├── web/                   # Main web application
-│   └── dev/                   # Development tools
-│       ├── gohst_server       # Development server control
-│       ├── docker_sql_build   # Database setup
-│       └── docker_sql_clear   # Database cleanup
-├── database/                   # 📊 DATABASE
-│   ├── migrations/            # SQL migration files
-│   └── seeds/                 # SQL seed files
-├── views/                      # 🎨 VIEWS (templ)
-│   ├── layouts/               # Page layout templates
-│   ├── components/            # Reusable templ components
-│   ├── partials/              # Partial templates
-│   ├── auth/                  # Auth page templates
-│   └── pages/                 # General page templates
-├── assets/                     # 🎨 FRONTEND ASSETS
-│   ├── css/                   # Stylesheet sources
-│   ├── js/                    # JavaScript/TypeScript sources
-│   └── icons/                 # SVG icons
-├── static/                     # 📁 STATIC FILES
-│   ├── dist/                  # Compiled frontend assets (Vite output)
-│   ├── images/                # Static images
-│   └── uploads/               # User uploads
-├── docker/                     # 🐳 DOCKER
-│   ├── postgres/              # Postgres container setup
-│   └── pgadmin/               # PgAdmin configuration
-├── tmp/                        # 🗂️ TEMPORARY
-│   ├── sessions/              # File-based sessions
-│   └── build-errors.log       # Development logs
-├── .air.toml                   # Air hot-reload configuration
-├── .env                        # Environment variables
-├── docker-compose.yml          # Docker services
-├── gohst                       # 👻 CLI tool
-├── go.mod                      # Go module
-├── package.json               # Frontend dependencies
-├── tailwind.config.js         # Tailwind CSS configuration
-└── vite.config.js             # Vite build configuration
+```sh
+./gohst dev:background  # start, or reuse the running service
+./gohst dev:status      # check Go and Vite readiness
+./gohst dev:logs        # follow build, app and Vite logs
+./gohst dev:stop        # stop Go/Vite; leave databases running
 ```
 
-## Getting Started
+This runs for the current macOS login session and installs no login item. After logout/reboot, start it again once the database is available. Normal `./gohst dev` reuses this service when it is already running. Database files, private uploads and sessions do not trigger source rebuilds; Go reloads keep the same Vite process. Asset host binding follows `VITE_ORIGIN` (or `VITE_HOST`), so browser URLs and the Vite listener stay aligned.
 
-### 1. Clone and Setup
+There are no shared/demo account passwords and no public registration. Provision an initial staff administrator with:
 
-```bash
-git clone https://github.com/jason-horvath/gohst.git
-cd gohst
-./gohst env:init
+```sh
+go run ./cmd/admin -email you@company.com -first-name First -last-name Last -password-stdin
 ```
 
-### 2. Configure Your Application
+Supply the password on standard input using your preferred protected input mechanism, then end input. It is not accepted as a command-line argument or printed. Provisioning adds a new account and fails on a duplicate email; it does not reset another person's credentials. External membership/invitation flows are a later identity migration milestone.
 
-Edit `.env` with your specific settings:
+The local `.env` is ignored. Use runtime-provided secrets/identity in production. Do not copy legacy environment credentials or business exports into this repository. Do not run destructive migration commands against a business database.
 
-If you want the generated defaults to use a different project name than the folder name, pass it explicitly:
+## Business directories and editing
 
-```bash
-./gohst env:init your-name
+The [rich-text and extended CRM increment](.ai/project/migration/rich-text-and-crm.md) adds formatted briefs, reusable Tiptap editors, independent billing fields and normalized responsibility defaults.
+
+The [CRM editing slice](.ai/project/migration/crm-editing.md) documents profile fields, revision/audit behavior and reproducible real-data verification with `python3 scripts/verify_crm_real_data.py`. Company/contact edits are independent from staff/vendor login identities.
+
+The [market/summary increment](.ai/project/migration/campaign-markets.md) adds requested/selected market cards and market-scoped board navigation, with more source campaign settings.
+
+The [campaign workspace](.ai/project/migration/campaign-slice.md) adds campaign briefs, flights, selection/removal history and exclusions. `rowStatus` is soft deletion, separate from business status; both have explicit filters. The [directory slice](.ai/project/migration/directory-slice.md) documents available screens/API routes, imported table counts and the development export/import commands. Apply all migrations before starting the current app. New checkouts show an empty directory until a snapshot is imported. The staff design reference is recorded in [.ai/project/ui-patterns.md](.ai/project/ui-patterns.md).
+
+## Campaign contracts and insertion orders
+
+Open a campaign's **Contracts** tab to prepare vendor orders or agency/advertiser agreements, select reusable billing profiles, manage custom lines/credits, notes and supporting documents, review/sign/issue versions, revise and prepare cancellation agreements. Existing facts, signatures and generated PDF bytes are retained. Vendors have company-scoped agreement access; staff record externally signed client/agency proof without client login accounts.
+
+The local PDF/workbook adapters require Node, installed npm dependencies, Google Chrome and a private Python environment. Set them up with `sh scripts/contracts/setup.sh` (Python 3.10+); `CONTRACT_PYTHON` can select another interpreter. Private files default to `.local/contract-assets`; the read-only original root uses `ACTIVITY_ASSET_ROOT`. Adapters can be replaced for deployment through the service-owned ports.
+
+After applying migrations, use `go run ./cmd/legacy export-contracts -out <private.ndjson>`, `import-contracts -file <private.ndjson>` and `verify-contracts` for the independent full source stream. It does not replace the campaign snapshot. Run `python3 scripts/verify_campaign_contracts.py` for source comparisons and disposable-database command/browser verification. See [workflow and legacy exceptions](.ai/project/migration/campaign-contracts.md). Mail/accounting delivery remains held.
+
+## Vendor access foundation
+
+Staff can manage access through `/vendor-access` or the Vendor access button on a vendor company profile. Company-specific administration uses `/vendor-access/companies/{companyID}`. An invitation creates a one-time copyable link; **no email is sent**. The new user sets a password, while an existing user signs in before accepting another company membership. Contact records and delivery responsibilities do not become login grants automatically.
+
+Vendors sign in at the normal login page and use `/portal/companies`, explicit company routes and `/portal/account`. They can manage their own name/password; password changes invalidate older sessions. Company choice is explicit and works in separate tabs. Staff-only data/routes remain unavailable to vendor accounts. All current functionality is shared through UI/API services.
+
+See [vendor access](.ai/project/migration/vendor-access.md) and `python3 scripts/verify_vendor_real_data.py` for real-data tests. Automatic email delivery, public recovery/email-change verification, delegated vendor managers and full RFP/hold/contract/POP workflows remain later milestones. This is access infrastructure for the replacement, not a production portal cutover.
+
+## Activity and notifications
+
+[Activity feed documentation](.ai/project/migration/activity-feed.md) covers `/activity`, `/notifications`, `/notifications/settings`, campaign activity and their shared `/api/v1` endpoints. The version-4 snapshot preserves all local activity events, inboxes, preferences and referenced document/order/POP/task tables. The event catalog includes recorded types and configured types without events; missing business modules do not hide historical entity context.
+
+Use `ACTIVITY_ASSET_ROOT` for read-only previews of existing legacy documents. The storage interface supports a later GCS adapter. A reviewed legacy staff notification identity can be linked to an existing account in development with `go run ./cmd/activity -account-email you@company.com -legacy-user-id ID`; email equality alone never grants roles, account access or vendor membership. Other staff histories remain preserved until explicitly linked.
+
+## Verification
+
+```sh
+templ generate
+npm run build
+go test ./...
+go test -race ./app/routes ./app/services ./app/migration ./internal/render
+go vet ./...
 ```
 
-The template uses explicit project tokens in `.env.example`, so it is clear which values are meant to be replaced during generation.
+Browser checks require a running local web/Vite server and installed Chrome:
 
-If `.env` already exists, the command now refuses to overwrite it unless you opt in:
-
-```bash
-./gohst env:init --force your-name
+```sh
+PLAYWRIGHT_BASE_URL=http://localhost:3030 npm run test:browser
 ```
 
-```bash
-# Machine-safe slug for infra/runtime names
-APP_NAME=my-crm-app
-# Human-readable name for UI copy
-APP_DISPLAY_NAME="My CRM App"
-DB_NAME=my_crm_db
-DB_USER=my_user
-DB_PASSWORD=my_password
-```
+Set the URL to your actual app port. Browser tests cover public access, protected routes, login rendering, password visibility and responsive layout. The Go route tests exercise successful login, CSRF, session rotation, shared UI/API profiles and revoked-account denial using isolated fixtures. Set `DOA_BROWSER_STAFF_EMAIL` and `DOA_BROWSER_STAFF_PASSWORD` in the process environment to include the authenticated directory browser case; it otherwise skips. Import tests can use a dedicated disposable PostgreSQL database as described in the directory documentation.
 
-### 3. Build Development Environment
+Production assets: `npm run build` compiles a shared Tailwind stylesheet and independent page entries. The public index loads no application JavaScript. Staff pages load a 2 kB notification enhancement; the workstream adds a roughly 4.8 kB interaction bundle, with its map renderer loaded separately only on request. Sign-in loads its own TypeScript bundle, and rich-text editing pages alone load Tiptap. `templ` sources and generated Go are kept together.
 
-```bash
-./gohst build
-```
+Set `APP_URL` to the actual public origin, including its port locally: production asset URLs use it and CSP requires the same origin. When testing a production build on a temporary port, override both `APP_PORT` and `APP_URL`.
 
-This will:
+## Branding
 
-- Start Docker containers (Postgres, PgAdmin)
-- Install frontend dependencies
-- Set up database connections
-- Run initial migrations and seeds
+Original DOA branding was copied unchanged from the referenced legacy project into `public/brand/`; checksums/provenance are in `.ai/project/branding-assets.json`. GOHST remains the reusable framework in `internal/`; its starter marketing pages and logos have been removed.
 
-### 4. Start Development
+The email [template refresh plan](.ai/project/migration/email-templates.md) preserves message content/routing/attachments while modernizing presentation. AI image tools, Gemini/Python planning, saved spreadsheet layouts, GCS file migration, charting and all other legacy DOA features remain tracked in the migration documents.
 
-```bash
-./gohst dev
-```
+## RFP requests and vendor responses
 
-Your application will be available at:
+Open a campaign and choose **RFP requests**. Select/review availability recipients per vendor, then publish individually or select vendors for an atomic batch. Vendors use their company workspace's **RFP requests** link to review the brief, save availability/rates and submit or decline. Staff can review and reopen/cancel responses. The local source's client deadlines are all past; the RFP deadline editor records reviewed extensions while retaining original source dates. No deadline extension was applied to the preview by the automated tests.
 
-- **App**: http://localhost:3030
-- **PgAdmin**: http://localhost:5050 (`PGADMIN_DEFAULT_EMAIL` / `PGADMIN_DEFAULT_PASSWORD`)
+Publication creates held, provider-neutral delivery envelopes; **no email is sent automatically**. Full availability/recipient/response/draft/format source history is now in profile 5, with zero availability-field reconciliation differences. [RFP details](.ai/project/migration/rfp-workflow.md) records exact rules, validation and remaining mail/file/grid/selection/reconfirmation gates. Run `python3 scripts/verify_rfp_real_data.py` for isolated real-data command and browser tests.
 
-### 5. Create Your First Feature
+This development instance's PostgreSQL uses private host-backed `.local/postgres/data` on port **5559**; `.env` and the optional Compose data-directory setting reflect it. Keep `.local/` intact: it contains live data and a private pre-RFP backup. The previous Docker database/container is retained. No other Docker service was restarted or pruned.
 
-```bash
-# Create a migration
-./gohst migrate:create create_companies_table
+## Campaign documents
 
-# Create app models
-# app/models/company.go
+Open a campaign's **Documents** tab for private uploads, individually titled multi-file batches, metadata edits, replacement files, exact old-version downloads, ownership/history and campaign removal/restoration. Staff can reuse vendor evidence, prepare an ordered proposal attachment ZIP or copy a specific PDF/image version into Contracts. Vendor RFP responses link to company-scoped supporting files and explicit Vendor Shared campaign documents; proposal inclusion is a separate setting.
 
-# Create a controller with RegisterRoutes()
-# app/controllers/company_controller.go
+After migrations, `go run ./cmd/legacy export-documents -out <private.ndjson>`, `import-documents -file <private.ndjson>` and `verify-documents` manage the complete independent document stream without replacing campaigns. Uploads share `CONTRACT_ASSET_ROOT` (default `.local/contract-assets`); originals resolve read-only under `ACTIVITY_ASSET_ROOT`. Unknown remote paths are not fetched. Missing originals remain labelled and block packages/agreements that require them. Run `python3 scripts/verify_campaign_documents.py` for full preservation and disposable-database command/browser verification; `DOA_DOCUMENT_EXPORT` can select an existing private full export. See [workflow and remaining asset-transfer gates](.ai/project/migration/campaign-documents.md).
 
-# Mount it in the app router
-# app/routes/routes.go
-```
+## Vendor response notes and uploads
 
-## Architecture Benefits
+Campaign **Vendor notes** preserves the original vendor response-note history, with search/vendor/date filters, detail, reasoned corrections and audit. Internal annotations are staff-only. Vendors reach their own notes from RFP responses and supporting Documents; additional notes and decline reasons are captured atomically on submission without changing prior quote receipts. Run `export-vendor-notes -out <private.ndjson>`, `import-vendor-notes -file <private.ndjson>` and `verify-vendor-notes` through `go run ./cmd/legacy` for the independent source stream, and `python3 scripts/verify_vendor_notes.py` for disposable verification. See [business workflow](.ai/project/migration/vendor-notes.md).
 
-### For Framework Development
+File forms use the shared dotted drag/drop area with keyboard browsing, selected names/sizes, clear selection and validation hints. Files upload only on explicit Save. The component lives in `views/components/forms/upload.templ`; declare its page asset or import `assets/js/components/upload-area.ts` in the page's existing entry. Server authorization, type/size checks and private version retention remain authoritative.
 
-- **Clean separation** - Framework code isolated in `internal/`
-- **Interface-driven** - Framework depends on app through interfaces
-- **Testable** - Each layer can be tested independently
-- **Reusable** - Framework can be extracted for other projects
+## RFP response coverage
 
-### For Application Development
+Open a campaign's **Response coverage** tab for vendor/board completeness, available/unavailable/awaiting/unknown counts, search, market/status filters, per-board historical answers and request/vendor/document links. Maps load on request with board/target points, market jump, missing-coordinate counts and an accessible target list. Source queue entries identify the coverage cohort; they do not prove email delivery. Drafts remain separate from submitted answers.
 
-- **Focused business logic** - App code stays in `app/`
-- **Configuration flexibility** - Environment-driven config with sensible defaults
-- **Type safety** - Generic models and form validation
-- **Developer experience** - Hot reloading, error handling, debugging tools
+Build the private read-only index with `python3 scripts/export_rfp_coverage.py --out <private.ndjson>`, then `go run ./cmd/legacy import-coverage -file <private.ndjson>` and `go run ./cmd/legacy verify-coverage`. This preserves all location/list/association fields and queue cohort counts independently of the campaign snapshot; it does not import email bodies or execute deliveries. Run `python3 scripts/verify_rfp_coverage.py` for disposable source/race/browser verification. [Workflow, counting definitions and cutover boundaries](.ai/project/migration/rfp-coverage.md).
 
-## CLI Commands
 
-The `gohst` CLI tool is your primary interface for development, database management, and deployment tasks.
+## Proposal Grid Wizard and Campaign Fields
 
-```bash
-./gohst <command> [arguments]
-```
+Open a campaign’s **Grid Wizard** tab to capture selected Media, campaign availability fields, eligible inventory or an uploaded CSV/TSV/XLSX/XLS/ODS; inspect sheets, review mappings/aliases and generate retained XLSX/CSV/TSV exports. **Campaign Fields** edits the ordered spreadsheet source headings. Captures and source/template bytes remain immutable; exports run in durable cancellable jobs with private checksum downloads. Uploads use the shared dotted drag/drop area.
 
-### Development Environment
+`GRID_ASSET_ROOT` defaults to `.local/grids`; `GRID_PYTHON` uses the existing private workbook environment. Styled XLS/ODS destinations need `GRID_CONVERTER`, or use an XLSX template. Optional `GRID_ADVISOR_URL`/`GRID_ADVISOR_KEY` configure an explicitly requested, three-row mapping gateway; suggestions require approval. Original exported files still need transfer/reconciliation. Import the independent source with `python3 scripts/export_grid_source.py --out <new-private.ndjson>` and `go run ./cmd/legacy import-grid -file <private.ndjson>`. Run `python3 scripts/verify_campaign_grid.py` for disposable source/race/browser verification. [Detailed parity and operating gates](.ai/project/migration/proposal-grid.md).
 
-- `build` - Build the complete development environment (Docker, NPM, Migrations)
-- `dev` - Start the development environment (Docker, Vite, Air)
-- `dev:down` - Stop the development environment
-- `destroy` - Destroy the environment (removes containers, volumes, node_modules)
-- `server:start` - Start the Go server (Air) independently
-- `server:stop` - Stop the Go server
-- `docker:rebuild` - Rebuild Docker containers
-- `docker:sql:build` - Set up database initialization files
-- `docker:sql:clear` - Clear database initialization files
-- `storage:link` - Link storage assets to the static directory
 
-### Database Migrations
+## Proposal downloads and production documents
 
-- `migrate:run` - Run all pending migrations
-- `migrate:status` - Show migration status
-- `migrate:rollback` - Rollback the last batch of migrations
-- `migrate:create <name>` - Create a new migration file
-- `migrate:full` - Run migrations and seeds together
-- `migrate:fresh` - Drop all tables and re-run all migrations
-- `migrate:fresh:full` - Drop all tables, re-run migrations, and run seeds
+Open a campaign’s **Downloads** tab to download original photos, generate individual specification/shipping PDFs or build a market-by-market ZIP of specs, shipping sheets and campaign presentations. Use the global **Downloads** link for status across pages, cancellation, frozen retries and manual downloads. Completed files are available for 24 hours; missing assigned photos receive notices and a package is published only when all selected PDFs succeed.
 
-### Database Seeding
+`CAMPAIGN_DOWNLOAD_ROOT` defaults to `.local/downloads`. Install `scripts/contracts/requirements.txt` into `CONTRACT_PYTHON` (default `.local/contract-tools/bin/python`) for the offline spec renderer. Final campaign PDFs require configured street maps and available original images; labelled layout drafts remain available. `DOA_PRODUCTION_PHONE` optionally supplies the verified production contact. Run `GOFLAGS=-buildvcs=false python3 scripts/verify_campaign_downloads.py` for disposable source/race/browser verification. [Detailed functionality, intentional source corrections and remaining gates](.ai/project/migration/campaign-downloads.md).
 
-- `migrate:seed` - Run all pending seeds
-- `migrate:seed:status` - Show seed status
-- `migrate:seed:fresh` - Clear all seed records and re-run all seeds
-- `migrate:seed:rollback` - Rollback the last batch of seeds
-- `migrate:seed:create <name>` - Create a new seed file
 
-### Examples
+## Proposal Production: printing and shipping
 
-```bash
-# Start working
-./gohst dev
+Open a campaign’s **Production** tab to review placements, edit printer/material/quantity/dimensions/design/ship-to plans, apply shipping methods to checked rows or all current placements, and prepare a frozen order. Download the credential-free production packet, record a verified external printer reference and import split-line status reports through the dotted upload area. Status history includes dates, quantities, product, shipping and tracking. Native plans do not change billing quantities or issued contracts.
 
-# Create a new migration
-./gohst migrate:create create_users_table
-
-# Run migrations
-./gohst migrate:run
-
-# Reset database completely
-./gohst migrate:fresh:full
-```
-
-## Optional CLI Alias
-
-Add an alias to your shell configuration:
-
-```bash
-# For zsh
-echo 'alias gohst="./gohst"' >> ~/.zshrc
-source ~/.zshrc
-
-# For bash
-echo 'alias gohst="./gohst"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-Once the alias is added only `gohst <command>` is needed to run commands.
-
-## Development Workflow
-
-### Day-to-Day Development
-
-1. **Start the environment:**
-
-   ```bash
-   ./gohst dev
-   ```
-
-2. **Make changes** - Air automatically reloads Go code, Vite handles frontend assets
-
-3. **Create database changes:**
-
-   ```bash
-   ./gohst migrate:create add_user_preferences
-   # Edit the generated migration file
-   ./gohst migrate:run
-   ```
-
-4. **Add new features:**
-   - Create models in `app/models/`
-   - Add controllers in `app/controllers/`
-   - Define routes in `app/routes/`
-   - Create templates in `templates/`
-
-5. **Update configuration:**
-   - Modify `app/config/app.go` for business settings
-   - Update `.env` for environment-specific values
-
-### Framework Improvements
-
-When building your app, you may need to enhance the framework:
-
-1. **Identify the need** - Missing validation, model feature, etc.
-2. **Implement in `internal/`** - Keep framework code separate
-3. **Test with your app** - Ensure it works for your use case
-4. **Consider extraction** - Framework improvements can benefit other projects
-
-### Production Deployment
-
-```bash
-# Build for production
-NODE_ENV=production npm run build
-CGO_ENABLED=0 GOOS=linux go build -o app cmd/web/main.go
-
-# Set production environment
-APP_ENV_KEY=production
-SESSION_STORE=redis
-DB_HOST=production-db.example.com
-
-# Run migrations
-./gohst migrate:run
-```
-
-## Framework Patterns
-
-```
-
-```
-
-## Framework Patterns
-
-### Generic Models with Relationships
-
-```go
-// Framework provides generic base models
-type Company struct {
-    gohst.AppModel[Company]
-    Name     string `db:"name"`
-    Industry string `db:"industry"`
-}
-
-// Automatic CRUD operations
-company := &models.Company{}
-err := company.Create(map[string]interface{}{
-    "name":     "Acme Corp",
-    "industry": "Technology",
-})
-
-// Built-in soft deletes
-err = company.SoftDelete(companyID)
-```
-
-### Multi-Database Support
-
-```go
-// Configure multiple databases
-func CreateDBConfigs() *config.DatabaseConfigPool {
-    pool := config.NewDatabaseConfigPool()
-
-    // Primary database
-    pool.AddDatabase("primary", config.DatabaseConfig{
-        Host: "localhost",
-        Port: 5432,
-        User: "app",
-        Password: "secret",
-        DBName: "myapp",
-        SSLMode: "disable",
-    })
-
-    // Analytics database
-    pool.AddDatabase("analytics", config.DatabaseConfig{
-        Host: "analytics.example.com",
-        Port: 5432,
-        User: "readonly",
-        Password: "secret",
-        DBName: "analytics",
-        SSLMode: "require",
-    })
-
-    return pool
-}
-
-// Use specific database
-analyticsDB := db.GetDB("analytics")
-```
-
-### Template Functions and Helpers
-
-```go
-// App-specific template functions
-func AppTemplateFuncs() template.FuncMap {
-    return template.FuncMap{
-        "formatCurrency": func(amount float64) string {
-            return fmt.Sprintf("$%.2f", amount)
-        },
-        "userCan": func(user User, permission string) bool {
-            return user.HasPermission(permission)
-        },
-        "appVersion": func() string {
-            return appConfig.App.Version
-        },
-    }
-}
-
-// Register with framework
-render.RegisterTemplateFuncs(appHelpers.AppTemplateFuncs())
-```
-
-### Form Handling and Validation
-
-```go
-// Type-safe form handling
-type CompanyForm struct {
-    Name     string `form:"name" validate:"required,min=2"`
-    Industry string `form:"industry" validate:"required"`
-    Website  string `form:"website" validate:"url"`
-}
-
-func (c *CompanyController) Create(w http.ResponseWriter, r *http.Request) {
-    form := &CompanyForm{}
-
-    if err := forms.ParseAndValidate(r, form); err != nil {
-        // Handle validation errors
-        c.RenderWithErrors(w, r, "companies/new", form, err)
-        return
-    }
-
-    // Form is valid, proceed with business logic
-}
-```
-
-## Session Management
-
-Gohst provides two session storage options:
-
-### 1. File-Based Sessions
-
-- Sessions are stored as `.session` files in the `tmp/sessions/` directory
-- Uses Go's `gob` encoding format for serialization
-- Each session is stored in a separate file with the pattern `{session-id}.session`
-- Good for development and simple applications
-- Configure in `.env`:
-
-```bash
-SESSION_STORE=file
-SESSION_FILE_PATH=tmp/sessions
-```
-
-### 2. Redis Sessions
-
-- Sessions are stored in Redis for better performance and scalability
-- Recommended for production environments
-- Configure in `.env`:
-
-```bash
-SESSION_STORE=redis
-SESSION_REDIS_HOST=localhost
-SESSION_REDIS_PORT=6379
-SESSION_REDIS_PASSWORD=
-SESSION_REDIS_DB=0
-```
-
-Common session configuration:
-
-```bash
-SESSION_NAME=session_id        # Cookie name
-SESSION_LENGTH=60             # Session duration in minutes
-SESSION_CONTEXT_KEY=session   # Context key for session data
-```
-
-## Configuration
-
-Gohst uses a **layered configuration approach** with framework and application layers:
-
-### Framework Configuration
-
-The framework provides core functionality configuration:
-
-- Database connections and pooling
-- Session management (file/Redis)
-- Template rendering and assets
-- Middleware and routing
-- Migration system
-
-### Application Configuration
-
-Your application extends the framework with business-specific config:
-
-```go
-// app/config/app.go
-type AppConfig struct {
-    Name        string
-    Version     string
-    Environment string
-    Debug       bool
-
-    // Feature flags
-    Features FeatureFlags
-
-    // Business settings
-    Pagination PaginationConfig
-    Upload     UploadConfig
-}
-```
-
-### Environment Variables
-
-All configuration can be controlled via environment variables:
-
-```bash
-# Application
-# Machine-safe slug for infra/runtime names
-APP_NAME=my-gohst-app
-# Human-readable name for UI copy
-APP_DISPLAY_NAME="My Gohst App"
-APP_VERSION="1.0.0"
-APP_ENV_KEY="production"
-APP_DEBUG=false
-APP_URL="https://myapp.com"
-APP_PORT=3030
-
-# Database
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=myapp
-DB_PASSWORD=secret
-DB_NAME=myapp_production
-DB_SSL_MODE=disable              # disable, require, verify-ca, verify-full
-
-# Session Management
-SESSION_STORE=redis              # or 'file'
-SESSION_NAME=session_id
-SESSION_LENGTH=60               # minutes
-SESSION_REDIS_HOST=localhost
-SESSION_REDIS_PORT=6379
-
-# Feature Flags
-FEATURE_REGISTRATION=true
-FEATURE_USER_PROFILES=true
-FEATURE_NOTIFICATIONS=false
-MAINTENANCE_MODE=false
-
-# Business Settings
-PAGINATION_DEFAULT_LIMIT=20
-PAGINATION_MAX_LIMIT=100
-UPLOAD_MAX_FILE_SIZE=10485760   # 10MB in bytes
-UPLOAD_PATH="static/uploads"
-
-# Development
-VITE_MANIFEST_PATH=static/dist/.vite/manifest.json
-VITE_PORT=5174
-```
-
-### Interface-Based Dependency Injection
-
-The framework depends on your application through clean interfaces:
-
-```go
-// Framework defines what it needs
-type AppConfigProvider interface {
-    GetURL() string
-    GetDistPath() string
-    IsProduction() bool
-    IsDevelopment() bool
-}
-
-// Your app implements the interface
-func (ac *AppConfig) IsProduction() bool {
-    return ac.Environment == "production"
-}
-
-// Framework uses the interface
-app := config.GetAppConfig()
-if app.IsProduction() {
-    // Production-specific logic
-}
-```
-
-```
-
-```
-
-## What's New
-
-### Recent Framework Improvements
-
-- **🏗️ App Layer Architecture** - Clean separation between framework (`internal/`) and application (`app/`) code
-- **🔌 Interface-Based DI** - Framework depends on app through interfaces, enabling true decoupling
-- **🗄️ Multi-Database Support** - Configure multiple database connections with connection pooling
-- **📊 Advanced Migrations** - Batch tracking, rollbacks, and seeding with comprehensive CLI
-- **🎨 Generic Models** - Type-safe models with built-in CRUD operations and relationship support
-- **📝 Enhanced Forms** - Type-safe form parsing with validation and error handling
-- **⚙️ Rich Configuration** - Feature flags, pagination settings, upload controls, and environment-based config
-- **🛠️ Template Functions** - App-specific template helpers with framework registration
-- **🔐 Improved Auth** - Role-based authentication with session management
-- **🚀 Developer Experience** - Better debugging, error handling, and development workflow
-
-### Framework vs Application Code
-
-The framework now clearly distinguishes between:
-
-**Framework Code** (`internal/`):
-
-- Reusable across projects
-- Database connections and models
-- HTTP routing and middleware
-- Template rendering and assets
-- Session management
-- Form handling and validation
-
-**Application Code** (`app/`):
-
-- Business-specific logic
-- Domain models and controllers
-- Application configuration
-- Custom template functions
-- Business services and helpers
-
-This architecture makes Gohst suitable for:
-
-- **Rapid prototyping** - Start building immediately with solid foundations
-- **Production applications** - Scalable architecture with clean separation
-- **Framework development** - Easily extract and reuse framework components
-- **Team development** - Clear boundaries between framework and application concerns
-
-## Creating New Projects
-
-### Using Gohst as a Template
-
-To create a new project using Gohst as your framework:
-
-```bash
-# Clone with fresh git history
-git clone https://github.com/jason-horvath/gohst.git my-new-project
-cd my-new-project
-rm -rf .git
-git init
-git add .
-git commit -m "Initial commit: New project using Gohst framework"
-
-# Configure for your project
-# 1. Update .env with your settings
-# 2. Modify app/config/app.go with your business logic
-# 3. Clear out example code and start building
-```
-
-### Framework Evolution
-
-As you build your application, you'll likely improve the framework:
-
-```bash
-# Make framework improvements (in internal/)
-git add internal/
-git commit -m "framework: add file upload utilities"
-
-# Make application features (in app/)
-git add app/ templates/ static/
-git commit -m "app: add customer management"
-```
-
-Later, you can extract framework improvements to benefit other projects:
-
-```bash
-# Extract framework commits
-git log --oneline --grep="framework:"
-
-# Port improvements back to main framework repo
-git format-patch HEAD~5 --grep="framework:" --stdout > framework-improvements.patch
-```
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## Author
-
-Jason Horvath - [jason.horvath@larzilla.com](mailto:jason.horvath@larzilla.com)
+Preserve the source with `python3 scripts/export_production.py --out <new-private.ndjson>` and `go run ./cmd/legacy import-production -file <private.ndjson>`. Run `GOFLAGS=-buildvcs=false python3 scripts/verify_campaign_production.py` for disposable source/race/browser checks. Optional `PRODUCTION_BRIDGE_URL`, `PRODUCTION_BRIDGE_KEY` and `PRODUCTION_BRIDGE_PRINTER_ID` enable a verified, printer-scoped HTTPS bridge; submission then requires explicit review/confirmation. It is disabled by default. Uncertain outcomes require reconciliation and never automatically resend. [Detailed functionality, protocol, source corrections and remaining gates](.ai/project/migration/campaign-production.md).
