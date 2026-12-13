@@ -32,6 +32,7 @@ type Page struct {
 	Title   string
 	Content templ.Component
 	Meta    *PageMeta
+	Assets  []string
 }
 
 // RequestProps holds request metadata available to any templ component via context.
@@ -123,14 +124,16 @@ func (v *View) Render(w http.ResponseWriter, r *http.Request, page Page) error {
 		URL:    baseURL + r.URL.RequestURI(),
 	}
 
-	ctx := SetPageContext(r.Context(), csrf, authData, flash, fieldErrors, req)
+	ctx := withPageAssets(SetPageContext(r.Context(), csrf, authData, flash, fieldErrors, req), page.Assets)
 
 	title := page.Title
 	if title == "" {
 		title = v.title
 	}
-	v.title = ""
-	v.meta = nil
+	meta := page.Meta
+	if meta == nil {
+		meta = v.meta
+	}
 
 	layoutFn, ok := layoutRegistry[v.Layout]
 	if !ok {
@@ -141,7 +144,7 @@ func (v *View) Render(w http.ResponseWriter, r *http.Request, page Page) error {
 	}
 
 	component := templ.ComponentFunc(func(ctx context.Context, wr io.Writer) error {
-		return layoutFn(title, page.Meta).Render(templ.WithChildren(ctx, page.Content), wr)
+		return layoutFn(title, meta).Render(templ.WithChildren(ctx, page.Content), wr)
 	})
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -177,11 +180,10 @@ func (v *View) RenderPartial(w http.ResponseWriter, r *http.Request, component t
 		URL:    r.URL.String(),
 	}
 
-	ctx := SetPageContext(r.Context(), csrf, authData, flash, fieldErrors, req)
+	ctx := withPageAssets(SetPageContext(r.Context(), csrf, authData, flash, fieldErrors, req), nil)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	return component.Render(ctx, w)
 }
-
 
 // RenderError renders the error template directly to the response writer.
 // This is useful for middleware or other parts of the framework that need to show an error page.
