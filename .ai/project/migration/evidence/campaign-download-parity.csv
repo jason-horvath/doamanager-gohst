@@ -1,0 +1,16 @@
+business_feature,source,application,disposition,evidence_or_gate
+Photo selection and original bytes,PhotoJobs; inc.functions,CampaignDownloads.Source / freeze,implemented_verified,112 actual photo records; controlled bytes; missing notices; duplicates; assigned-only
+Market package choices,AssetPackage::markets / plan,downloads.Plan / Downloads page,implemented_verified,Active known markets; distinct boards; cell/row/type/all controls; 500 markets / 1500 PDFs
+Campaign PDF packages,AssetRenderer; createCampaignPDF,ProcessOne / CampaignLocalRenderer,implemented_verified,Maps/keys/one-sheets; all-or-nothing ZIP; explicit offline drafts
+Specs and shipping,generatespecsheets.php,DownloadSpecs / specs.py,implemented_verified,1904 source fields; physical/pixel/trim dimensions; addresses; orientation; deadlines; production guidelines
+Custom spec PDFs,customSpecsheetId,DownloadSpecs,intentional_correction_verified,Single original PDF byte preservation; combined append; explicit standard fallback
+Digital due date arithmetic,formatDate / DIGITAL_DUE,downloads.Due,intentional_correction_verified,Five actual weekdays; static remains seven calendar days
+Individual direct PDF,generatespecsheets billboardId,entry_id / Generate PDF,implemented_verified,Scoped nondeleted association including Removed; private attachment
+Global Downloads and status,Api; download drawer,/downloads / downloads-status.ts,implemented_verified,Cross-page polling; one automatic attempt per browser; manual fallback; mobile; unsaved form retained
+Capacity and deduplication,PhotoJobs / AssetPackage,jobs / receipts,implemented_verified,Shared three-active limit; active photo/canonical package reuse; raced and replayed receipts
+Cancellation and retries,Source download workers,parts / leases / Retry,implemented_verified,Fenced renewable leases; immutable document checkpoints; frozen retries; no partial publication
+Authorization and audit,Api; private source job files,downloadAccess / events,implemented_verified,Current account/version; owner/campaign; staff/CSRF; immutable terminal records; audit rollback
+Integrity and lifetime,Download TTL / validPdf,DownloadLocal / Download,implemented_verified,Archive close then atomic publication; checksum; expiry; shared-blob GC; open handle survives cleanup
+Original assets and street maps,Source storage / provider,DocumentLocal / GoogleCampaignMap,operating_gate,Transfer/reconcile original files; configure street maps for final PDFs
+Printing and vendor delivery,Separate production workflows,Future production workflow,pending_separate_workflow,Generating specs/shipping documents does not submit print orders or send creative
+PowerPoint and other layouts,Legacy presentation exports,Future export adapters,pending_separate_workflow,No parity claim for PowerPoint or other POP/report/financial layouts
