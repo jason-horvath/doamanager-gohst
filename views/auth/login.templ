@@ -1,42 +1,34 @@
 package authviews
 
 import (
-	"gohst/internal/forms"
-	"gohst/internal/render"
-	"gohst/views/components/flash"
-	viewforms "gohst/views/components/forms"
+ "gohst/internal/forms"
+ "gohst/internal/render"
+ viewforms "gohst/views/components/forms"
 )
 
-// LoginPageData is the typed data contract for the login view.
-type LoginPageData struct {
-	Form forms.Form
-}
-
-// LoginPage returns a Page for rendering through the auth layout.
+type LoginPageData struct { Form forms.Form; Next string }
 func LoginPage(data LoginPageData) render.Page {
-	return render.Page{
-		Title:   "Login - Welcome to Gohst",
-		Content: loginContent(data),
-	}
+ return render.Page{Title:"Sign in · DOA Manager",Content:loginContent(data),Assets:[]string{"assets/js/pages/login.ts"}}
 }
 
 templ loginContent(data LoginPageData) {
-	<div class="w-10/12 p-10 mx-auto border rounded-md border-sky-900">
-		<h2 class="text-center">Login</h2>
-		@flash.Error(render.GetFlashFromCtx(ctx)["login_error"])
-		<!-- Form Layouts: Labels On Top -->
-		<form
-			class="space-y-6 dark:text-gray-100"
-			action={ render.AppURL() + "/auth/login" }
-			method="post"
-		>
-			@templ.Raw(string(render.GetCSRFFromCtx(ctx).Input))
-			@viewforms.Field(data.Form.Fields["email"])
-			@viewforms.Field(data.Form.Fields["password"])
-			<div class="flex items-center justify-center">
-				@viewforms.Button(data.Form.Buttons["submit"])
-			</div>
-		</form>
-		<!-- END Form Layouts: Labels On Top -->
-	</div>
+ <section aria-labelledby="login-title" class="rounded-2xl border border-slate-200 bg-white p-7 shadow-sm sm:p-10">
+  <p class="text-xs font-semibold uppercase tracking-[0.15em] text-brand-700">Welcome back</p>
+  <h1 id="login-title" class="mt-3 text-3xl font-semibold tracking-tight text-slate-950">Sign in to your workspace</h1>
+  <p class="mt-3 text-sm leading-6 text-slate-500">Use your DOA Manager account to continue.</p>
+  if message := render.GetFlashFromCtx(ctx)["login_error"]; message != nil {
+   @loginError(message)
+  }
+  <form action="/auth/login" method="post" data-login-form class="mt-8 space-y-5">
+   @templ.Raw(string(render.GetCSRFFromCtx(ctx).Input))
+   <input type="hidden" name="next" value={ data.Next }/>
+   @viewforms.Field(data.Form.Fields["email"])
+   <div>
+    @viewforms.Field(data.Form.Fields["password"])
+    <button type="button" data-password-toggle aria-controls="password" aria-pressed="false" hidden class="mt-2 cursor-pointer text-xs font-medium text-brand-700">Show password</button>
+   </div>
+   @viewforms.Button(data.Form.Buttons["submit"])
+  </form>
+  <p class="mt-6 border-t border-slate-100 pt-5 text-xs leading-5 text-slate-500">Need access? Contact your DOA administrator.</p>
+ </section>
 }
