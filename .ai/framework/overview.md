@@ -74,7 +74,17 @@ Agents should treat these docs as implementation constraints, not optional sugge
 - Full-page rendering is templ-based and goes through `internal/render.View`.
 - Layout functions are registered during application startup in `cmd/web/main.go`.
 - Session state is injected by middleware and read from request context.
+- Load local `.env` before initializing application configuration. Existing process environment variables take precedence over `.env` values, including in deployment and CLI tools.
 
 ## Downstream Project Rule
 
 Keep `AGENTS.md` as the stable top-level entry point. Future cloned projects should usually keep `.ai/framework/` intact, then add or adjust `.ai/project/` for app-specific rules.
+
+
+## Development runner
+
+`./gohst dev` and `dev:remote` run the foreground watcher; on macOS they reuse an already loaded background service for this checkout. `./gohst dev:background` starts one per-checkout launchd job for Go and Vite, using the existing configured database. It survives terminal/Codex closure for the current macOS login session; it does not install a login item. Use `dev:status`, `dev:logs`, and `dev:stop` to inspect or stop it. Stopping this background service leaves database services running. After logout/reboot, start it again with `dev:background` once the configured database is available.
+
+The Go watcher watches `app/`, `internal/`, `cmd/web/`, `views/`, Go module files and `.env`, excluding generated `_templ.go` files. Runtime/database/upload/session/log directories must never be source watch inputs. Vite owns CSS/TypeScript changes and remains running through Go rebuilds. A successful, HTTP-ready Go restart touches ignored `.gohst-reload`; the Vite live-reload plugin refreshes the browser from that signal. Failed builds remain visible in logs and wait for the next source correction.
+
+Vite binds to `VITE_HOST` when supplied, otherwise the `VITE_ORIGIN` hostname, otherwise `127.0.0.1`. Asset URLs and the listener must agree, including IPv4 versus IPv6. The Vite helper tracks the Node listener, checks HTTP readiness, reuses a surviving process for this checkout and stops only owned processes. `.env` values are parsed through dotenv without shell evaluation in that helper. Neither a successful process spawn nor a PID file alone is sufficient evidence that styles are being served.
