@@ -21,6 +21,10 @@ These are historical/local delivery states, not evidence that these exact messag
 - A bounded `EXPLAIN` on the simplified DOA claim query uses the `datetimeSent` index and filesort; IDON scans the table. The full join query/provider behavior was not benchmarked. These findings warrant investigation but do not prove an index alone will fix delivery stalls.
 - Mass-mail expansion selects one approved mass message then changes its status before adding recipients; the inspected path does not use one atomic claim/checkpointed expansion transaction. A crash/concurrent runner can leave partial or duplicated recipient work.
 
+## Email presentation and links
+
+Refresh the email design while preserving business content, recipients, overrides, attachments, tracking and delivery behavior. Follow [email-templates.md](email-templates.md). New campaign links use direct resource IDs and an authenticated return flow; legacy keys cannot act as login credentials.
+
 ## Replacement delivery model
 
 One `NotificationService` resolves business recipients, snapshots the message/template/version/attachments, and writes an outbox entry with the triggering business change. UI/API/workers use this same service. `EmailDeliveryService` owns transport attempts; no controller or "send single" helper bypasses scheduling, pause policy, audit or idempotency rules.
@@ -54,3 +58,7 @@ Stop legacy standard/direct/mass senders at the final write freeze and confirm o
 Monitor oldest eligible age, class-specific depth, held/dead-letter counts, provider acceptance/delivery/bounce rates, retry causes, lease age and failures. Alerting must use an independent operational channel so a broken mail provider is not the only way operators learn that mail is broken.
 
 Acceptance covers a large historical table with a small live queue, provider outage/recovery, invalid recipients, scheduled and immediate commands, disabled sending, CC/attachments, worker termination before/after acceptance, stale leases, concurrent workers, mass expansion restart, bulk-vs-transactional fairness and migration with zero unintended sends.
+
+## Provider-independent delivery (user-confirmed 2026-11-16)
+
+Business features submit a provider-neutral message to the application mail service/outbox. Templates, recipient selection, attachments, queue leases, retry/backoff, attempt history and deduplication belong to the application, outside delivery drivers. A configured `MailTransport` delivers an envelope and returns provider receipt IDs plus classified retryable/permanent/uncertain outcomes. Gmail is a replaceable compatibility driver; SendGrid is an intended alternative. Provider selection never changes campaign/vendor business code or templates. Persist provider and receipt on each attempt so queued work and delivery events remain traceable after switching. Normalize authenticated provider webhook events separately; accepted submission is not proof of delivery. Handle uncertain send outcomes explicitly rather than promise exactly-once delivery or blindly resend. No real provider sends are enabled during migration verification.
