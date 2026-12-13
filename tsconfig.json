@@ -8,12 +8,24 @@
     "sourceMap": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "lib": ["esnext", "dom"],
+    "lib": [
+      "esnext",
+      "dom"
+    ],
     "baseUrl": ".",
     "paths": {
-      "@/*": ["assets/js/*"]
-    }
+      "@/*": [
+        "assets/js/*"
+      ]
+    },
+    "types": []
   },
-  "include": ["assets/js/**/*.ts", "assets/js/**/*.d.ts", "assets/js/**/*.tsx"],
-  "exclude": ["node_modules"]
+  "include": [
+    "assets/js/**/*.ts",
+    "assets/js/**/*.d.ts",
+    "assets/js/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }
