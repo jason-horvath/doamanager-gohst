@@ -1,0 +1,38 @@
+{
+  "original_byte_differences": 0,
+  "recovered_using_original_bytes": 104,
+  "without_line_snapshots": 246,
+  "base_snapshot_id": 7,
+  "snapshot_id": 2,
+  "captured_at": "2026-12-08T21:24:07.718572Z",
+  "source_counts": {
+    "agency_contract": 0,
+    "insertionOrderDocuments": 1,
+    "insertionOrderNotes": 251,
+    "insertion_order": 8554,
+    "insertion_order_approval": 0,
+    "insertion_order_custom_line_items": 0,
+    "mbox_export": 0,
+    "proposal_vendor_billing_profile": 27,
+    "vendor_billing_profile": 0
+  },
+  "canonical_counts": {
+    "agency_contract": 0,
+    "insertionOrderDocuments": 1,
+    "insertionOrderNotes": 251,
+    "insertion_order": 8554,
+    "insertion_order_approval": 0,
+    "insertion_order_custom_line_items": 0,
+    "mbox_export": 0,
+    "proposal_vendor_billing_profile": 27,
+    "vendor_billing_profile": 0
+  },
+  "untouched_field_differences": 0,
+  "untouched_deletion_differences": 0,
+  "native_rows": 0,
+  "edited_imported_rows": 0,
+  "retained_orphan_rows": 0,
+  "held_deliveries": 0,
+  "decoded_orders": 8554,
+  "retained_undecodable_orders": 0
+}
