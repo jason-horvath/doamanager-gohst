@@ -1,0 +1,23 @@
+{
+  "source_revision": "2cdee8a2b586e3f1faed377827068f11168cb7e0",
+  "source_worktree_clean": true,
+  "files": {
+    "summaryProposal_insertionOrders.php": "d7eeb01ad0f027c830400c2cdcd48980c4b6c4ee3de3c4287a1210c4cf2a0dab",
+    "summaryProposal_contract.php": "e11ae5318ef3ea43f41391ac050b181f599430275c143161a0df0e5cf64af347",
+    "summaryProposal_ioLineItems.php": "07c838266b20c068d0169119f76b2492c4592722450b62b7129760b76487d1c4",
+    "summaryProposal_ioNotes.php": "ec6556424b3f271ba75d8eb0218101ebaa9ab5965e1b7aa429455384676ca627",
+    "summaryProposal_ioDocs.php": "cb042843180a7d33cb26b735e54b9bb2cce95a7e3bde09c9271f02d0055dd6e0",
+    "summaryProposal_contractSort.php": "cc363b759034f73b62962bb5ad485015b4f1261887c31a4df3ed419bc3ebce24",
+    "summaryProposal_ioMbox.php": "9d13a3ee6ee822da1d9d368838ee5672eae96e715bba1904ae3c39862b459160",
+    "includes/class/class.insertionOrder.php": "c33d58e9c690bfe032f3adaa5ea2bc2179381c5c77dd5857c06c353d4207eb2d",
+    "includes/class/class.contract.php": "b1f6bf6afc750e136e45393bc88b4fe842dad2fd25c05f59ba08d9f617c209d3",
+    "includes/class/class.sql.php": "10bd961ae4f78e5cb479e8dcd2352de59990e8a2a13d04566fb11664b4862ec2",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.proposalOrderDocument.php": "3e1b7a79b6852c08ada26482f911569a596f866b0a219c78bbadd06dd6808a94",
+    "core/Contracts/VendorBillingProfileRepository.php": "0feaaa12f1152f6cca89681218f7669cbd77a83cb20be24c62746d06342241e7",
+    "core/Contracts/VendorBillingAddressResolver.php": "e8a37e65be29f23883d4b2219ac15e200656c9ae0eb094a3d5b4397798018a3e",
+    "core/Contracts/SpreadsheetContractSorter.php": "947df6dc6a9ef47e66289e6b4b1138029d1ff912aebefd54423c1fe75e4c2eb1",
+    "vendor-actions/insertionOrder.php": "628cf390c8a747d0b4fca67f6aacfd58deb0eb7cfee5beef43af1b7e540670b4",
+    "vendor-actions/advertiserContract.php": "90ba47f900a3a5f04ae4e47aee3ae1de13d43177610f1187d1bf0705052584c6"
+  }
+}
