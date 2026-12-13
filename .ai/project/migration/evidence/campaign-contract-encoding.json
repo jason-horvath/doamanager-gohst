@@ -1,0 +1,13 @@
+{
+  "source_column_charset": "latin1",
+  "connection_charset": "utf8mb4",
+  "source_orders": 8554,
+  "converted_text_php_decoded": 8450,
+  "original_bytes_php_decoded": 8550,
+  "combined_php_decoded": 8554,
+  "recovered_using_original_bytes": 104,
+  "remaining_undecodable": 0,
+  "originally_without_line_snapshot": 246,
+  "vendor_signed_without_line_snapshot": 197,
+  "policy": "Preserve both representations; no source amounts, dates, signatures or business revisions were rewritten."
+}
