@@ -1,0 +1,15 @@
+{
+  "source_snapshot_id": 3,
+  "source_campaign_market_links": 122616,
+  "projected_campaign_market_links": 122616,
+  "campaign_market_differences": 0,
+  "unit_market_differences": 0,
+  "source_campaign_location_links": 10382,
+  "campaign_location_differences": 0,
+  "campaign_context_rows": 29668,
+  "summary_scalar_differences": 0,
+  "example_campaign_id": 28536,
+  "example_requested_markets": 4,
+  "example_selected_entries": 5,
+  "example_selected_markets": 4
+}
