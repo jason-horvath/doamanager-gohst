@@ -1,0 +1,37 @@
+{
+  "source_revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_worktree_clean": true,
+  "captured_at": "2026-12-12T06:41:17.316376+00:00",
+  "files": {
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "summaryProposal_printing.php": "add8378f8811de830f2f9378124ca9b4a608eccc5f5992bb7795f68b3a7f5817",
+    "includes/class/class.proposalBillboard.php": "77f424ad4710559d918e4d7e77c9818e59640db7ed5fb52cc9c1f4368d0583d9",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.circlegraphics.php": "98119c7a0f41261480a35b9e1fcc7e68458a6bf54e61727db9572b1fb215c9f5",
+    "includes/class/class.productionStatus.php": "4704fdadc98951cb1fede13ed4142eac2969388a4d6faed74417bbc59a10f370",
+    "includes/class/class.proposalPrinterOrderNumber.php": "9049b54d58ba7fb9cccca800b9e98adf88b1b3a73064f1433f2808f3433905f6",
+    "includes/class/class.billboardPOP.php": "c40472359d0e6b29b338a5f799f514a1340d51b3b527b37b6c492c76b3345ab9",
+    "edit_printer.php": "ea2134687acff3a3da4323923f86eaaca6f0c8691581c5f8b5797afc8fff054f"
+  },
+  "facts": {
+    "legacy_detail_rows": 0,
+    "legacy_status_rows": 0,
+    "legacy_order_reference_rows": 0,
+    "campaign_header_printer_order_references": 0,
+    "production_catalog_rows": 173,
+    "production_field_values": 724
+  },
+  "replacement_source": "Namespaced real DOA billboard_pop flight assignments, with original details retained separately; no fabricated legacy IDs.",
+  "intentional_corrections": [
+    "Replace the debug-exit sender with a typed, opt-in bridge.",
+    "Typed print quantity removes the source Quantity/Qty mismatch.",
+    "Explicit exact-key split sublines; no ambiguous numeric fallback matching.",
+    "Original methods and financial facts remain unchanged by new production plans.",
+    "Immutable snapshots and idempotent dispatch prevent silent order changes and automatic duplicate printing."
+  ],
+  "gates": [
+    "provider-specific bridge deployment/mapping/acceptance",
+    "artwork delivery and automated polling schedule",
+    "no live printer or purchase commitments executed"
+  ]
+}
