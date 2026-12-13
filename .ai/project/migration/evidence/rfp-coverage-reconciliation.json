@@ -1,0 +1,29 @@
+{
+  "campaign_id": 28536,
+  "canonical_totals": {
+    "vendors": 13,
+    "responded": 9,
+    "waiting": 4,
+    "boards": 1514,
+    "yes": 34,
+    "no": 1074,
+    "unanswered": 406,
+    "unknown": 0
+  },
+  "mapped_targets": 12,
+  "original_php_totals": {
+    "applicableBoards": 1516,
+    "noBoards": 1075,
+    "noResponseBoards": 408,
+    "vendorsResponded": 9,
+    "vendorsSent": 13,
+    "vendorsWaiting": 4,
+    "yesBoards": 34
+  },
+  "physical_board_ids_compared": 1514,
+  "policy_edges": "empty markets, deleted inventory/company, unknown availability, discount restriction, literal search/denominators, stale accounts and vendor denials",
+  "source_awaiting_maps_compared": 3,
+  "source_history_rows": 2,
+  "source_vendor_cohort": 13,
+  "test_scope": "Full read-only source index, current actual-source campaign/inventory/availability in disposable DB; original PHP queue/map helpers and independent physical-board SQL"
+}
