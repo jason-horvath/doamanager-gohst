@@ -4,10 +4,12 @@ Collected November 16, 2026 from the local legacy working tree and Docker MySQL 
 
 | File | Meaning |
 | --- | --- |
+| [crm-reconciliation.json](crm-reconciliation.json) | Aggregate reconciliation of the actual-source canonical CRM seed: profiles, addresses, status/deletion, duplicate emails and unresolved links |
 | [legacy-source-inventory.csv](legacy-source-inventory.csv) | 1,623 candidate executable PHP/JS/SQL sources, with area/line count and empty target/parity fields to populate |
 | [legacy-api-inventory.csv](legacy-api-inventory.csv) | 180 discovered literal/constant-expanded API operations and conditional branches, source locations, contract verification and target-route fields |
 | [legacy-navigation-inventory.csv](legacy-navigation-inventory.csv) | 177 staff-menu/portal entries, including duplicate menu references and the missing portal target |
 | [legacy-database-inventory.csv](legacy-database-inventory.csv) | 475 application/geography/site-router tables/views across the two installations; approximate rows/allocation, columns/keys/index counts and mapping status |
+| [legacy-field-parity.csv](legacy-field-parity.csv) | 3,713 DOA application/geography source fields, raw-preservation/read-projection/open-mapping dispositions and explicit deletion/credential semantics |
 | [legacy-schema-differences.csv](legacy-schema-differences.csv) | 74 column presence/type/nullability differences in shared application table names; not a full schema diff |
 | [database-check-results.json](database-check-results.json) | Exact aggregate checks for core/identity/document/mail data and relevant limitations |
 | [read-only-profile.sql](read-only-profile.sql) | Representative repeatable aggregate SQL, to run with a MySQL client explicitly connected to one source application schema |
@@ -23,3 +25,56 @@ Queries used `SET SESSION TRANSACTION READ ONLY`, `START TRANSACTION READ ONLY`,
 The simplified queue/campaign `EXPLAIN` results were used as limited diagnostics and are not latency benchmarks. A DOA email-body aggregate hit its 15-second cap; no result is implied for that check. Database aggregates were collected in separate read-only transactions over stopped-application local snapshots, not one production-wide backup transaction.
 
 CSV statuses such as `requires_behavior_trace`, `unverified`, `requires_mapping` and blank targets are intentional evidence of remaining work. They must be resolved with target ownership and acceptance evidence before any claim of complete parity or production readiness.
+
+- [rich-crm-reconciliation.json](rich-crm-reconciliation.json): aggregate-only source equality for billing delivery, responsibility source flags/defaults/notes, and original canonical campaign briefs. Captured before application edits; subsequent intentional edits belong in audit history.
+
+- [campaign-market-reconciliation.json](campaign-market-reconciliation.json): aggregate equality for full market/location/context projections and screenshot campaign #28536.
+- [campaign-summary-parity.csv](campaign-summary-parity.csv): source summary/AJAX/included-file features, target ownership and honest implemented/partial/pending dispositions.
+
+- [activity-reconciliation.json](activity-reconciliation.json): read-only aggregate equality for all local events, notifications and personal preferences, with all recorded/configured event and entity kinds accounted for. See `scripts/verify_activity_source.sql`; no private event payloads are included.
+- [activity-type-catalog.json](activity-type-catalog.json): configured legacy notification types plus new implemented edit types; observed source types are also discovered dynamically during import.
+
+- [vendor-access-reconciliation.json](vendor-access-reconciliation.json): source-contact preservation, real duplicate-email vendor cohort counts, canonical login uniqueness and zero automatic membership/account grants. No personal addresses or credentials are included.
+
+- [rfp-reconciliation.json](rfp-reconciliation.json): full profile-5 RFP table counts, zero differences in all projected availability fields, preserved non-current/deleted availability and zero automatic grants/submissions/delivery. No personal source rows, addresses or credentials are included.
+
+- [campaign-source-trace.json](campaign-source-trace.json): literal reference inventory rooted in the campaign summary, with tab/domain/shared-JavaScript seeds and bounded dependency traversal. Working-file hashes distinguish the current source from the original audit revision. `scripts/trace_campaign_summary.py` can regenerate it. Comments, inactive branches and unresolved dynamic dispatch require classification; this does not establish behavioral parity.
+- [campaign-notes-reconciliation.json](campaign-notes-reconciliation.json): complete independent note/ownership import, original note metadata and campaign-link equality, and explicit unresolved/shared-owner counts. Regenerate aggregates with `go run ./cmd/legacy verify-notes`. This stream does not replace or narrow the active campaign/RFP snapshot. No note content or personal identities are included.
+- [campaign-source-review.json](campaign-source-review.json): repeat source revision/hash check and newly detailed review/reporting/mail-evidence requirements. An unchanged checkout does not establish that the earlier feature catalogue was exhaustive.
+- [campaign-contacts-reconciliation.json](campaign-contacts-reconciliation.json): current-source profiles retained and independent eligibility/selection/default checks for the tested campaign, with scoped counts and isolated command/browser results. Run `python3 scripts/verify_campaign_contacts.py`; no personal rows or credentials are included. This real-source fixture is newer than the unchanged development base snapshot.
+
+
+Flight evidence (2026-12-08): `campaign-flights-source.json` records the exact reviewed source hashes; `campaign-flights-reconciliation.json` is generated only after the complete disposable workflow/browser harness passes. It preserves all thirteen source tables, compares full canonical source payloads/deletion states, characterizes PHP billing periods and coverage, and tests a 5,000-assignment atomic rate batch. `campaign-flights-preview.json` records aggregate read-only preview reconciliation separately from native test mutations. Source data, raw filenames, credentials and business exports are kept out of these evidence files. See `../campaign-flights.md` for scope and remaining integration/commercial gates.
+
+- [campaign-documents-source.json](campaign-documents-source.json), [campaign-documents-php.json](campaign-documents-php.json), [campaign-documents-preview.json](campaign-documents-preview.json) and [campaign-documents-reconciliation.json](campaign-documents-reconciliation.json): current PHP source fingerprints, original read-predicate results, complete 4-table metadata/ownership reconciliation and disposable staff/vendor workflow verification. Original file paths and payloads stay private; unavailable original assets are not fabricated or silently skipped.
+
+- [vendor-notes-source.json](vendor-notes-source.json), [vendor-notes-preview.json](vendor-notes-preview.json), [vendor-notes-reconciliation.json](vendor-notes-reconciliation.json): source fingerprints and full note/author/date/body preservation, actual PHP staff selection comparison and connected RFP capture/privacy/correction verification. Unknown source authors are not inferred.
+
+- `rfp-coverage-source.json`, `rfp-coverage-preview.json`, `rfp-coverage-reconciliation.json`: original PHP helper/file hashes, independent physical-board/source-map comparisons, queue cohort/full location index counts and policy/native/browser verification scope; email transport and full historical message migration remain separate.
+
+Campaign PDF evidence: [source trace](campaign-pdf-source-trace.json) records the clean source revision/file hashes; [reconciliation](campaign-pdf-reconciliation.json) records resolved selection/order/identifiers and job/integrity verification in a disposable database. Private generated PDFs and screenshots stay in ignored `output/` and `tmp/`. See [workflow gates](../campaign-pdfs.md).
+
+[Campaign PDF target reconciliation](campaign-pdf-target-reconciliation.json) independently compares source map proximity calculations for campaign 28536 against the main preview through read-only calls; no PDF jobs or business mutations are created.
+
+- [campaign-media-reconciliation.json](campaign-media-reconciliation.json): aggregate real-source projection and race/command/browser verification for Media selection/pricing/exclusions and connected Flights/PDF behavior.
+- [campaign-media-parity.csv](campaign-media-parity.csv): detailed business actions and evidence, including explicit pending connected tools.
+- [campaign-media-source.json](campaign-media-source.json): clean source revision and traced business entrypoint fingerprints; no source records or credentials.
+
+- [image-repair-reconciliation.json](image-repair-reconciliation.json): actual-source queue/PHP-condition, exact-byte/version, transaction/preview and production browser verification.
+- [image-repair-parity.csv](image-repair-parity.csv): 31 scoped business actions, operational gates and separate POP work.
+- [image-repair-source.json](image-repair-source.json): clean source revision, ten traced source fingerprints and independent original history scope.
+
+
+Proposal Grid Wizard evidence: [source hashes/catalog/import counts](proposal-grid-source.json), [source/command reconciliation](campaign-grid-reconciliation.json), [browser workflow](proposal-grid-browser.json), [detailed parity map](proposal-grid-parity.csv) and [unchanged main preview state](proposal-grid-preview-state.json). The private 1.48-million-row enrichment archive and generated workbooks remain outside this evidence directory.
+
+Record accountability: [verification and unchanged main business data](record-accountability-verification.json), with coverage and future-feature rules in [record-accountability.md](../record-accountability.md).
+
+[Document library verification](document-library-verification.json) records native ownership/version/audit and existing campaign/vendor regressions, with [architecture and scope](../document-library.md).
+
+December 12 billing increment: [campaign-billing-verification.json](campaign-billing-verification.json) records actual PHP/native cell comparisons, synthetic/native command tests, browser checks, bundle boundaries, source limitations and the before/after selected-Media query plan. Detailed source dispositions are in [campaign-billing.md](../campaign-billing.md).
+
+Proposal campaign map: [campaign-map-verification.json](campaign-map-verification.json) records source/native board and purchase-count comparisons, query-plan timings and equivalence, disposable native-command/browser checks, lazy TypeScript bundles and explicit scope limits. [campaign-map-parity.csv](campaign-map-parity.csv) maps each implemented application action to the source and acceptance coverage. Source and full-scope limitations are documented in [campaign-map.md](../campaign-map.md).
+
+`planner-geography-parity.csv` records the full geography/data increment and distinguishes completed native data/map operations from the pending Signal/Planner consumers. `planner-geography-verification.json` is regenerated by `scripts/verify_geography_source.py`: complete source/native table counts, full-resolution WKB reconciliation and sampled read-only original PHP neighbor/point comparisons. Private raw mapping archives, geometry dumps and mapping reference secrets stay outside this evidence directory.
+
+`planner-workflow-parity.csv` distinguishes the implemented Signal/native core workflow and integration settings from remaining full-source Gemini/advanced-planning/training work. The local verification scripts exercise actual trained-model inference, frozen review/selection commands, masked configuration and source feature-vector comparison in disposable databases. The optional new Signal image build encountered Docker Hub metadata timeout; it did not affect the healthy shared Signal service used by the application.
