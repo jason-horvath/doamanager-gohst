@@ -1,0 +1,15 @@
+{
+  "source_revision": "836efadb935a0a6fffd2121d3e94b026fe0dee6c",
+  "source_worktree_clean": true,
+  "files": {
+    "summaryProposal_vendorNotes.php": "b6e14dd70d1bd86a8b1d161bd5ddc9400dedf2edcbcd86b46d4782ad1fe6dd75",
+    "summaryProposal_vendorResponses.php": "a25c9c9a8c501f6766e2caaa56c1de5d8e7a906208eee17532d7dc248adff847",
+    "includes/class/class.proposalVendorNote.php": "bc1f26380e2d60d7193438e24c04565f2e33f44e705bab62ac5a7aa99eec67a6",
+    "vendor-actions/rfpResponse.php": "4b24c53eb83382b9948e02ead9fe1a866a5db81eeabb266eb63e2c91c7822bbe",
+    "vendor-actions/creativeSizes.php": "7547e6343ea66d50fd1ec12723bc9328b2097aef359a26f32a73e1cc187f467a",
+    "summaryProposal_vendorDocs.php": "343fe005042c4dcd8a8f992de130107b3023139a13d1be3babee0f03697b9847",
+    "vendor-actions/campaignDocuments.php": "4370126386e57464dbdaf53c2c6763b332615e591dbc523e71cd3299e61f5ab7"
+  },
+  "source_author_disposition": "All 26,990 source userId values are zero; no individual author is inferred.",
+  "independent_source_comparison": "Source summary active-company predicate evaluated read-only against campaign 29414; all 46 IDs compared in the disposable harness."
+}
