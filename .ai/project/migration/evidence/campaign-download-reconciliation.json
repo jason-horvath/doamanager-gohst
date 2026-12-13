@@ -1,0 +1,18 @@
+{
+  "audit_rollback": true,
+  "concurrent_receipts": true,
+  "custom_pdf_bytes_preserved": true,
+  "expiry_and_integrity": true,
+  "failed_package_and_retry": true,
+  "frozen_inputs": true,
+  "lease_fencing_and_checkpoints": true,
+  "missing_notices": 5,
+  "owner_campaign_and_auth": true,
+  "package_pdf_types": 3,
+  "photo_original_bytes": true,
+  "shared_active_limit": true,
+  "source_photos_compared": 112,
+  "source_preserved": true,
+  "source_spec_fields_compared": 1904,
+  "terminal_immutability": true
+}
