@@ -1,0 +1,19 @@
+{
+  "go_suite": true,
+  "go_vet": true,
+  "targeted_race_suite": true,
+  "typescript_vite_build": true,
+  "disposable_source_command_browser_harness": true,
+  "desktop_mobile_visual_review": true,
+  "main_preview_read_only_check": {
+    "placements": 6,
+    "plans": 0,
+    "orders": 0,
+    "source_imported": true,
+    "printer_delivery_enabled": false
+  },
+  "background_go_ready": true,
+  "background_vite_ready": true,
+  "live_printer_calls": 0,
+  "purchase_commitments": 0
+}
