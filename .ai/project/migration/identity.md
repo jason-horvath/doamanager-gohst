@@ -1,6 +1,8 @@
 # External accounts, company membership, and contact responsibilities
 
-Priority: foundational replacement work. Most application pages are internal staff tools; external access is the narrower portal/API surface. Keep internal-only data and permissions explicit. The CRM contact directory must no longer double as the credential store.
+Current scope: DOA only; IDON findings remain historical audit evidence. See [scope.md](../scope.md).
+
+Priority: foundational replacement work. This is a private staff platform; vendors are the only external interactive users. External human access is the narrower vendor portal. Machine-to-machine APIs use separately scoped service credentials. Agency/advertiser/client contacts remain business and recipient records, not additional portal user types. Keep internal-only data and permissions explicit. The CRM contact directory must no longer double as the credential store.
 
 ## Measured identity data
 
@@ -61,7 +63,7 @@ account ── account_email / credential / sessions / recovery tokens
 
 - **Account:** stable authenticating principal. One unique verified normalized login email per installation initially, enforced in PostgreSQL; original display email retained. Staff grants are provisioned separately and never inherited from an external contact email match. No anonymous public registration into an internal staff role.
 - **Company contact:** business relationship with names/title/phones/addresses, delivery email, status and history. May exist without portal access, including billing-only recipients and historical contacts. Several contacts may legitimately share a delivery address.
-- **Company membership:** explicit account → company access, state (`invited`, `active`, `suspended`, `revoked`), roles, inviter/acceptance timestamps and version. Unique active logical membership per account/company; resource/team/plant restrictions remain expressible.
+- **Company membership:** explicit vendor account → authorized vendor company access, state (`invited`, `active`, `suspended`, `revoked`), roles, inviter/acceptance timestamps and version. Unique active logical membership per account/company; resource/team/plant restrictions remain expressible. A company being an agency/client or sharing a contact email does not make it eligible for portal access.
 - **Membership-contact link:** preserves which company contact(s) the account represents; don't merge their history just because email matches. Historical campaign/recipient records continue to resolve to their original source contact.
 - **Credential/recovery/invitation:** separate account-level records. Password changes target account ID, never all contacts with matching text. Invite scope includes installation, intended company/membership, role grant and intended verified address.
 
@@ -71,7 +73,7 @@ DOA and IDON keep separate identities initially. Equal email across the installa
 
 ## Reliable first-time onboarding
 
-1. Authorized staff or a company membership manager adds a contact and chooses whether to invite portal access. A contact without access remains valid CRM data. Company managers can grant only roles within their own delegated scope.
+1. Authorized staff or a delegated vendor-company membership manager adds a contact and chooses whether to invite vendor portal access. Validate that the company is eligible for vendor access. A contact without access remains valid CRM data. Vendor managers can grant only vendor roles within their own delegated scope, never staff access.
 2. Create/reuse an explicit pending membership/invitation, with a random token stored only as a hash, expiry, purpose, intended address, company and grant scope. Queue email through the transactional outbox. Re-inviting invalidates or supersedes earlier tokens under a documented policy.
 3. The invitation link displays a setup/acceptance screen. GET does not change passwords, activate membership or consume the token; mail scanners cannot accept invitations accidentally.
 4. On POST, validate token/purpose/expiry, CSRF, intended email, server-side password/confirmation where creating an account, and current membership/company eligibility. If the address already belongs to an account, require that account's authentication/verification; never overwrite its password because another company invited it.
@@ -91,6 +93,10 @@ Login authenticates one account, then queries its current permitted memberships.
 Use explicit company scope in portal work routes, for example `/portal/companies/{companyID}/campaigns/{campaignID}/rfp`. Every service validates account membership and the resource-company relationship. Self-service account routes remain outside a company scope. Older shorter portal routes can resolve/redirect only after authorized resource lookup.
 
 Do not use mutable `session.currentCompany` as the sole target of a write. Include and verify the company/membership context on each request; this lets two browser tabs work in different companies without cross-contamination. Revocation must take effect in service authorization even when an old page/session still exists. Rotation on relevant privilege changes must not make an already-rendered form silently target another company.
+
+## Ordinary links use resource IDs
+
+Use direct company/campaign/document IDs in authenticated URLs. `c/ct/p` private keys are retained only to resolve historical links, followed by normal login and resource authorization. They never select a person, create a session or confer access. After login resume a validated local route and verify the account's company/resource scope. See [email templates and links](email-templates.md).
 
 ## Preserve contact business responsibilities
 
@@ -118,3 +124,5 @@ Required tests before external launch:
 - Staff-only note isolation, signing authority independent from recipient role, account-vs-contact deletion, and historical signed/notification attribution after merges/revocation.
 
 Do not declare onboarding fixed merely because an email can log in. Reliable identity, correct company selection, self-service recovery and business recipient routing must all pass together.
+
+Implementation checkpoint (2026-11-17): [vendor-access.md](vendor-access.md) records the explicit membership/invitation/self-service foundation and real-data concurrency/ownership checks. Initial delivery is a staff-copyable link, not automated mail; recovery, verified email change, manager delegation and all workflow recipients remain open acceptance items.
