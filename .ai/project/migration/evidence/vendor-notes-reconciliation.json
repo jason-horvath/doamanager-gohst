@@ -1,0 +1,12 @@
+{
+  "canonical_rows": 26990,
+  "internal_note_id": 1000000000002,
+  "native_note_id": 1000000000004,
+  "php_predicate_ids_compared": 46,
+  "request_id": 2,
+  "source_rows": 26990,
+  "submission_notes_captured": 2,
+  "tested": "source metadata/body equality, PHP active-company list, corrections/provenance, no-op/stale/concurrent commands, internal visibility, RFP atomic capture/rollback/replay and immutable receipts, archive/restore, scoped vendor access and revocation",
+  "untouched_field_differences": 0,
+  "vendor_id": 47
+}
