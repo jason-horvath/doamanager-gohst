@@ -57,13 +57,11 @@ func (fsm *FileSessionManager) StartSession(w http.ResponseWriter, r *http.Reque
 		if err == nil && cookie.Value != "" {
 			// Try to load existing session from file
 			existingSession := fsm.loadSession(cookie.Value)
-			log.Println("Checking for existing session:", existingSession)
 			if existingSession != nil && time.Now().Before(existingSession.Expires) {
 				// Valid session found, use it
 				fsm.mu.Lock()
 				fsm.sessions[cookie.Value] = existingSession // Update memory cache
 				fsm.mu.Unlock()
-				log.Printf("Reusing existing session: %s", cookie.Value)
 				return existingSession, cookie.Value
 			}
 		}
@@ -92,7 +90,6 @@ func (fsm *FileSessionManager) StartSession(w http.ResponseWriter, r *http.Reque
 		Expires:  time.Now().Add(sessionLength),
 	})
 
-	log.Printf("Created new session: %s", sessionID)
 	return sessionData, sessionID
 }
 
@@ -207,25 +204,22 @@ func (fsm *FileSessionManager) saveSession(sessionID string, session *SessionDat
 
 // Load session from file
 func (fsm *FileSessionManager) loadSession(sessionID string) *SessionData {
-	app := config.GetAppConfig()
 	filePath := filepath.Join(fsm.dir, sessionID+SESSION_FILE_EXT)
 
 	file, err := os.Open(filePath)
 	if err != nil {
-		log.Printf("Error opening session file: %v", err)
+		if !os.IsNotExist(err) {
+			log.Println("Unable to open session storage")
+		}
 		return nil
 	}
 	defer file.Close()
 
 	var session SessionData
 	if err := gob.NewDecoder(file).Decode(&session); err != nil {
-		log.Printf("Error decoding session: %v", err)
+		log.Println("Unable to decode stored session")
 		os.Remove(filePath)
 		return nil
-	}
-
-	if app.IsDevelopment() {
-		log.Printf("Successfully loaded session: %s", sessionID)
 	}
 
 	return &session
