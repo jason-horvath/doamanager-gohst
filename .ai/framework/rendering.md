@@ -26,6 +26,7 @@ Use `render.Page` for full-page responses. It carries:
 - `Title`
 - `Content templ.Component`
 - `Meta *render.PageMeta`
+- `Assets []string`, optional Vite entry keys for the current page
 
 Page functions in `views/` should return `render.Page` values that controllers can pass directly to `Render`.
 
@@ -42,6 +43,8 @@ Available operations include:
 - `SetMeta(meta)`
 
 Set layout defaults in controller constructors, not inside handlers.
+
+Treat `View` configuration as immutable once requests begin. Request-specific title, metadata and assets belong on `render.Page`; rendering must not mutate shared controller defaults.
 
 ## Layout Registration
 
@@ -76,10 +79,12 @@ This is already the current pattern in the auth forms and nav logout form.
 
 ## Asset Loading
 
-Use `render.AssetsHead()` in layouts to inject Vite assets.
+Use `render.AssetsHead(ctx)` in layouts to inject Vite assets selected by the current page. Calling it without context remains supported and includes only the shared stylesheet.
 
-- Development mode uses the Vite dev server and entrypoints.
-- Production mode reads the built manifest and emits script and stylesheet tags.
+- The shared entry is `assets/css/entry.css`. Declare optional scripts on `Page.Assets`, for example `[]string{"assets/js/pages/login.ts"}`. Do not load every manifest entry globally.
+- Development uses `VITE_ORIGIN` when configured, otherwise `http://localhost:<VITE_PORT>`, and includes the HMR client. The Vite listener binds to the matching origin host (or explicit `VITE_HOST`); do not pair an IPv4 origin with an IPv6-only listener. Go rebuilds keep Vite alive and signal `.gohst-reload` after HTTP readiness.
+- Production follows the selected entries' manifest imports for styles, deduplicates styles/scripts, and emits only the selected JavaScript entries. Unrelated page scripts stay unloaded.
+- Add each selectable entry to the Vite build inputs. Missing manifest entries are logged as configuration errors; build assets before running production.
 
 Layouts, not controllers, own asset injection.
 
