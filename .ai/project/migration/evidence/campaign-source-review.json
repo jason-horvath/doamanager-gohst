@@ -1,0 +1,22 @@
+{
+  "reviewed_on": "2026-12-08",
+  "source_path": "/Users/jasonhorvath/LocalDev/DOA/doamanager",
+  "previous_revision": "2cdee8a2b586e3f1faed377827068f11168cb7e0",
+  "current_revision": "2cdee8a2b586e3f1faed377827068f11168cb7e0",
+  "changed_reference_files": [],
+  "source_worktree_changes": [],
+  "newly_detailed_requirements": [
+    "RFP coverage summary and awaiting-response map",
+    "Proposal review/performance with scoped lazy detail and explicit PDF/CSV exports",
+    "Recorded external proposal-email sends, failed attempts and scanner-sensitive open signals",
+    "Current-lead correspondence timing after dated positive vendor submissions",
+    "Distinct selected/client-priced media counts and overlapping missing-price filters",
+    "Independent flight/creative/assignment source stream and complete row/deletion preservation",
+    "First-creative-only automatic charging and explicit two-column Media-rate synchronization",
+    "Sized creative files, milestones, runtime allocations, content-area configuration and private version retention",
+    "Canonical flight coverage unions, availability fallback, gaps and vendor/market/board groups",
+    "Per-board campaign-pair overlap flags and protected POP/IO/printing/hold facts"
+  ],
+  "limitations": "Same checked-out source revision as the previous reference map. Newly detailed requirements were previously present but not individually catalogued; this is not a complete behavior audit.",
+  "working_rule": "Complete one campaign workflow and its downstream actions at a time; keep every unimplemented behavior in the parity ledger."
+}
