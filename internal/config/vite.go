@@ -11,9 +11,9 @@ import (
 const DEFAULT_VITE_PORT = 5173
 
 type ViteConfig struct {
-	Port			int
-	ManifestPath 	string
-	Manifest		Manifest
+	Port         int
+	ManifestPath string
+	Manifest     Manifest
 }
 
 var Vite *ViteConfig
@@ -21,10 +21,12 @@ var Vite *ViteConfig
 type Manifest map[string]ManifestEntry
 
 type ManifestEntry struct {
-    File    string 	`json:"file"`
-	IsEntry bool   	`json:"isEntry"`
-	Name 	*string  `json:"name,omitempty"`
-    Src     string 	`json:"src"`
+	File    string   `json:"file"`
+	IsEntry bool     `json:"isEntry"`
+	Name    *string  `json:"name,omitempty"`
+	Src     string   `json:"src"`
+	Imports []string `json:"imports"`
+	CSS     []string `json:"css"`
 }
 
 func (me *ManifestEntry) GetName() string {
@@ -36,61 +38,51 @@ func (me *ManifestEntry) GetName() string {
 
 func (me *ManifestEntry) GetType() string {
 	ext := filepath.Ext(me.File)
-    switch strings.ToLower(ext) {
-    case ".css":
-        return "css"
-    case ".js":
-        return "javascript"
-    case ".jpg", ".jpeg", ".png", ".gif", ".svg":
-        return "image"
-    default:
-        return "unknown"
-    }
+	switch strings.ToLower(ext) {
+	case ".css":
+		return "css"
+	case ".js":
+		return "javascript"
+	case ".jpg", ".jpeg", ".png", ".gif", ".svg":
+		return "image"
+	default:
+		return "unknown"
+	}
 }
 
 func LoadManifest(path string) (Manifest, error) {
-	cwd, err := os.Getwd()
+	data, err := os.ReadFile(path)
 	if err != nil {
-		log.Println("Error getting current working directory in LoadManifest:", err)
+		return nil, err
 	}
-
-	manifestPath := cwd + "/" + path
-	log.Println("Manifest Path:", manifestPath)
-	jsonFile, err := os.Open(manifestPath)
-	if err != nil {
-        return Manifest{}, err
-    }
-	defer jsonFile.Close()
-
-	byteValue, _ := os.ReadFile(manifestPath)
-
-    var manifest Manifest
-    json.Unmarshal(byteValue, &manifest)
-	log.Printf("Manifest after change: %+v", manifest) // Add this line
-    return manifest, nil
+	var manifest Manifest
+	if err := json.Unmarshal(data, &manifest); err != nil {
+		return nil, err
+	}
+	return manifest, nil
 }
 
 func initVite() {
 	app := GetAppConfig()
 	vitePort := GetEnv("VITE_PORT", DEFAULT_VITE_PORT).(int)
 
-	manifestPath := GetEnv("VITE_MANIFEST_PATH").(string)
+	manifestPath := GetEnv("VITE_MANIFEST_PATH", "static/dist/.vite/manifest.json").(string)
 	var err error
 	var manifest Manifest
 
-    if app.IsProduction() {
-        // Load manifest only if not in development mode
-        manifest, err = LoadManifest(manifestPath)
+	if app.IsProduction() {
+		// Load manifest only if not in development mode
+		manifest, err = LoadManifest(manifestPath)
 
-        if err != nil {
-            log.Printf("Error loading manifest: %v", err)
-        }
-    }
+		if err != nil {
+			log.Printf("Error loading manifest: %v", err)
+		}
+	}
 
 	Vite = &ViteConfig{
-		Port: vitePort,
+		Port:         vitePort,
 		ManifestPath: manifestPath,
-		Manifest: manifest,
+		Manifest:     manifest,
 	}
 }
 
@@ -101,5 +93,3 @@ func (vc *ViteConfig) AbsManifestPath() string {
 	}
 	return cwd + "/" + vc.ManifestPath
 }
-
-
