@@ -1,0 +1,18 @@
+{
+  "automatic_accounts_or_memberships": 0,
+  "campaign_role_differences": 0,
+  "checked_matrix_contacts": 45,
+  "cross_company_same_email": "separate records",
+  "eligibility_set_differences": 0,
+  "eligible_vendor_count": 25,
+  "implicit_contact_creation_deliveries": 0,
+  "profile_and_vendor_default_differences": 0,
+  "same_vendor_duplicate_review": "passed",
+  "shared_rfp_revision_check": "passed",
+  "source_contacts": 5374,
+  "source_profile_count_preserved": true,
+  "verified_at": "2026-12-07T21:58:39.364645Z",
+  "browser_checks": "passed",
+  "race_enabled_edge_checks": "passed",
+  "mutations": "disposable database only"
+}
