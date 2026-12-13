@@ -1,0 +1,20 @@
+{
+  "atomic_batch_and_audit_rollback": true,
+  "browser_edit_entry": 1726694,
+  "browser_quote_entry": 1000000000000,
+  "captured_selection_quote": true,
+  "current_submitted_response_add": true,
+  "exact_decimal_pricing_and_preview": true,
+  "flight_matching_explicit": true,
+  "immutable_original_and_audit": true,
+  "individual_one_sheet_and_scope": true,
+  "native_exclusions": true,
+  "native_rfp_eligibility_and_exclusion_history": true,
+  "original_selected_occurrences": 7,
+  "pdf_reads_native_selection": true,
+  "receipt_concurrency_and_no_duplicates": true,
+  "removed_map_only_reselect_delete_restore": true,
+  "source_drift_and_account_revocation": true,
+  "source_projection_differences": 0,
+  "verified_at": "2026-12-11T23:57:53.985955Z"
+}
