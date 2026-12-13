@@ -1,0 +1,22 @@
+{
+  "source_events": 13774,
+  "imported_events": 13774,
+  "invalid_metadata": 0,
+  "missing_metadata": 1157,
+  "snapshot_version": 4,
+  "source_preferences": 125,
+  "catalog_event_types": 52,
+  "invalid_event_dates": 0,
+  "missing_event_types": 0,
+  "catalog_entity_types": 11,
+  "orphan_notifications": 0,
+  "recorded_event_types": 31,
+  "source_notifications": 22421,
+  "source_subject_types": 8,
+  "missing_subject_types": 0,
+  "preference_mismatches": 0,
+  "event_field_mismatches": 0,
+  "imported_notifications": 22421,
+  "missing_subject_references": 0,
+  "notification_field_mismatches": 0
+}
