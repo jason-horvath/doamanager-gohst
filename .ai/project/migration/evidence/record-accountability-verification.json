@@ -1,0 +1,32 @@
+{
+  "captured_at": "2026-12-12T08:02:07.648114+00:00",
+  "main_preview": {
+    "policies": 58,
+    "canonical_physical_metadata": 19,
+    "row_events": 0,
+    "record_sidecars": 0,
+    "access_actions": 9,
+    "incomplete_policies": 0
+  },
+  "source_repository_clean": true,
+  "source_repository_written": false,
+  "business_fixture_scope": "guarded doamanager_slice_test_* databases only",
+  "main_access_verification": "existing account login plus read-only page/API checks; genuine access actions retained",
+  "checks": {
+    "audit_database_and_browser": "passed",
+    "full_go_tests": "passed",
+    "go_vet": "passed",
+    "race_tests": "passed",
+    "typecheck_and_vite": "passed",
+    "crm_activity_markets": "passed",
+    "vendor_access": "passed",
+    "campaign_notes": "passed",
+    "rfp": "passed",
+    "grid": "passed",
+    "production": "passed",
+    "downloads": "passed"
+  },
+  "policy_exceptions": 101,
+  "unknown_historical_metadata": "preserved; no guessed authors/dates or fabricated historic events",
+  "provider_submission": "none"
+}
