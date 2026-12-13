@@ -64,19 +64,15 @@ cmd/{web,worker,migrate,importlegacy}/
 
 Shared calculation functions may be used by several services. A service must not become a new `Proposal.php` containing every concern.
 
-## Installation and organization isolation
+## Single application and organization authorization
 
-Initial recommendation: separate PostgreSQL databases for DOA and IDON, running the same target schema migrations and code. Resolve an exact, normalized allowlisted host to an immutable installation definition at the request boundary. Explicitly configure `doamanager.com`, `idon.doamanager.com`, approved aliases, and local hosts. Reject unknown hosts. Trust forwarded host/protocol only from the configured reverse proxy.
+The current target is DOA Manager only; see [current scope](../scope.md). IDON continues on its existing production system with charting intact. Do not implement host-substring environment selection, tenant pool switching, or IDON-specific template branches in this replacement.
 
-Each installation owns its database credentials, branding, legal/document settings, integration credentials, object-storage prefix, feature flags, and session namespace. Use host-only cookies; bind session/actor data to the installation. External API credentials also resolve to an installation and organization scope. CLI jobs require `--installation`, not host heuristics.
+A configured DOA instance owns its PostgreSQL database, branding, legal/document settings, integration credentials, GCS storage and session namespace. Production ingress accepts its configured hosts. Company, agency, plant and team scopes remain explicit business authorization within DOA; their IDs are not interchangeable.
 
-Within an installation, memberships and company/agency/plant policies remain necessary. `userCompanyId`, `companyId`, `agencyId`, `plantId`, and `teamId` do not mean the same thing. Inventory vendor ownership is not automatically application tenant ownership. Trace these meanings before creating schema keys or policy predicates.
+External identity follows [the identity plan](identity.md): one authenticating account can have multiple explicit company memberships, separate from contact responsibilities. Use `/portal/companies/{companyID}/...` for scoped work; equal emails or mutable session company preferences cannot authorize requests or redirect another tab's writes. Staff assistance, if required, is separately permitted and audited.
 
-The [external identity plan](identity.md) governs account/contact separation and explicit company context. Use `/portal/companies/{companyID}/...` for scoped work so a session company preference cannot redirect another tab's writes. The shorter portal routes below describe feature families; canonical company work URLs carry that scope.
-
-Preserve multi-company contact switching as an authenticated membership selection. Equal email strings are not sufficient authorization. Staff impersonation/support access, if required, needs explicit capabilities, an audited reason, visible session state, and restricted duration.
-
-A later shared tenant database is a separate decision. PostgreSQL [row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) can provide defense in depth, but requires scoped connection state, a non-owner/non-bypass runtime role, and isolation tests. Separate installation databases do not require an RLS rollout just to begin migration.
+Human access has two surfaces: private staff tools and a restricted vendor portal. Vendors are the only external users; agency/advertiser/client company types remain business data, without separate logins or portals. Staff grants and vendor memberships must be explicit and cannot be inferred from matching CRM emails. Integration service identities are separate from human sessions.
 
 ## Controller-owned routing
 
@@ -90,17 +86,15 @@ Example route families:
 | Inventory/CRM | `/inventory`, `/inventory/{unitID}`, `/companies/{companyID}`, `/contacts`, `/locations`, `/location-lists`, `/maps` |
 | Operations | `/campaigns/{campaignID}/creative`, `/campaigns/{campaignID}/pop`, `/play-logs`, `/billing`, `/reports/{reportKey}` |
 | Vendor portal | `/portal`, `/portal/company`, `/portal/contacts`, `/portal/inventory`, `/portal/campaigns/{campaignID}/rfp`, `/portal/campaigns/{campaignID}/holds`, `/portal/insertion-orders/{orderID}`, `/portal/campaigns/{campaignID}/pop`, `/portal/campaigns/{campaignID}/play-logs` |
-| Agency access | `/agency/campaigns`, `/agency/campaigns/{campaignID}`, `/agency/campaigns/{campaignID}/documents`, `/agency/campaigns/{campaignID}/creative` |
 | External APIs | `/api/v1/campaigns`, `/api/v1/inventory`, `/api/v1/partner/campaigns`, `/api/v1/partner/plays`, `/api/v1/partner/hourly` |
-| Shared links | `/share/{opaqueToken}` with explicit grant scope and expiry |
 
-Do not create a separate duplicate campaign service for `/portal` or `/agency`. These are transport/permission-specific views over shared services. Route names and request metadata drive breadcrumbs and active navigation.
+Do not create a separate duplicate campaign service for `/portal`. Staff and vendor pages are permission-specific views over shared services. No agency/client portal or anonymous business-data share route is planned. Route names and request metadata drive breadcrumbs and active navigation.
 
 Use method-aware mux patterns: `GET /{$}` for group roots; `GET /{campaignID}` for detail; `POST /{campaignID}/holds` for a state change; PATCH/DELETE for API resource changes. After successful browser form writes, use POST/redirect/GET. Search/filter/sort/page parameters are legitimate query-string state.
 
 Preserve old staff links with an explicit `p` value → authorized new route mapping. Preserve old portal `a` values via a separate known-key adapter. Their `p` means a proposal private key, unlike staff `p`, so never use one generic query-string translator. Unknown selectors return 404, never become filenames. Old mutation URLs require a new safe form/endpoint; do not redirect a destructive GET into an implicit write.
 
-Legacy public/private-key URLs need a security-aware transition: issue scoped, expiring grants; map safe historical document links where required; record usage and retirement. Possession of a campaign key must not authorize all portal actions. Keep externally consumed APIs at their old URLs through explicit method/selector adapters when needed, calling the new services and preserving the agreed response contract.
+Canonical portal links use direct company/campaign/resource IDs with login and per-request service authorization. Existing company/contact/proposal keys are protected historical aliases only: resolve to an authenticated staff/vendor destination without creating identity or granting access. Invitations/recovery use purpose-specific tokens. Audit discovered public/non-vendor paths and preserve their underlying staff business/document workflow without automatically exposing anonymous access. Keep externally consumed machine APIs at their old URLs through explicit method/selector adapters when needed, calling the new services and preserving the agreed response contract.
 
 ## API contract preservation
 
@@ -116,9 +110,9 @@ Idempotency claims must be atomic and scoped by installation, credential/princip
 
 Tailwind is the sole application styling system. No Bootstrap, jQuery UI themes, Stilearn, old vendor CSS, or custom-element stylesheet runtime. Shared templ components own repeated button, field, validation, table, dialog, status, pagination, and navigation markup. Use complete Tailwind class strings so scanning is reliable; centralize design tokens and spacing/color/type rules. Third-party interaction libraries, if needed, must support this styling requirement; evaluate map controls and editors explicitly.
 
-Use a restrained staff shell: grouped sidebar, compact header, campaign breadcrumb and status, clear primary action, searchable/paginated tables, explicit campaign sections. Keep useful context visible without reproducing the giant summary page. Vendor/agency portals show tasks and relevant campaign data with fewer controls; make uploads, signatures, missing information, and responses workable on a phone.
+Use a restrained staff shell: grouped sidebar, compact header, campaign breadcrumb and status, clear primary action, searchable/paginated tables, explicit campaign sections. Keep useful context visible without reproducing the giant summary page. The vendor portal shows tasks and relevant campaign data with fewer controls; make uploads, signatures, missing information, and responses workable on a phone.
 
-Use the newer AI Planner as the main visual/interaction reference: clean full-width workspace, compact toolbars, selection metrics, linked map/list views and expandable detail. See [AI and UI direction](ai-and-ui.md). Most pages are internal work tools; optimize clarity and task completion while keeping the external portal narrower.
+Use the user's [staff shell reference](../ui-patterns.md) for persistent left navigation, expandable groups, breadcrumb header and restrained white cards on pale slate. The newer AI Planner guides focused campaign tools: clean full-width workspace, compact toolbars, selection metrics, linked map/list views and expandable detail. See [AI and UI direction](ai-and-ui.md). Most pages are internal work tools; optimize clarity and task completion while keeping the external portal narrower.
 
 Server rendering and ordinary links/forms are the default. ES modules provide scoped behavior, initialized against a page/component root with `data-*` hooks. Use cleanup/AbortController for listeners, fetches and timers, especially if fragments replace elements. Full navigation eliminates most old PJAX lifecycle contamination. If fragment navigation is later added, explicit mount/unmount behavior becomes required. Web components remain an option where encapsulation has value, not a blanket requirement inherited from PHP.
 
@@ -139,3 +133,9 @@ Capture domain audit events for meaningful reads/writes/downloads/signatures wit
 Expose separate liveness/readiness checks and worker health. Configure HTTP timeouts, graceful shutdown and cancellation; workers finish/release leases within shutdown budgets. Use a bounded worker pool and per-provider concurrency/rate limits. Persist progress and leases; reclaim abandoned work. `LISTEN/NOTIFY` can wake workers, but the job table remains the durable source. Keep external calls outside long database transactions; use the outbox and idempotent adapters.
 
 Private asset storage is Google Cloud Storage on GCP; add the missing reusable storage support before feature uploads. See [files/GCP](assets-and-gcp.md). Notification delivery follows [email delivery](email-delivery.md), including held historical imports and explicit ambiguous-send outcomes. Neither production asset migration nor mail replay is a side effect of ordinary application startup/import.
+
+## Replaceable infrastructure (user-confirmed 2026-11-16)
+
+All integral external or format-dependent operations must sit behind narrow interfaces owned by their consuming application services. Business rules and canonical data remain in those services; adapters implement delivery/rendering/provider mechanics. Apply this to mail transports, PDF rendering, spreadsheet/workbook rendering, contract document generation, object storage, AI/planner providers and accounting/integration gateways. Select adapters in startup composition/configuration rather than branching on providers in business code. Preserve provider-neutral errors and results, with optional opaque provider receipt/reference metadata at the boundary.
+
+Contract approval, signing authority, immutable document versions and commercial calculations are domain behavior, not PDF-renderer behavior. Spreadsheet layout definitions and data selection likewise remain application-owned; workbook adapters translate the same typed document model. Separate rendering from storage and delivery. Avoid broad all-purpose driver interfaces: define only operations each consumer needs. Use fake adapters for deterministic service tests and actual historical inputs/golden outputs for adapter parity. No provider switch may silently invalidate issued-document evidence or rerender historical signed artifacts.
