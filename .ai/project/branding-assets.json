@@ -1,0 +1,17 @@
+[
+  {
+    "source": "/Users/jasonhorvath/LocalDev/DOA/doamanager/images/logos/doaSoftwareLogo.png",
+    "destination": "public/brand/doa-logo.png",
+    "sha256": "c68fb5b0340ebeff009aea479eb63c3b3cc6f739fe4b378127db210e81528c38"
+  },
+  {
+    "source": "/Users/jasonhorvath/LocalDev/DOA/doamanager/images/logos/doa-modern-logo.png",
+    "destination": "public/brand/doa-logo-light.png",
+    "sha256": "616116622a16e8bec1bc17301e5e3f398841b575caf976713b28f23f2c5376e0"
+  },
+  {
+    "source": "/Users/jasonhorvath/LocalDev/DOA/doamanager/images/favicon.ico",
+    "destination": "public/brand/favicon.ico",
+    "sha256": "fcb80819500b72baed35c612d0c49683eb4711bc71681590b38c2d5781dde643"
+  }
+]
