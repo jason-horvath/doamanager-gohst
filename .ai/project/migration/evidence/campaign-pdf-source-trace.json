@@ -1,0 +1,19 @@
+{
+  "source_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.billboard.php": "b87f02cd53ebfaf554933ac60ccb54e25c6ce07a5c31b7f9d98a40b6f48fc93a",
+    "templates/template_coverpage1.php": "d770535258e73873acdee005395f049009f064adc19b1dd99128b7e7575b966d",
+    "templates/template_market_map1.php": "52ae205b02f1f01cc98832da141fe17568c9dd81e0fe3db760526e73bf3ad445",
+    "templates/template1.php": "62ed884186870dce62762626200d09508bd6ff5aecf306d595fe6db3604e83de",
+    "core/OneSheet/PdfRenderer.php": "cdf42d102d249221b524060962ab0a0fe9fe59b6339dfe8d37ba7e2a8fdfb817",
+    "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6"
+  },
+  "read_only_characterization": "scripts/characterize_campaign_pdfs.php captures original getOneSheets SELECT before its cache/write loop; executes read-only transactions only; optional maps mode executes original map/proximity calculation and returns before file/provider/PDF work",
+  "remaining_source_features": [
+    "Downloads/share administrative controls and delivery audit require separate scope trace; anonymous bearer delivery conflicts with staff/vendor-only project scope",
+    "campaign asset packages, spec sheets, spreadsheets and PowerPoint remain separate export workflows"
+  ]
+}
