@@ -1,0 +1,11 @@
+{
+  "legacy_contact_rows": 5368,
+  "canonical_contact_rows": 5368,
+  "eligible_vendor_contact_rows": 550,
+  "shared_addresses_across_active_vendors": 15,
+  "automatic_memberships_created": 0,
+  "canonical_vendor_accounts": 0,
+  "normalized_login_unique_index": true,
+  "captured_at": "2026-11-17T19:41:55.887348+00:00",
+  "basis": "Local immutable source snapshot and development target; not a current production inventory"
+}
