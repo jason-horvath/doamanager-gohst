@@ -1,0 +1,17 @@
+{
+  "contract_attachment_id": 1000000000000,
+  "deletion_differences": 0,
+  "field_differences": 0,
+  "php_predicates_compared": 6,
+  "request_id": 90,
+  "retained_orphan_links": 4,
+  "source_counts": {
+    "document": 518189,
+    "documentlookup": 343454,
+    "lu_documenttype": 10,
+    "proposal_vendor_document": 29145
+  },
+  "tested": "complete source preservation, original PHP inclusions, edits, shared ownership, replacement/retained bytes, independent deletions, stale/concurrent/idempotent commands, private downloads, contract copy, package and vendor membership/revocation",
+  "vendor_document_id": 1000000000006,
+  "vendor_id": 47
+}
