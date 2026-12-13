@@ -1,0 +1,327 @@
+{
+  "source": "summaryProposal_billboards.php::getBaseMarkupValue",
+  "cases": [
+    {
+      "base": "0",
+      "margin": "0",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "5",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "10",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "20",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "33",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "50",
+      "expected": "0"
+    },
+    {
+      "base": "0",
+      "margin": "99",
+      "expected": "0"
+    },
+    {
+      "base": "1",
+      "margin": "0",
+      "expected": "1"
+    },
+    {
+      "base": "1",
+      "margin": "5",
+      "expected": "25"
+    },
+    {
+      "base": "1",
+      "margin": "10",
+      "expected": "25"
+    },
+    {
+      "base": "1",
+      "margin": "20",
+      "expected": "25"
+    },
+    {
+      "base": "1",
+      "margin": "33",
+      "expected": "25"
+    },
+    {
+      "base": "1",
+      "margin": "50",
+      "expected": "25"
+    },
+    {
+      "base": "1",
+      "margin": "99",
+      "expected": "100"
+    },
+    {
+      "base": "1.25",
+      "margin": "0",
+      "expected": "1.25"
+    },
+    {
+      "base": "1.25",
+      "margin": "5",
+      "expected": "25"
+    },
+    {
+      "base": "1.25",
+      "margin": "10",
+      "expected": "25"
+    },
+    {
+      "base": "1.25",
+      "margin": "20",
+      "expected": "25"
+    },
+    {
+      "base": "1.25",
+      "margin": "33",
+      "expected": "25"
+    },
+    {
+      "base": "1.25",
+      "margin": "50",
+      "expected": "25"
+    },
+    {
+      "base": "1.25",
+      "margin": "99",
+      "expected": "125"
+    },
+    {
+      "base": "19.99",
+      "margin": "0",
+      "expected": "19.99"
+    },
+    {
+      "base": "19.99",
+      "margin": "5",
+      "expected": "25"
+    },
+    {
+      "base": "19.99",
+      "margin": "10",
+      "expected": "25"
+    },
+    {
+      "base": "19.99",
+      "margin": "20",
+      "expected": "25"
+    },
+    {
+      "base": "19.99",
+      "margin": "33",
+      "expected": "50"
+    },
+    {
+      "base": "19.99",
+      "margin": "50",
+      "expected": "50"
+    },
+    {
+      "base": "19.99",
+      "margin": "99",
+      "expected": "2000"
+    },
+    {
+      "base": "100",
+      "margin": "0",
+      "expected": "100"
+    },
+    {
+      "base": "100",
+      "margin": "5",
+      "expected": "125"
+    },
+    {
+      "base": "100",
+      "margin": "10",
+      "expected": "125"
+    },
+    {
+      "base": "100",
+      "margin": "20",
+      "expected": "125"
+    },
+    {
+      "base": "100",
+      "margin": "33",
+      "expected": "150"
+    },
+    {
+      "base": "100",
+      "margin": "50",
+      "expected": "200"
+    },
+    {
+      "base": "100",
+      "margin": "99",
+      "expected": "10000"
+    },
+    {
+      "base": "123.45",
+      "margin": "0",
+      "expected": "123.45"
+    },
+    {
+      "base": "123.45",
+      "margin": "5",
+      "expected": "150"
+    },
+    {
+      "base": "123.45",
+      "margin": "10",
+      "expected": "150"
+    },
+    {
+      "base": "123.45",
+      "margin": "20",
+      "expected": "175"
+    },
+    {
+      "base": "123.45",
+      "margin": "33",
+      "expected": "200"
+    },
+    {
+      "base": "123.45",
+      "margin": "50",
+      "expected": "250"
+    },
+    {
+      "base": "123.45",
+      "margin": "99",
+      "expected": "12350"
+    },
+    {
+      "base": "500.5",
+      "margin": "0",
+      "expected": "500.5"
+    },
+    {
+      "base": "500.5",
+      "margin": "5",
+      "expected": "550"
+    },
+    {
+      "base": "500.5",
+      "margin": "10",
+      "expected": "575"
+    },
+    {
+      "base": "500.5",
+      "margin": "20",
+      "expected": "650"
+    },
+    {
+      "base": "500.5",
+      "margin": "33",
+      "expected": "750"
+    },
+    {
+      "base": "500.5",
+      "margin": "50",
+      "expected": "1025"
+    },
+    {
+      "base": "500.5",
+      "margin": "99",
+      "expected": "50050"
+    },
+    {
+      "base": "750",
+      "margin": "0",
+      "expected": "750"
+    },
+    {
+      "base": "750",
+      "margin": "5",
+      "expected": "800"
+    },
+    {
+      "base": "750",
+      "margin": "10",
+      "expected": "850"
+    },
+    {
+      "base": "750",
+      "margin": "20",
+      "expected": "950"
+    },
+    {
+      "base": "750",
+      "margin": "33",
+      "expected": "1125"
+    },
+    {
+      "base": "750",
+      "margin": "50",
+      "expected": "1500"
+    },
+    {
+      "base": "750",
+      "margin": "99",
+      "expected": "75000"
+    },
+    {
+      "base": "9999.99",
+      "margin": "0",
+      "expected": "9999.99"
+    },
+    {
+      "base": "9999.99",
+      "margin": "5",
+      "expected": "10550"
+    },
+    {
+      "base": "9999.99",
+      "margin": "10",
+      "expected": "11125"
+    },
+    {
+      "base": "9999.99",
+      "margin": "20",
+      "expected": "12500"
+    },
+    {
+      "base": "9999.99",
+      "margin": "33",
+      "expected": "14925"
+    },
+    {
+      "base": "9999.99",
+      "margin": "50",
+      "expected": "20000"
+    },
+    {
+      "base": "9999.99",
+      "margin": "99",
+      "expected": "1000000"
+    }
+  ],
+  "corrections": [
+    "Keep source cents instead of parseInt truncation in DOM handlers",
+    "One exact-decimal server calculation for preview and save",
+    "Agency payment rounded to cents before new media profit so stored amounts reconcile",
+    "Retain signed credits; legacy formatMoney stripped signs",
+    "Historical source amounts are never recalculated on import or selection-state changes"
+  ]
+}
