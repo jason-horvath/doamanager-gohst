@@ -1,0 +1,11 @@
+{
+  "source_revision": "836efadb935a0a6fffd2121d3e94b026fe0dee6c",
+  "source_worktree_clean": true,
+  "files": {
+    "summaryProposal_vendorResponses.php": "a25c9c9a8c501f6766e2caaa56c1de5d8e7a906208eee17532d7dc248adff847",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9"
+  },
+  "characterization": "Original read-only PHP coverage, awaiting-board map and target helpers executed without booting mutation handlers; complete vendor cohort and three awaiting-map sets compared. Independent MySQL physical-board predicate compared all 1514 actual board IDs and current answers. Source raw join counts are retained in the reconciliation report, including deliberate corrections for duplicate joins and deletion/discount policy.",
+  "index_scope": "All type-1 source queue groups/counts plus full location, location_lists and proposal_locations fields. Full historical email bodies, recipients and deliveries remain separate; no historical sends replayed."
+}
