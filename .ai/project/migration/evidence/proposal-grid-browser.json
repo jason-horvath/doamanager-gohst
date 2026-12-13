@@ -1,0 +1,14 @@
+{
+  "sixSteps": true,
+  "dottedUploads": true,
+  "review": true,
+  "template": true,
+  "xlsx": true,
+  "csv": true,
+  "additionalColumns": true,
+  "campaignFields": true,
+  "csrf": true,
+  "staleConflict": true,
+  "crossCampaign": true,
+  "responsive": true
+}
