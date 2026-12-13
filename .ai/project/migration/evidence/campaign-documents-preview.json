@@ -1,0 +1,17 @@
+{
+  "original_file_metadata_differences": 0,
+  "snapshot_id": 1,
+  "base_snapshot_id": 7,
+  "captured_at": "2026-12-08T22:51:08.051306Z",
+  "source_counts": {
+    "document": 518189,
+    "documentlookup": 343454,
+    "lu_documenttype": 10,
+    "proposal_vendor_document": 29145
+  },
+  "untouched_field_differences": 0,
+  "untouched_deletion_differences": 0,
+  "retained_orphan_links": 4,
+  "native_rows": 0,
+  "edited_imported_rows": 0
+}
