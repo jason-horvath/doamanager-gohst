@@ -2,12 +2,14 @@
 
 Status: discovered domains, proposed target ownership. Every row below needs detailed behavior cases; source presence is not proof of deployment or completed parity. The source/API/navigation CSVs are the starting ledger, not a finished requirements specification.
 
+Access scope: private staff application, with vendors as the only external interactive users. Legacy agency/public/share entrypoints remain source evidence for tracing underlying business behavior, not requirements for extra human portals. Preserve machine integration contracts separately. See [current scope](../scope.md).
+
 ## Domain coverage
 
 | Domain / proposed service | Legacy evidence | Capabilities to preserve and prove |
 | --- | --- | --- |
-| Identity and access | `class.user.php`, `class.contact.php`, `config.php`, `class.menu.php`, portal login | Staff/management/admin/contractor roles; agency/client/vendor access; company/plant/team restrictions; account setup, validation, expiry, reset, contact switching; explicit support access if needed |
-| Installation configuration | `.env`, `.idon.env`, `site_router.installations`, host branches | DOA and IDON; installation types; branding and legal settings; feature flags; agency/vendor/plant behavior; host aliases and CLI behavior |
+| Identity and access | `class.user.php`, `class.contact.php`, `config.php`, `class.menu.php`, portal login | Private staff roles; vendor-only external portal access; company/plant/team restrictions; account setup, validation, expiry, reset, company switching; explicit support access if needed; agency/client contact types do not grant logins |
+| Application configuration | `.env`, `.idon.env`, `site_router.installations`, host branches | DOA branding/legal settings, feature flags, agency/vendor/plant behavior, trusted deployment config and CLI behavior; IDON host switching is intentionally excluded by current scope |
 | CRM | Company/contact/product/association/note/activity classes; `edit_*`, `summaryCompany_*`, CRM calendar | Vendors, agencies, advertisers, corporate/parent companies, printers, competitors, contacts/responsibilities, products, notes/documents, goals, sales assignment, dispositions, lead imports/exports and reminders |
 | Inventory | Billboard/structure/contact/filetype/bustype classes; inventory import/edit/search | Physical unit/face identity, vendor ownership, unit IDs/GeoPath IDs, types/dimensions/specifications, pricing/history, restrictions, status, availability, images/spec sheets, custom sheets, contact links, repair/transfer history |
 | Geography and locations | `mapping/`, map/market/location/list classes, `core/Geography/` | Markets/DMAs/CBSA/counties/ZIPs; polygon boundaries and layers/shapes/KML; POIs/location lists; radius/proximity; maps, pin styles, overlays, public/shared maps, market rides |
@@ -26,7 +28,7 @@ Status: discovered domains, proposed target ownership. Every row below needs det
 | Activity and monitoring | ActivityFeed and UserActivity modules, dashboard/report pages | Business activity/feed filters and notifications, calendar/tasks/due activity, user sessions/idle periods/events/daily summaries, retention/purge preview and admin reporting |
 | AI planning and reporting | `core/AI/`, `summaryProposal_aiPlanner.php`, Perfect Plan APIs | Deterministic inventory pool/availability/impressions/quotas/dispersion solver; advisory ranking and explanations; explicit user-approved commits; parameters and versions; chat/history/attachments; guarded reporting SQL; workflows/provider fallback/cache/audit/cost/feedback/training exports |
 | Intake and Email Wizard | `core/ProposalIntake/`, `core/EmailWizard/`, DoMedia adapter, RFP drafts | Source dedupe, polling/review/claim, format/market/company mapping, agency creation/overrides, ZIP targeting, preview/create/link/reset; Gmail sync/classification/attachments/entity matching/action proposals with approve/reject; preserve disabled state |
-| Image assistance | BillboardImage/ImageWorkflow, AI description/image providers, Street View tools | Inventory description/geocode assistance, photo analysis/scoring, panel selection, editing/remastering/vendor-badge removal, sales ad creative and POP editing, human review, original retention and provenance |
+| Image assistance | BillboardImage/ImageWorkflow, AI description/image providers, Street View tools | Inventory description/geocode assistance, photo analysis/scoring, panel selection, editing/remastering/vendor-badge removal, sales ad creative and POP editing, human review, original retention and provenance; [action/options/history acceptance](ai-image-tools.md) |
 | Reporting/admin | `report_*`, saved reports, admin tools, data connection/API mapping screens | All discovered reports/filters/export formats, user/team/settings/template administration, lookup maintenance, data maps, cleanup/repair tools, audit receipts and operational diagnostics |
 
 Do not collapse all status values into a single active flag or all inventory/campaign associations into a single row before their meanings are understood. A hold, an available quote, a selected unit, an actual placement, and observed playback are different facts.
@@ -44,7 +46,7 @@ Do not collapse all status values into a single active flag or all inventory/cam
 | `io`, `contract` | Authorized document detail, initials/signature, revision history and receipts |
 | `dim`, `creativeSizes` call sites | Campaign creative upload/specifications; trace `creativeSizes.php` outside the selector map |
 | `pop`, `play-logs` | Separate campaign POP and Play Logs tasks, with their existing approval boundaries |
-| `campaign-images`, `campaign-documents`, `mapping`, `campaign-dashboard` | Campaign assets/documents/maps and agency campaign view; public views require narrowly scoped grants |
+| `campaign-images`, `campaign-documents`, `mapping`, `campaign-dashboard` | Authorized vendor campaign assets/documents/maps; trace legacy agency views into staff-managed workflows without creating an agency/public portal |
 | `images-needed`, `inventory-audit`, `update-inventory`, `missing-data` | Inventory task list, spreadsheet import/review and missing-data/photo workflows |
 | `search-billboards`, `edit-billboard`, `search-locations` | Authorized vendor inventory/location search and editing |
 | `discount-agency-program` | Program settings/election, independent of contract-specific RapidRoute |
@@ -85,3 +87,9 @@ Seed the ledger from all evidence CSVs. Each tracked capability receives a stabl
 No empty target/disposition or unverified item can be hidden by a module being marked complete. Read source beyond menus: AJAX handlers, standalone files, public download links, integration callbacks and background jobs often hold business behavior. Record undocumented edge cases during user walkthroughs.
 
 Preserve current regression suites as clues and fixture sources: ProposalIntake concurrency/duplicates/ZIPs, PlayLogs contracts/credentials, VendorBridgeLoan calculations/signing, POP history/installation dates/ZIPs, document download/names, workbook contract sorting, billboard repair, inventory status, geography overlays and browser flows. Port useful behavior tests rather than reproducing PHP implementation details.
+
+Current implementation evidence: [campaign checkpoints](campaign-slice.md) and [column ledger](evidence/legacy-field-parity.csv). These explicitly separate read coverage, immutable raw preservation and remaining write/calculation/workflow acceptance. `rowStatus` means soft deletion, independent of business `status`.
+
+Purchase and all financial history are explicit replacement blockers. Preserve agency/client board histories, company parent scope, planner purchase context, financial versions/adjustments/exports and immutable documents. Analytics improvements must retain facts and expose metric rules and source drill-through. See [source findings and acceptance](financial-history.md).
+
+User reference acceptance: newer ActivityFeed/Workstream UI and notification popover should carry over their rich event context, images/documents, optional lazy maps, status/reasons, date grouping, filters/preferences, unread state, mark-read and authorized Open/share behavior. Campaign immutable field change history is separate. See [UI patterns](../ui-patterns.md) and [campaign markets](campaign-markets.md).
