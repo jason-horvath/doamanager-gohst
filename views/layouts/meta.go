@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	defaultSiteTitle       = "Gohst"
-	defaultSiteDescription = "A lightweight Go web application starter kit with modern frontend capabilities."
+	defaultSiteTitle       = "DOA Manager"
+	defaultSiteDescription = "The out-of-home campaign workspace for Digital Outdoor Advertising."
 	defaultOGType          = "website"
 	defaultTwitterCard     = "summary_large_image"
 )
@@ -29,14 +29,13 @@ type resolvedMeta struct {
 // resolvePageMeta merges page-level PageMeta with site-wide defaults.
 // title is the page title from render.Page; meta may be nil for defaults-only.
 func resolvePageMeta(ctx context.Context, title string, meta *render.PageMeta) resolvedMeta {
-	appURL := render.AppURL()
 	req := render.GetRequestFromCtx(ctx)
 
 	m := resolvedMeta{
 		Title:       orDefault(title, defaultSiteTitle),
 		Description: defaultSiteDescription,
 		Canonical:   req.URL,
-		OGImage:     appURL + "/static/images/social/gohst-og-image-1200x630.png",
+		OGImage:     "",
 		OGType:      defaultOGType,
 		TwitterCard: defaultTwitterCard,
 	}
