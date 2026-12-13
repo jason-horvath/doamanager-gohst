@@ -1,0 +1,19 @@
+application_action,source_behavior,native_status,native_implementation,limit_or_gate
+Rank submitted vendor responses,Signal /rank/boards advisory scoring,implemented,Typed server adapter and live trained-model verification,Existing local service reused
+Choose deterministic planning,Source solver engine,implemented,Native exact-budget greedy constraints and explicit shortages,Not a claim of global optimization
+Preserve model feature inputs,PHP BoardRankerClient and feature catalog,implemented,Versioned feature builder and pure original numeric-vector comparison,Unknown inputs stay nullable in evidence
+Use ZIP geography,Source strict prefer legacy and centroid features,implemented,Full native polygon batch classification plus preserved centroid features,Exploratory map controls need tighter archived-run context coupling
+Enforce current quotes and eligibility,Available response date market format exclusion gates,implemented,Source/native quote precedence and fresh input fingerprints,No fabricated or theoretical vendor availability
+Honor exclusion location lists,proposal_exclude_locations,implemented,Complete immutable source capture and required import guard,Refresh location capture if a referenced list is absent
+Persist review history,Old planner result/history workflow,implemented,Immutable input and card evidence plus leased durable runs,Retries freeze input but record actual current provider model again
+Review scored cards and photos,Local scores explanations and lazy thumbnails,implemented,40-row pages and 400px observer within card pane,Additional legacy filters and sorts remain tracked
+Inspect linked map,Map card focus and anchor context,implemented,Frozen all-candidate map with lazy Leaflet and source boundaries,Archived geometry UI coupling remains a full-parity gate
+Add checked units,Source add checked to proposal,implemented,Atomic authorized source-revalidated add/restore,Existing prices require explicit review if changed
+Make this my plan,Source synchronize selection,implemented,One transaction for adds restores and moves to Unused,Multiple active associations require review rather than silent deduplication
+Move invalid to Unused,Source invalid current selection cleanup,implemented,Reviewed baseline and immutable command receipt,Historical flight/issued records retained
+Know who changed the plan,Legacy action visibility gaps,implemented,User/reason before-after entry audit and selected/before/after board receipt,Soft-deleted runs retain evidence
+Manage provider configuration,Old environment and host-selected configuration database,implemented,Single-installation encrypted settings with explicit environment overrides,No tenant/database switch by Host
+Use Gemini rerank and compare,Source gemini and both engines,pending,Required next adapters and comparison workflows,Not advertised as enabled by saving credentials
+Advanced targeting and allocation,Per-anchor tiers market percentages demographic constraints,pending,Documented full-source acceptance list,Core unit/radius/minimum/vendor controls do not replace this gate
+Generate theoretical availability,Source diagnostic/generated-availability paths,pending,Separate controlled workflow required,No generated quotes in real planning runs
+Train and promote native models,Existing Python MySQL CLI training,pending,Requires reviewed native feature/export and model-quality workflow,No automatic retraining or promotion
