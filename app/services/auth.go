@@ -1,116 +1,95 @@
 package services
 
 import (
+	"context"
+	"database/sql"
 	"encoding/gob"
 	"errors"
 	"gohst/app/models"
-	"gohst/internal/auth"
-	"gohst/internal/session"
 	"gohst/internal/utils"
-	"time"
+	"strings"
 )
 
-type AuthData struct {
-	UserID     uint64
-	Email      string
-	Name       string
-	IsAdmin    bool
-	LoggedInAt time.Time
+var ErrInvalidCredentials = errors.New("invalid credentials")
+var ErrAccountInactive = errors.New("account unavailable")
+
+type AccountRepository interface {
+	FindByEmail(context.Context, string) (models.StaffAccount, error)
+	FindByID(context.Context, int64) (models.StaffAccount, error)
 }
 
-func init() {
-	// Register AuthData type for session storage
-	gob.Register(&AuthData{})
+// AccountService is shared by browser and API adapters. It owns account policy;
+// transport/session writes stay with the HTTP adapter.
+type AccountService struct {
+	accounts  AccountRepository
+	dummyHash string
 }
 
-// Data implements the AuthDataProvider interface
-func (ad *AuthData) Data() any {
-	return ad
-}
-
-// GetEmail implements render.AuthUser.
-func (ad *AuthData) GetEmail() string { return ad.Email }
-
-// GetName implements render.AuthUser.
-func (ad *AuthData) GetName() string { return ad.Name }
-
-// Login attempts to authenticate a user with email and password
-// Returns the authenticated user and any error that occurred
-func Login(sess *session.Session, email, password string) (*models.User, error) {
-
-    // Find user in database
-    userModel := models.NewUserModel()
-    user, err := userModel.FindByEmail(email)
-    if err != nil {
-        return nil, err
-    }
-
-    // Verify password
-    passwordOk, _ := utils.CheckPassword(password, user.PasswordHash)
-    if !passwordOk {
-        return nil, errors.New("invalid credentials")
-    }
-
-	roleModel := models.NewRoleModel()
-
-	role, err := roleModel.FindByID(user.RoleID)
-
+func NewAccountService(accounts AccountRepository) (*AccountService, error) {
+	dummy, err := utils.HashPassword("unavailable-account-verification")
 	if err != nil {
-		return nil, errors.New("role not found")
+		return nil, err
 	}
-
-	isAdmin := role.Name == "admin"
-
-    // Store authentication data in session
-    authData := &AuthData{
-        UserID:     user.ID,
-        Email:      user.Email,
-        Name:       user.FirstName,
-        IsAdmin:    isAdmin,
-        LoggedInAt: time.Now(),
-    }
-
-    sess.Set(auth.AuthKey, authData)
-    return user, nil
+	return &AccountService{accounts: accounts, dummyHash: dummy}, nil
+}
+func (s *AccountService) Authenticate(ctx context.Context, email, password string) (models.StaffProfile, error) {
+	a, err := s.accounts.FindByEmail(ctx, strings.ToLower(strings.TrimSpace(email)))
+	if err != nil && !errors.Is(err, sql.ErrNoRows) {
+		return models.StaffProfile{}, err
+	}
+	hash := a.PasswordHash
+	if errors.Is(err, sql.ErrNoRows) {
+		hash = s.dummyHash
+	}
+	valid, checkErr := utils.CheckPassword(password, hash)
+	if err != nil || checkErr != nil || !valid || !a.Active {
+		return models.StaffProfile{}, ErrInvalidCredentials
+	}
+	return profile(a), nil
+}
+func (s *AccountService) Profile(ctx context.Context, id int64) (models.StaffProfile, error) {
+	a, err := s.accounts.FindByID(ctx, id)
+	if errors.Is(err, sql.ErrNoRows) || (err == nil && !a.Active) {
+		return models.StaffProfile{}, ErrAccountInactive
+	}
+	if err != nil {
+		return models.StaffProfile{}, err
+	}
+	return profile(a), nil
+}
+func profile(a models.StaffAccount) models.StaffProfile {
+	return models.StaffProfile{ID: a.ID, FirstName: a.FirstName, LastName: a.LastName, Email: a.Email, Role: a.Role, AuthVersion: a.AuthVersion}
 }
 
-// Register creates a new user account
-func Register(email, firstName, lastName, password string) error {
-    // Check if email already exists
-    userModel := models.NewUserModel()
-    existingUser, err := userModel.FindByEmail(email)
-    if err == nil && existingUser != nil {
-        return errors.New("email already in use")
-    }
+// AuthData holds identity only; active account state is rechecked by services.
+type AuthData struct {
+	AuthVersion int64
+	UserID      int64
+	Email       string
+	Name        string
+	Role        string
+}
 
-    // Hash the password
-    passwordHash, err := utils.HashPassword(password)
-    if err != nil {
-        return errors.New("error processing password")
-    }
+func init()                          { gob.Register(&AuthData{}) }
+func (a *AuthData) Data() any        { return a }
+func (a *AuthData) GetEmail() string { return a.Email }
+func (a *AuthData) GetName() string  { return a.Name }
+func (a *AuthData) RoleName() string { return a.Role }
 
-    // Get the default user role (assuming "user" role exists)
-    roleModel := models.NewRoleModel()
-    role, err := roleModel.FindByName("user")
-    if err != nil {
-        return errors.New("default role not found")
-    }
-
-    // Create the user
-    user := &models.User{
-        FirstName:    firstName,
-        LastName:     lastName,
-        Email:        email,
-        PasswordHash: passwordHash,
-        RoleID:       role.ID,
-        Active:       true,
-    }
-
-    // Save to database
-    _, err = userModel.Create(user)
-    if err != nil {
-        return errors.New("failed to create user: " + err.Error())
-    }
-
-    return nil
+func (s *AccountService) SessionProfile(ctx context.Context, id, version int64) (models.StaffProfile, error) {
+	p, err := s.Profile(ctx, id)
+	if err != nil {
+		return p, err
+	}
+	if p.AuthVersion != version && !(version == 0 && p.AuthVersion == 1) {
+		return models.StaffProfile{}, ErrAccountInactive
+	}
+	return p, nil
+}
+func AccountReturnPath(p models.StaffProfile, raw string) string {
+	next := ReturnPath(raw)
+	if p.Role == "vendor" && (next != "/portal" && !strings.HasPrefix(next, "/portal/")) {
+		return "/portal/companies"
+	}
+	return next
 }
