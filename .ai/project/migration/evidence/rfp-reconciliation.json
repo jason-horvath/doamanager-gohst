@@ -1,0 +1,55 @@
+{
+  "captured_at": "2026-11-17T22:03:35.188335+00:00",
+  "basis": "Full local DOA source snapshot profile 5; not a current production inventory",
+  "source_profile": 5,
+  "reconciliation": [
+    {
+      "table": "availability",
+      "difference": 0,
+      "archived_rows": 7736005,
+      "projected_rows": 7736005
+    },
+    {
+      "table": "company_default_contact",
+      "difference": null,
+      "archived_rows": 708,
+      "projected_rows": null
+    },
+    {
+      "table": "proposal_ad_types",
+      "difference": 0,
+      "archived_rows": 121824,
+      "projected_rows": 121824
+    },
+    {
+      "table": "proposal_contact",
+      "difference": 0,
+      "archived_rows": 702373,
+      "projected_rows": 702373
+    },
+    {
+      "table": "rfp_draft",
+      "difference": null,
+      "archived_rows": 13586,
+      "projected_rows": null
+    },
+    {
+      "table": "vendorResponse",
+      "difference": 0,
+      "archived_rows": 8187,
+      "projected_rows": 8187
+    },
+    {
+      "availability_field_differences": 0
+    },
+    {
+      "memberships": 0,
+      "source_contacts": 5368,
+      "canonical_contacts": 5368,
+      "held_email_notices": 0,
+      "native_rfp_submissions": 0,
+      "native_vendor_accounts": 0,
+      "source_availability_deleted": 32163
+    }
+  ]
+}
