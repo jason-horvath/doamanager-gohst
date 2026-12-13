@@ -42,11 +42,11 @@ func SecurityHeaders(next http.Handler) http.Handler {
 		if app.IsDevelopment() {
 			// Allow Vite dev server assets and HMR websocket in development
 			csp = "default-src 'self'; " +
-				"script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:*; " +
-				"style-src 'self' https://fonts.googleapis.com 'unsafe-inline' http://localhost:*; " +
+				"script-src 'self' 'unsafe-inline' 'unsafe-eval' http://localhost:* http://127.0.0.1:*; " +
+				"style-src 'self' https://fonts.googleapis.com 'unsafe-inline' http://localhost:* http://127.0.0.1:*; " +
 				"font-src 'self' https://fonts.gstatic.com; " +
-				"img-src 'self' data: https://images.unsplash.com http://localhost:*; " +
-				"connect-src 'self' ws://localhost:* http://localhost:*; " +
+				"img-src 'self' data: https://images.unsplash.com http://localhost:* http://127.0.0.1:*; " +
+				"connect-src 'self' ws://localhost:* ws://127.0.0.1:* http://localhost:* http://127.0.0.1:*; " +
 				"frame-ancestors 'none'; " +
 				"base-uri 'self'; " +
 				"form-action 'self'; " +
