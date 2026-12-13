@@ -1,0 +1,23 @@
+{
+  "campaign": 29624,
+  "decoded_insertion_orders": 8554,
+  "deletion_differences": 0,
+  "field_differences": 0,
+  "original_php_financial_lines_compared": 6,
+  "party": 496,
+  "recovered_using_original_bytes": 104,
+  "retained_undecodable_insertion_orders": 0,
+  "source_counts": {
+    "agency_contract": 0,
+    "insertionOrderDocuments": 1,
+    "insertionOrderNotes": 251,
+    "insertion_order": 8554,
+    "insertion_order_approval": 0,
+    "insertion_order_custom_line_items": 0,
+    "mbox_export": 0,
+    "proposal_vendor_billing_profile": 27,
+    "vendor_billing_profile": 0
+  },
+  "tested": "preparation, exact credits, immutable drafts, explicit signature, stale edits, revisions, cancellation, private access, source facts",
+  "without_line_snapshots": 246
+}
