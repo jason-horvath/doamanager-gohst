@@ -118,6 +118,7 @@ Current implementation behavior:
 
 - generates a new session ID
 - copies existing session values into the new session
+- sets the new persisted ID and a future expiry using the configured session length
 - preserves the CSRF token
 - deletes the old session from storage
 - reissues the session cookie
@@ -136,6 +137,7 @@ Current implementation behavior:
 
 - generates a new session ID
 - clears all previous session values
+- sets the new persisted ID and a future expiry using the configured session length
 - creates a fresh CSRF token
 - deletes the old session from storage
 - reissues the session cookie
@@ -220,4 +222,5 @@ Use this when building or reviewing session-backed flows:
 - Keep logout flows aligned with `auth.Logout(sess)`.
 - Keep cookie security settings environment-aware and framework-owned.
 - Avoid storing unnecessary sensitive or bulky data in the session.
+- Never log session IDs, raw stored session values, CSRF tokens or auth payloads.
 - Remember that full-page rendering consumes flash and field-error state for that request.
