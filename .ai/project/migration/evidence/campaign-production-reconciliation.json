@@ -1,0 +1,19 @@
+{
+  "ambiguous_submission_no_resend": true,
+  "audit_rollback": true,
+  "cancel_and_authorization": true,
+  "concurrent_receipts": true,
+  "frozen_orders": true,
+  "manual_reconciliation": true,
+  "packet_checksums": true,
+  "placements_compared": 6,
+  "plans_and_bulk_shipping": true,
+  "single_provider_dispatch": true,
+  "source_and_financial_assignments_unchanged": true,
+  "source_empty_history_preserved": true,
+  "source_fields": 724,
+  "source_rows": 173,
+  "split_provider_sublines": true,
+  "stale_and_atomic_bulk": true,
+  "update_history_and_exact_matching": true
+}
