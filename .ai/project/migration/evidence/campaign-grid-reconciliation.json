@@ -1,0 +1,21 @@
+{
+  "audit_rollback": true,
+  "campaign_fields": true,
+  "cancel_and_terminal_immutability": true,
+  "capture_and_command_receipts": true,
+  "concurrent_receipts": true,
+  "corrupt_artifact_denied": true,
+  "eligible_inventory_rows": 2397,
+  "native_business_writes": 0,
+  "selected_media_rows": 6,
+  "source_columns_compared": {
+    "availability_28536": 148423,
+    "proposal_media": 810
+  },
+  "source_preserved": true,
+  "stale_and_cross_campaign": true,
+  "templates": true,
+  "vendor_inventory_rows": 645,
+  "workbook_and_checksum": true,
+  "worker_lease_recovery": true
+}
