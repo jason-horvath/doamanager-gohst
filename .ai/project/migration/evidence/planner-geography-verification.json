@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "dataset_id": 1,
+      "target_zip_codes": [
+        "88011"
+      ],
+      "neighbors": 11,
+      "original_neighbor_set_and_ellipsoid_distances_match": true,
+      "batch_classification_matches": true,
+      "source_ms": 231.37,
+      "native_neighbors_and_classification_requests_ms": 220
+    },
+    {
+      "dataset_id": 2,
+      "target_zip_codes": [
+        "88011"
+      ],
+      "neighbors": 11,
+      "original_neighbor_set_and_ellipsoid_distances_match": true,
+      "batch_classification_matches": true,
+      "source_ms": 1745.95,
+      "native_neighbors_and_classification_requests_ms": 151
+    },
+    {
+      "dataset_id": 2,
+      "target_zip_codes": [
+        "10001",
+        "10002"
+      ],
+      "neighbors": 49,
+      "original_neighbor_set_and_ellipsoid_distances_match": true,
+      "batch_classification_matches": true,
+      "source_ms": 511.28,
+      "native_neighbors_and_classification_requests_ms": 188
+    }
+  ],
+  "distance_tolerance_metres": 0.1,
+  "max_observed_distance_difference_metres": 0.06043438965116309,
+  "published_dataset": 2,
+  "sourceVersionsRetained": 2,
+  "quarantinedZIP28307Explicit": true,
+  "leadingZeroDemographics": true,
+  "exactZipUnionDisplay": true,
+  "actualProposalBrowserLayers": true,
+  "reconciliation": {
+    "digest": "76743b525f05fd3005583c8632b347f19373cd996b34507c7c10cba724fa53cc",
+    "versions": [
+      {
+        "kind": "county",
+        "areas": 3044,
+        "invalid": 0,
+        "dataset_id": 1,
+        "full_wkb_bytes": 13183912,
+        "byte_mismatches": 0
+      },
+      {
+        "kind": "market",
+        "areas": 207,
+        "invalid": 0,
+        "dataset_id": 1,
+        "full_wkb_bytes": 4090383,
+        "byte_mismatches": 0
+      },
+      {
+        "kind": "zip",
+        "areas": 33125,
+        "invalid": 0,
+        "dataset_id": 1,
+        "full_wkb_bytes": 85412542,
+        "byte_mismatches": 0
+      },
+      {
+        "kind": "county",
+        "areas": 3235,
+        "invalid": 0,
+        "dataset_id": 2,
+        "full_wkb_bytes": 132161299,
+        "byte_mismatches": 0
+      },
+      {
+        "kind": "market",
+        "areas": 208,
+        "invalid": 0,
+        "dataset_id": 2,
+        "full_wkb_bytes": 35512868,
+        "byte_mismatches": 0
+      },
+      {
+        "kind": "zip",
+        "areas": 33790,
+        "invalid": 0,
+        "dataset_id": 2,
+        "full_wkb_bytes": 821416810,
+        "byte_mismatches": 0
+      }
+    ],
+    "captured_at": "2026-12-13T01:18:06.970214+00:00",
+    "snapshot_id": 1,
+    "native_counts": {
+      "company": 4422,
+      "geo_area": 73609,
+      "zip_coord": 33144,
+      "geo_dataset": 2,
+      "geo_membership": 3120,
+      "geo_publication": 1,
+      "geo_import_issue": 219,
+      "zip_coord_backup": 45048,
+      "zipcode_hhi_data": 165600,
+      "zipcode_demo_data": 33629,
+      "competitorBillboard": 193031,
+      "zipcode_ethnicity_data": 132480
+    },
+    "source_counts": {
+      "company": 4422,
+      "geo_area": 73609,
+      "zip_coord": 33144,
+      "geo_dataset": 2,
+      "geo_membership": 3120,
+      "geo_publication": 1,
+      "geo_import_issue": 219,
+      "zip_coord_backup": 45048,
+      "zipcode_hhi_data": 165600,
+      "zipcode_demo_data": 33629,
+      "competitorBillboard": 193031,
+      "zipcode_ethnicity_data": 132480
+    },
+    "published_dataset": 2
+  },
+  "source_access": "Original AreaRepository invoked under a read-only consistent MySQL transaction; all 12 tables retained; no source/provider writes.",
+  "performance": {
+    "case": "Active full-resolution ZIP 88011 neighbors within two miles",
+    "before_uncached_dwithin_ms": 4196.214,
+    "after_cached_exact_distance_ms": 36.729,
+    "same_postgis_conservative_index_expansion": true,
+    "exact_spheroidal_filter_retained": true,
+    "indexes": [
+      "geo_area_catalog",
+      "geo_zip_geography"
+    ],
+    "samples_not_global_latency_guarantee": true
+  },
+  "disposable_checks": {
+    "staffOnly": true,
+    "versionPinned": true,
+    "batchClassificationAndCSRF": true,
+    "leadingZeros": true,
+    "realPolygonsAndHoles": true,
+    "targetNeighborsIndependentOfViewport": true,
+    "zipUnion": true,
+    "selectedMarketPicker": true,
+    "contextPagination": true,
+    "missingRegionNotPartial": true,
+    "sourceIssues": true,
+    "clearAbortsLateResponses": true,
+    "lazyTypeScript": true,
+    "responsive": true,
+    "noBrowserErrors": true
+  },
+  "validation": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_production_build": true,
+    "disposable_import_geometry_batch_and_map_regression": true,
+    "record_accountability_regression": true,
+    "original_php_semantic_comparison_read_only": true
+  },
+  "postgis_image_runtime": {
+    "postgis": "3.7.0",
+    "postgres": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "geodesic_metre_check": 110574.3885578
+  }
+}
