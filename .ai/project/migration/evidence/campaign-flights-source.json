@@ -1,0 +1,26 @@
+{
+  "source_path": "/Users/jasonhorvath/LocalDev/DOA/doamanager",
+  "source_revision": "2cdee8a2b586e3f1faed377827068f11168cb7e0",
+  "source_worktree_changes": [],
+  "reviewed_on": "2026-12-08",
+  "files": {
+    "summaryProposal_flights.php": "c0dd9db7d61a24db73c975d28fbd4f4955d894e608b539a9754e2862140dc59f",
+    "edit_flightDates.php": "e37c6969e421a99425a654998cbfbdfb4a093be04d1890aa05a80eb4435ffde1",
+    "edit_creative.php": "e1d2aee4e5d36915c405b31c9b12a5fe343e229776748e7e10df052cba1e0946",
+    "edit_flightDateBillboard.php": "65f9ee5dee5b46840ce059e903d8917b5a3f667fe410e12f8b349eda1a225e8b",
+    "edit_dynamicContent.php": "c394cfb9b6195f894d0e249c851c280d225b511ff9e3ae426ccd6f4c2169a873",
+    "includes/class/class.flightDate.php": "8f64fcd517edea8b310141384b756eba97f1d4a637a348719baa7ed92c1414e1",
+    "includes/class/class.creative.php": "21fa991ae2126d8d57f90e84c8aca3a332a09866ef6c3d7b781a39774d1db8e8",
+    "includes/class/class.creativeDimensions.php": "03166369ba505a0a28a9aa0e8c56c636c4170b5469d89e97af26df6115ac37a6",
+    "includes/class/class.billboardPop.php": "c40472359d0e6b29b338a5f799f514a1340d51b3b527b37b6c492c76b3345ab9",
+    "includes/class/class.dynamicContent.php": "a8d651c222932766a7074ebd07292f8c4f044a1d4f14739c9ea31972603fbb55",
+    "includes/class/class.conflictingAds.php": "d1b14ece5ff140f629a7d05c46377dc40e86265f2daa9a24cc79cc6731884011",
+    "core/Flights/RateSyncService.php": "9f88a206eeb516757a3db91930b75312f4f323b29ff2a4fd85d91e62d52b1347",
+    "core/Flights/RateSyncApi.php": "14ea86678d3f2435558fd8c42da16f535ba10463e221a8e4019a0ade4c53c4d8",
+    "core/Flights/README.md": "066288325b2b991cd1fcd95c23fe16eb7f7cf2d799452bc07c55345597d141ff",
+    "js/flight-rate-sync.js": "f4a075bfc452bf32799ded44bc03cb46ab10c9cd01fddea21456794c12d269eb",
+    "vendor-actions/uploadCreative.php": "3cb3e2257f8d7b2b19cd2437e06a1b400402681e328e729be88f2fffb3a54321",
+    "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6"
+  },
+  "scope": "Semantic staff flight/creative/assignment/rate/coverage trace. Vendor delivery, provider runtime and issued commercial documents remain separately tracked."
+}
