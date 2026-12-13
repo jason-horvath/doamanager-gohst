@@ -1,0 +1,15 @@
+{
+  "source_snapshot_id": 2,
+  "billing_rows": 9998,
+  "billing_delivery_differences": 0,
+  "responsibility_rows": 37576,
+  "responsibility_source_differences": 0,
+  "responsibility_mapping_differences": 0,
+  "responsibility_note_differences": 0,
+  "nonstandard_responsibility_values": 3,
+  "campaign_briefs": 29668,
+  "campaign_brief_source_differences": 0,
+  "campaign_brief_content_differences": 0,
+  "rfp_specifics_with_html": 17531,
+  "brief_audit_events": 0
+}
