@@ -1,0 +1,2318 @@
+{
+  "availability": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "proposalId",
+      "type": "int"
+    },
+    {
+      "name": "billboardId",
+      "type": "int"
+    },
+    {
+      "name": "spots",
+      "type": "int"
+    },
+    {
+      "name": "askingPrice",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "bulletinCost",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "productionCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "installationCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "available",
+      "type": "int"
+    },
+    {
+      "name": "datetime",
+      "type": "timestamp"
+    },
+    {
+      "name": "rateType",
+      "type": "int"
+    },
+    {
+      "name": "orgInput",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "notes",
+      "type": "text"
+    },
+    {
+      "name": "saveRate",
+      "type": "int"
+    },
+    {
+      "name": "companyId",
+      "type": "int"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "hidden",
+      "type": "int"
+    },
+    {
+      "name": "locationListId",
+      "type": "int"
+    },
+    {
+      "name": "impressionsSource",
+      "type": "int"
+    },
+    {
+      "name": "assetRequired",
+      "type": "int"
+    },
+    {
+      "name": "unitImageId",
+      "type": "int"
+    },
+    {
+      "name": "vendorNotes",
+      "type": "text"
+    },
+    {
+      "name": "cbsaId",
+      "type": "int"
+    },
+    {
+      "name": "advertisingTypeDesc",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "taxesByPeriod",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "otherFeesByPeriod",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "marketRate",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "discountPercent",
+      "type": "int"
+    },
+    {
+      "name": "firstInstallIncluded",
+      "type": "int"
+    },
+    {
+      "name": "forcedProduction",
+      "type": "int"
+    },
+    {
+      "name": "startDate",
+      "type": "date"
+    },
+    {
+      "name": "endDate",
+      "type": "date"
+    },
+    {
+      "name": "reconfirmationRequestedAt",
+      "type": "timestamp"
+    },
+    {
+      "name": "createdByContactId",
+      "type": "int"
+    },
+    {
+      "name": "customPinColor",
+      "type": "varchar(8)"
+    },
+    {
+      "name": "locationListCount",
+      "type": "int"
+    },
+    {
+      "name": "isReconfirmed",
+      "type": "tinyint"
+    }
+  ],
+  "billboard": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "companyId",
+      "type": "int"
+    },
+    {
+      "name": "marketId",
+      "type": "int"
+    },
+    {
+      "name": "typeId",
+      "type": "int"
+    },
+    {
+      "name": "structureId",
+      "type": "int"
+    },
+    {
+      "name": "iuid",
+      "type": "varchar(20)"
+    },
+    {
+      "name": "apparatixUnitId",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "imageId",
+      "type": "int"
+    },
+    {
+      "name": "stRotate",
+      "type": "int"
+    },
+    {
+      "name": "stPermanent",
+      "type": "int"
+    },
+    {
+      "name": "deliveryTime",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "type": "int"
+    },
+    {
+      "name": "isCompetitor",
+      "type": "int"
+    },
+    {
+      "name": "locationName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "address",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "city",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "state",
+      "type": "int"
+    },
+    {
+      "name": "zip",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "latitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "longitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "direction",
+      "type": "int"
+    },
+    {
+      "name": "description",
+      "type": "text"
+    },
+    {
+      "name": "height",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "width",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "dailyEffectiveCirculation",
+      "type": "int"
+    },
+    {
+      "name": "tabId",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "unitNumber",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "tabOOHR",
+      "type": "int"
+    },
+    {
+      "name": "locationImgType",
+      "type": "int"
+    },
+    {
+      "name": "locationImageId",
+      "type": "int"
+    },
+    {
+      "name": "detailType",
+      "type": "int"
+    },
+    {
+      "name": "detailImgId",
+      "type": "int"
+    },
+    {
+      "name": "adLength",
+      "type": "decimal(11,2)"
+    },
+    {
+      "name": "loopLength",
+      "type": "int"
+    },
+    {
+      "name": "startTime",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "endTime",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "oneDayRate",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "oneWeekRate",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "twoWeekRate",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "fourWeekRate",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "userCompanyId",
+      "type": "int"
+    },
+    {
+      "name": "adHeight",
+      "type": "int"
+    },
+    {
+      "name": "adWidth",
+      "type": "int"
+    },
+    {
+      "name": "dpi",
+      "type": "int"
+    },
+    {
+      "name": "millimeter",
+      "type": "int"
+    },
+    {
+      "name": "adColor",
+      "type": "int"
+    },
+    {
+      "name": "tab18Plus",
+      "type": "int"
+    },
+    {
+      "name": "tab18_34",
+      "type": "int"
+    },
+    {
+      "name": "tab18_49",
+      "type": "int"
+    },
+    {
+      "name": "tab25_49",
+      "type": "int"
+    },
+    {
+      "name": "doaFourWeek",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "vendorFourWeek",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "restrictions",
+      "type": "text"
+    },
+    {
+      "name": "cancellationPolicy",
+      "type": "text"
+    },
+    {
+      "name": "comments",
+      "type": "text"
+    },
+    {
+      "name": "additionalDetails",
+      "type": "text"
+    },
+    {
+      "name": "ill",
+      "type": "int"
+    },
+    {
+      "name": "updateOneSheet",
+      "type": "int"
+    },
+    {
+      "name": "oneSheetId",
+      "type": "int"
+    },
+    {
+      "name": "scaleInches",
+      "type": "decimal(3,2)"
+    },
+    {
+      "name": "bulletinCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "productionCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "installationCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "dateCreated",
+      "type": "datetime"
+    },
+    {
+      "name": "createdBy",
+      "type": "int"
+    },
+    {
+      "name": "groupItemsOneSheet",
+      "type": "int"
+    },
+    {
+      "name": "availabilityContact",
+      "type": "int"
+    },
+    {
+      "name": "localContact",
+      "type": "int"
+    },
+    {
+      "name": "bbRead",
+      "type": "int"
+    },
+    {
+      "name": "imageNeeded",
+      "type": "int"
+    },
+    {
+      "name": "vendorImage",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "neighborhood",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "onHighway",
+      "type": "int"
+    },
+    {
+      "name": "locationType",
+      "type": "int"
+    },
+    {
+      "name": "maxAdvertisers",
+      "type": "int"
+    },
+    {
+      "name": "vendorDeactivated",
+      "type": "int"
+    },
+    {
+      "name": "strength",
+      "type": "varchar(1)"
+    },
+    {
+      "name": "imageApproval1",
+      "type": "int"
+    },
+    {
+      "name": "imageApproval2",
+      "type": "int"
+    },
+    {
+      "name": "pendingImageId",
+      "type": "int"
+    },
+    {
+      "name": "bleedHeight",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "bleedWidth",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "shipToLocationId",
+      "type": "int"
+    },
+    {
+      "name": "webcamUrl",
+      "type": "text"
+    },
+    {
+      "name": "bleed",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "pockets",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "manufacturer",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "playlistIdentifier",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "county",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "savedAskingPrice",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "savedBulletinCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "savedProductionCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "savedInstallationCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "savedSpots",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "allowExtensions",
+      "type": "int"
+    },
+    {
+      "name": "extensionDetails",
+      "type": "text"
+    },
+    {
+      "name": "transferredBillboardId",
+      "type": "int"
+    },
+    {
+      "name": "maxProgrammatic",
+      "type": "int"
+    },
+    {
+      "name": "svLatitude",
+      "type": "decimal(15,12)"
+    },
+    {
+      "name": "svLongitude",
+      "type": "decimal(15,12)"
+    },
+    {
+      "name": "svHeading",
+      "type": "decimal(5,2)"
+    },
+    {
+      "name": "svPitch",
+      "type": "decimal(5,2)"
+    },
+    {
+      "name": "svZoom",
+      "type": "decimal(5,2)"
+    },
+    {
+      "name": "ipAddress",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "port",
+      "type": "varchar(5)"
+    },
+    {
+      "name": "selfPromoImage",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "operatingHours",
+      "type": "int"
+    },
+    {
+      "name": "notificationEmails",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "invalidGeopathId",
+      "type": "datetime"
+    },
+    {
+      "name": "privateKey",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "billboardImage",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "quantity",
+      "type": "int"
+    },
+    {
+      "name": "billboardImageFailed",
+      "type": "int"
+    },
+    {
+      "name": "gType",
+      "type": "int"
+    },
+    {
+      "name": "tab18PlusReach",
+      "type": "int"
+    },
+    {
+      "name": "tab18PlusReachPer",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "tab18PlusFrequency",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "tab18PlusTRP",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "tab18PlusPercent",
+      "type": "decimal(13,2)"
+    },
+    {
+      "name": "cbsaId",
+      "type": "int"
+    },
+    {
+      "name": "tempInventoryName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "externalImageURL",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "isPackage",
+      "type": "int"
+    },
+    {
+      "name": "specSheetURL",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "salesSheetURL",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "geopathSpotIds",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "geopathFrameId",
+      "type": "int"
+    },
+    {
+      "name": "specSheetId",
+      "type": "int"
+    },
+    {
+      "name": "salesSheetId",
+      "type": "int"
+    },
+    {
+      "name": "reseller",
+      "type": "int"
+    },
+    {
+      "name": "motion",
+      "type": "int"
+    },
+    {
+      "name": "savedForcedProduction",
+      "type": "int"
+    },
+    {
+      "name": "isIlluminated",
+      "type": "int"
+    },
+    {
+      "name": "permUntilDate",
+      "type": "date"
+    },
+    {
+      "name": "vendorPriority",
+      "type": "int"
+    },
+    {
+      "name": "extensionCostSqFt",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "extensionMaxSqFt",
+      "type": "int"
+    },
+    {
+      "name": "nearbyGeopathId",
+      "type": "int"
+    },
+    {
+      "name": "apparatixFacesStatus",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "poorImage",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "customSpecsheetId",
+      "type": "int"
+    },
+    {
+      "name": "updatedAt",
+      "type": "timestamp"
+    },
+    {
+      "name": "spotsPerDay",
+      "type": "int"
+    }
+  ],
+  "billboard_pop": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "billboardId",
+      "type": "int"
+    },
+    {
+      "name": "proposalId",
+      "type": "int"
+    },
+    {
+      "name": "documentId",
+      "type": "int"
+    },
+    {
+      "name": "flightDateId",
+      "type": "int"
+    },
+    {
+      "name": "creativeId",
+      "type": "int"
+    },
+    {
+      "name": "datetime",
+      "type": "datetime"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "insertionOrderId",
+      "type": "int"
+    },
+    {
+      "name": "productionCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "installCost",
+      "type": "decimal(7,2)"
+    },
+    {
+      "name": "processedBy",
+      "type": "int"
+    },
+    {
+      "name": "dateProcessed",
+      "type": "datetime"
+    },
+    {
+      "name": "startDate",
+      "type": "datetime"
+    },
+    {
+      "name": "endDate",
+      "type": "datetime"
+    },
+    {
+      "name": "allDays",
+      "type": "int"
+    },
+    {
+      "name": "monday",
+      "type": "int"
+    },
+    {
+      "name": "tuesday",
+      "type": "int"
+    },
+    {
+      "name": "wednesday",
+      "type": "int"
+    },
+    {
+      "name": "thursday",
+      "type": "int"
+    },
+    {
+      "name": "friday",
+      "type": "int"
+    },
+    {
+      "name": "saturday",
+      "type": "int"
+    },
+    {
+      "name": "sunday",
+      "type": "int"
+    },
+    {
+      "name": "allDay",
+      "type": "int"
+    },
+    {
+      "name": "startTime1",
+      "type": "int"
+    },
+    {
+      "name": "startTime2",
+      "type": "int"
+    },
+    {
+      "name": "endTime1",
+      "type": "int"
+    },
+    {
+      "name": "endTime2",
+      "type": "int"
+    },
+    {
+      "name": "spots",
+      "type": "int"
+    },
+    {
+      "name": "position",
+      "type": "int"
+    },
+    {
+      "name": "percentage",
+      "type": "int"
+    },
+    {
+      "name": "periodTypeId",
+      "type": "int"
+    },
+    {
+      "name": "periodCost",
+      "type": "decimal(12,5)"
+    },
+    {
+      "name": "vendorInstallCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "vendorProductionCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "vendorPeriodCost",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "vendorSpots",
+      "type": "decimal(8,4)"
+    },
+    {
+      "name": "clientSpots",
+      "type": "decimal(8,4)"
+    },
+    {
+      "name": "serialItems",
+      "type": "text"
+    },
+    {
+      "name": "onHold",
+      "type": "int"
+    },
+    {
+      "name": "privateKey",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "thirdPartyPrinter",
+      "type": "int"
+    },
+    {
+      "name": "printStatus",
+      "type": "int"
+    },
+    {
+      "name": "printProductOrg",
+      "type": "int"
+    },
+    {
+      "name": "printProduct",
+      "type": "int"
+    },
+    {
+      "name": "printShipMethodOrg",
+      "type": "int"
+    },
+    {
+      "name": "printShipMethod",
+      "type": "int"
+    },
+    {
+      "name": "quantity",
+      "type": "int"
+    },
+    {
+      "name": "addressValidatedDate",
+      "type": "datetime"
+    },
+    {
+      "name": "targetShipDate",
+      "type": "datetime"
+    },
+    {
+      "name": "requiredReceiptDate",
+      "type": "datetime"
+    },
+    {
+      "name": "proposalBillboardId",
+      "type": "int"
+    },
+    {
+      "name": "maintenance",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "tax",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "chartingColor",
+      "type": "varchar(6)"
+    },
+    {
+      "name": "agencyBillingId",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "holdReason",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "primaryHoldExpiresAt",
+      "type": "date"
+    },
+    {
+      "name": "displayZeroMediaCost",
+      "type": "tinyint"
+    },
+    {
+      "name": "chartingSpotGroup",
+      "type": "tinyint unsigned"
+    },
+    {
+      "name": "chartingSlotRow",
+      "type": "char(1)"
+    }
+  ],
+  "billboard_tab_data": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "billboardId",
+      "type": "int"
+    },
+    {
+      "name": "demoId",
+      "type": "int"
+    },
+    {
+      "name": "pedestrian",
+      "type": "decimal(13,2)"
+    },
+    {
+      "name": "vehicle",
+      "type": "decimal(13,2)"
+    },
+    {
+      "name": "total",
+      "type": "decimal(13,2)"
+    },
+    {
+      "name": "totalPercent",
+      "type": "decimal(13,2)"
+    },
+    {
+      "name": "lastUpdated",
+      "type": "datetime"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "reach",
+      "type": "int"
+    },
+    {
+      "name": "reachPer",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "frequency",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "trpPer",
+      "type": "decimal(10,8)"
+    },
+    {
+      "name": "sex",
+      "type": "int"
+    },
+    {
+      "name": "geopathRatingsBy",
+      "type": "int"
+    },
+    {
+      "name": "geopathRange",
+      "type": "int"
+    },
+    {
+      "name": "geopathId",
+      "type": "int"
+    },
+    {
+      "name": "geoIndex",
+      "type": "decimal(12,8)"
+    },
+    {
+      "name": "reach3Plus",
+      "type": "int"
+    },
+    {
+      "name": "reach3PlusPer",
+      "type": "decimal(10,8)"
+    }
+  ],
+  "company": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "apparatixOperatorId",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "type": "int"
+    },
+    {
+      "name": "companyTypeId",
+      "type": "int"
+    },
+    {
+      "name": "url",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "email",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "oohSoftwareFeePercent",
+      "type": "float(8,2)"
+    },
+    {
+      "name": "contractEmail",
+      "type": "varchar(100)"
+    },
+    {
+      "name": "contractName",
+      "type": "varchar(100)"
+    },
+    {
+      "name": "phone",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "companyName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "address1",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "address2",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "city",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "state",
+      "type": "int"
+    },
+    {
+      "name": "zip",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "fax",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "mobile",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "datetime",
+      "type": "datetime"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "userCompanyId",
+      "type": "int"
+    },
+    {
+      "name": "privateKey",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "womenOwnedReportable",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "pinColor",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "thirdPartyExport",
+      "type": "int"
+    },
+    {
+      "name": "salesPersonId",
+      "type": "int"
+    },
+    {
+      "name": "categoryId",
+      "type": "int"
+    },
+    {
+      "name": "quality",
+      "type": "varchar(1)"
+    },
+    {
+      "name": "map_pin_icon",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "notOnWebsite",
+      "type": "int"
+    },
+    {
+      "name": "programmaticLead",
+      "type": "int"
+    },
+    {
+      "name": "termsAndConditions",
+      "type": "text"
+    },
+    {
+      "name": "logoId",
+      "type": "int"
+    },
+    {
+      "name": "includeCreditCardAuth",
+      "type": "int"
+    },
+    {
+      "name": "billingAddress",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "billingCity",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "billingZip",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "billingEmail",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "billingPhone",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "billingState",
+      "type": "int"
+    },
+    {
+      "name": "billingPreference",
+      "type": "enum('STANDARD','ONE_INVOICE_PER_UNIT')"
+    },
+    {
+      "name": "companyAbbreviation",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "documentLogoId",
+      "type": "int"
+    },
+    {
+      "name": "agencyId",
+      "type": "int"
+    },
+    {
+      "name": "teamId",
+      "type": "int"
+    },
+    {
+      "name": "needsSetup",
+      "type": "int"
+    },
+    {
+      "name": "companyCode",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "printerTypeId",
+      "type": "int"
+    },
+    {
+      "name": "restricted",
+      "type": "int"
+    },
+    {
+      "name": "geopathName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "geopathId",
+      "type": "int"
+    },
+    {
+      "name": "geopathLastUpdate",
+      "type": "datetime"
+    },
+    {
+      "name": "geopathLastPage",
+      "type": "int"
+    },
+    {
+      "name": "marketsServiced",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "qbVendorName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "discountAgency",
+      "type": "int"
+    },
+    {
+      "name": "discountAgencyNotification",
+      "type": "text"
+    },
+    {
+      "name": "minimumDiscount",
+      "type": "int"
+    },
+    {
+      "name": "accessToken",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "defaultOpen",
+      "type": "int"
+    },
+    {
+      "name": "photoFee",
+      "type": "int"
+    },
+    {
+      "name": "apparatixOperatorName",
+      "type": "varchar(256)"
+    },
+    {
+      "name": "optInApi",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "createdByApi",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "quickbooksName",
+      "type": "varchar(256)"
+    },
+    {
+      "name": "createdAt",
+      "type": "timestamp"
+    },
+    {
+      "name": "quickbooksMemoTemplate",
+      "type": "text"
+    },
+    {
+      "name": "quickbooksMemoTemplateColumnsJSON",
+      "type": "text"
+    },
+    {
+      "name": "quickbooksCompanyId",
+      "type": "varchar(256)"
+    },
+    {
+      "name": "quickbooksCompanyName",
+      "type": "varchar(256)"
+    },
+    {
+      "name": "isActive",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "internalNote",
+      "type": "varchar(255)"
+    }
+  ],
+  "document": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "title",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "originalFileName",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "document",
+      "type": "text"
+    },
+    {
+      "name": "size",
+      "type": "int"
+    },
+    {
+      "name": "type",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "userId",
+      "type": "int"
+    },
+    {
+      "name": "datetime",
+      "type": "datetime"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "userCompanyId",
+      "type": "int"
+    },
+    {
+      "name": "includeInProposal",
+      "type": "int"
+    },
+    {
+      "name": "documentTypeId",
+      "type": "int"
+    },
+    {
+      "name": "processed",
+      "type": "int"
+    },
+    {
+      "name": "companyId",
+      "type": "int"
+    },
+    {
+      "name": "orgFileName",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "gType",
+      "type": "int"
+    },
+    {
+      "name": "documentLocation",
+      "type": "int"
+    },
+    {
+      "name": "contactId",
+      "type": "int"
+    },
+    {
+      "name": "vendorAccessible",
+      "type": "int"
+    },
+    {
+      "name": "imageSource",
+      "type": "varchar(10)"
+    },
+    {
+      "name": "imageSourceId",
+      "type": "varchar(20)"
+    }
+  ],
+  "flight_date": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "proposalId",
+      "type": "int"
+    },
+    {
+      "name": "startDate",
+      "type": "date"
+    },
+    {
+      "name": "endDate",
+      "type": "date"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "periods",
+      "type": "decimal(6,4)"
+    },
+    {
+      "name": "isBillable",
+      "type": "int"
+    },
+    {
+      "name": "imagesPerPage",
+      "type": "int"
+    },
+    {
+      "name": "billboardsPerPage",
+      "type": "int"
+    },
+    {
+      "name": "privateKey",
+      "type": "varchar(64)"
+    }
+  ],
+  "geopath_demo_category": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "title",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "demoNo",
+      "type": "int"
+    },
+    {
+      "name": "sex",
+      "type": "int"
+    },
+    {
+      "name": "core",
+      "type": "int"
+    },
+    {
+      "name": "tabKey",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "parentId",
+      "type": "int"
+    },
+    {
+      "name": "cronUpdate",
+      "type": "int"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "isCommon",
+      "type": "int"
+    },
+    {
+      "name": "segmentId",
+      "type": "int"
+    }
+  ],
+  "location": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "companyId",
+      "type": "int"
+    },
+    {
+      "name": "marketId",
+      "type": "int"
+    },
+    {
+      "name": "locationTypeId",
+      "type": "int"
+    },
+    {
+      "name": "locationName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "address",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "city",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "state",
+      "type": "int"
+    },
+    {
+      "name": "zip",
+      "type": "varchar(16)"
+    },
+    {
+      "name": "latitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "longitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "userCompanyId",
+      "type": "int"
+    },
+    {
+      "name": "failedCount",
+      "type": "int"
+    },
+    {
+      "name": "locationListId",
+      "type": "int"
+    },
+    {
+      "name": "locationNumber",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "geopathId",
+      "type": "int"
+    },
+    {
+      "name": "billboardId",
+      "type": "int"
+    }
+  ],
+  "lu_advertisingtype": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "content",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "parentId",
+      "type": "int"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "isDigital",
+      "type": "int"
+    },
+    {
+      "name": "adstruc",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "domedia",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "map_color",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "image",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "tabId",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "subCategory",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "spaceCode",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "defaultProduct",
+      "type": "int"
+    },
+    {
+      "name": "displayUnits",
+      "type": "int"
+    },
+    {
+      "name": "showOnMapPDF",
+      "type": "int"
+    },
+    {
+      "name": "billupsMediaFormat",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "billupsVenueType",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "doMediaMediaFormat",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "adstrucMediaFormat",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "adQuickUnitType",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "adQuickUnitSubtype",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "iuid",
+      "type": "varchar(20)"
+    }
+  ],
+  "lu_advertisingtypeparent": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "content",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "parentId",
+      "type": "int"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "pinSet",
+      "type": "varchar(64)"
+    }
+  ],
+  "lu_billboardread": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "content",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "parentId",
+      "type": "int"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    }
+  ],
+  "lu_direction": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "content",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "abbreviation",
+      "type": "varchar(4)"
+    },
+    {
+      "name": "parentId",
+      "type": "int"
+    },
+    {
+      "name": "latitudeOffset",
+      "type": "varchar(24)"
+    },
+    {
+      "name": "longitudeOffset",
+      "type": "varchar(24)"
+    },
+    {
+      "name": "markerImage",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    }
+  ],
+  "lu_market": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "iuid",
+      "type": "varchar(20)"
+    },
+    {
+      "name": "dma",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "dmaShort",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "rank",
+      "type": "int"
+    },
+    {
+      "name": "viewers",
+      "type": "int"
+    },
+    {
+      "name": "country",
+      "type": "varchar(5)"
+    },
+    {
+      "name": "stateId",
+      "type": "int unsigned"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "tabMarketKey",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "latitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "longitude",
+      "type": "decimal(10,7)"
+    },
+    {
+      "name": "geopathMarketKey",
+      "type": "varchar(16)"
+    }
+  ],
+  "plu_states": [
+    {
+      "name": "id",
+      "type": "smallint unsigned"
+    },
+    {
+      "name": "state",
+      "type": "varchar(32)"
+    },
+    {
+      "name": "abbreviation",
+      "type": "varchar(8)"
+    },
+    {
+      "name": "country",
+      "type": "varchar(4)"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    }
+  ],
+  "proposal": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "iuid",
+      "type": "varchar(20)"
+    },
+    {
+      "name": "agencyId",
+      "type": "int"
+    },
+    {
+      "name": "clientId",
+      "type": "int"
+    },
+    {
+      "name": "externalId",
+      "type": "int"
+    },
+    {
+      "name": "productId",
+      "type": "int"
+    },
+    {
+      "name": "userId",
+      "type": "int"
+    },
+    {
+      "name": "csrId",
+      "type": "int"
+    },
+    {
+      "name": "contactId",
+      "type": "int"
+    },
+    {
+      "name": "campaignName",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "status",
+      "type": "int"
+    },
+    {
+      "name": "jobStatus",
+      "type": "int"
+    },
+    {
+      "name": "title",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "rfpSpecifics",
+      "type": "text"
+    },
+    {
+      "name": "startDate",
+      "type": "date"
+    },
+    {
+      "name": "endDate",
+      "type": "date"
+    },
+    {
+      "name": "dueDate",
+      "type": "datetime"
+    },
+    {
+      "name": "clientDueDate",
+      "type": "datetime"
+    },
+    {
+      "name": "dateSubmitted",
+      "type": "date"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "userCompanyId",
+      "type": "int"
+    },
+    {
+      "name": "locationRadius1",
+      "type": "int"
+    },
+    {
+      "name": "locationRadius2",
+      "type": "int"
+    },
+    {
+      "name": "locationRadius3",
+      "type": "int"
+    },
+    {
+      "name": "showKey",
+      "type": "int"
+    },
+    {
+      "name": "maxClientProximity",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "privateKey",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "lostReasonId",
+      "type": "int"
+    },
+    {
+      "name": "lostReason",
+      "type": "text"
+    },
+    {
+      "name": "vendorOnMap",
+      "type": "int"
+    },
+    {
+      "name": "crPercent",
+      "type": "int"
+    },
+    {
+      "name": "quickbooksInvoiceNumber",
+      "type": "varchar(512)"
+    },
+    {
+      "name": "agencyContractDate",
+      "type": "date"
+    },
+    {
+      "name": "agencyContractNumber",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "dateToOpen",
+      "type": "date"
+    },
+    {
+      "name": "dateToContract",
+      "type": "datetime"
+    },
+    {
+      "name": "strength",
+      "type": "varchar(3)"
+    },
+    {
+      "name": "agencyApproval",
+      "type": "int"
+    },
+    {
+      "name": "dateCreated",
+      "type": "datetime"
+    },
+    {
+      "name": "billingTypeId",
+      "type": "int"
+    },
+    {
+      "name": "billingTime",
+      "type": "int"
+    },
+    {
+      "name": "numBB10",
+      "type": "int"
+    },
+    {
+      "name": "numBB50",
+      "type": "int"
+    },
+    {
+      "name": "numBB75",
+      "type": "int"
+    },
+    {
+      "name": "numBB100",
+      "type": "int"
+    },
+    {
+      "name": "teamId",
+      "type": "int"
+    },
+    {
+      "name": "specialNotes",
+      "type": "text"
+    },
+    {
+      "name": "specialInstructions",
+      "type": "text"
+    },
+    {
+      "name": "plantId",
+      "type": "int"
+    },
+    {
+      "name": "version",
+      "type": "int"
+    },
+    {
+      "name": "zipCodes",
+      "type": "mediumtext"
+    },
+    {
+      "name": "printerOrderId",
+      "type": "int"
+    },
+    {
+      "name": "holdUntilDate",
+      "type": "datetime"
+    },
+    {
+      "name": "campaignObjective",
+      "type": "text"
+    },
+    {
+      "name": "campaignGoal",
+      "type": "text"
+    },
+    {
+      "name": "targetAudienceDetails",
+      "type": "text"
+    },
+    {
+      "name": "otherMedia",
+      "type": "text"
+    },
+    {
+      "name": "restrictedMedia",
+      "type": "text"
+    },
+    {
+      "name": "reachGoals",
+      "type": "text"
+    },
+    {
+      "name": "addedValueRequirement",
+      "type": "text"
+    },
+    {
+      "name": "creativeDetails",
+      "type": "text"
+    },
+    {
+      "name": "coverageTypeId",
+      "type": "int"
+    },
+    {
+      "name": "hardTakeDownDate",
+      "type": "date"
+    },
+    {
+      "name": "creativeContactName",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "creativeContactPhone",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "creativeContactEmail",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "oohBudget",
+      "type": "varchar(64)"
+    },
+    {
+      "name": "additionalComments",
+      "type": "text"
+    },
+    {
+      "name": "approvedBy",
+      "type": "int"
+    },
+    {
+      "name": "dateApproved",
+      "type": "datetime"
+    },
+    {
+      "name": "periods",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "cancellationId",
+      "type": "int"
+    },
+    {
+      "name": "oohBillingExempt",
+      "type": "int"
+    },
+    {
+      "name": "sendToPopTracker",
+      "type": "int"
+    },
+    {
+      "name": "geopathRatingsBy",
+      "type": "int"
+    },
+    {
+      "name": "geopathRange",
+      "type": "int"
+    },
+    {
+      "name": "counties",
+      "type": "text"
+    },
+    {
+      "name": "hideFromVendors",
+      "type": "int"
+    },
+    {
+      "name": "specsRequested",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "popsRequested",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "createdByApi",
+      "type": "tinyint(1)"
+    },
+    {
+      "name": "agencyCampaignId",
+      "type": "varchar(128)"
+    },
+    {
+      "name": "quickbooksInvoiceUnitIdPreference",
+      "type": "enum('VENDOR_UNIT_ID','DOA_UNIT_ID')"
+    },
+    {
+      "name": "sendToQuickbooks",
+      "type": "tinyint"
+    },
+    {
+      "name": "photoFee",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "agencyBillboardIdDisplayFormat",
+      "type": "enum('both','id','unitNumber')"
+    }
+  ],
+  "proposal_billboard": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "proposalId",
+      "type": "int"
+    },
+    {
+      "name": "billboardId",
+      "type": "int"
+    },
+    {
+      "name": "spots",
+      "type": "int"
+    },
+    {
+      "name": "status",
+      "type": "int"
+    },
+    {
+      "name": "vendorQuote",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "agencyCommission",
+      "type": "decimal(6,2)"
+    },
+    {
+      "name": "clientRate",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "rowStatus",
+      "type": "int"
+    },
+    {
+      "name": "doaProfit",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "agencyPay",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "install",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "production",
+      "type": "decimal(8,2)"
+    },
+    {
+      "name": "leaveOnMap",
+      "type": "int"
+    },
+    {
+      "name": "insertionOrderId",
+      "type": "int"
+    },
+    {
+      "name": "lineNumber",
+      "type": "int"
+    },
+    {
+      "name": "creativeDueToPrinter",
+      "type": "date"
+    },
+    {
+      "name": "clientPreviousPurchased",
+      "type": "int"
+    },
+    {
+      "name": "isIlluminated",
+      "type": "int"
+    },
+    {
+      "name": "creativeDueToVendor",
+      "type": "date"
+    },
+    {
+      "name": "clientProductionCost",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "clientInstallCost",
+      "type": "decimal(10,2)"
+    },
+    {
+      "name": "locationListId",
+      "type": "int"
+    },
+    {
+      "name": "customPinColor",
+      "type": "varchar(8)"
+    },
+    {
+      "name": "locationListCount",
+      "type": "int"
+    },
+    {
+      "name": "reconfirmedAt",
+      "type": "timestamp"
+    },
+    {
+      "name": "reconfirmationRequestedAt",
+      "type": "timestamp"
+    },
+    {
+      "name": "aiRunId",
+      "type": "int"
+    }
+  ],
+  "proposal_tab": [
+    {
+      "name": "id",
+      "type": "int"
+    },
+    {
+      "name": "proposalId",
+      "type": "int"
+    },
+    {
+      "name": "demoId",
+      "type": "int"
+    },
+    {
+      "name": "values",
+      "type": "varchar(255)"
+    },
+    {
+      "name": "sex",
+      "type": "int"
+    }
+  ]
+}
