@@ -395,7 +395,9 @@ func (s *Session) Regenerate() {
 	// Create new session data
 	oldValues := s.data.Values
 	s.data = &SessionData{
-		Values: make(map[string]interface{}),
+		ID:      s.id,
+		Expires: time.Now().Add(GetSessionLength()),
+		Values:  make(map[string]interface{}),
 	}
 
 	// Copy ALL old values to new session
@@ -424,6 +426,7 @@ func (s *Session) RegenerateNew() {
 
 	// Create completely empty session data with a valid expiry
 	s.data = &SessionData{
+		ID:      s.id,
 		Values:  make(map[string]interface{}),
 		Expires: time.Now().Add(GetSessionLength()),
 	}
