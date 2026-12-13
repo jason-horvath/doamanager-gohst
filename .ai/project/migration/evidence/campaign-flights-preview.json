@@ -1,0 +1,36 @@
+{
+  "base_snapshot_id": 7,
+  "snapshot_id": 1,
+  "captured_at": "2026-12-08T04:38:02.340908Z",
+  "source_counts": {
+    "billboard_pop": 53772,
+    "conflicting_ads": 0,
+    "content_group": 78,
+    "creative": 35682,
+    "creative_dimensions": 0,
+    "data_connection": 0,
+    "dynamic_content": 0,
+    "flight_date": 35476,
+    "lu_alignment": 4,
+    "lu_dynamicContentType": 3,
+    "lu_font": 7,
+    "lu_overflow": 4,
+    "lu_periodtypes": 4
+  },
+  "canonical_counts": {
+    "billboard_pop": 53772,
+    "conflicting_ads": 0,
+    "content_group": 78,
+    "creative": 35682,
+    "creative_dimensions": 0,
+    "dynamic_content": 0,
+    "flight_date": 35476
+  },
+  "untouched_field_differences": 0,
+  "untouched_deletion_differences": 0,
+  "edited_imported_rows": 0,
+  "native_rows": 0,
+  "retained_orphan_rows": 4054,
+  "retained_duplicate_assignment_groups": 4362,
+  "held_integration_intents": 0
+}
