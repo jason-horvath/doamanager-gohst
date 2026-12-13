@@ -4,7 +4,7 @@ import ft "gohst/internal/forms"
 
 templ Input(v ft.Text) {
 	<input
-		class="block w-full px-5 py-4 leading-6 placeholder-gray-500 border border-gray-200 rounded-lg focus:border-sky-500 focus:ring-3 focus:ring-sky-500/50 dark:border-gray-600 dark:bg-gray-800 dark:placeholder-gray-400 dark:focus:border-sky-500"
+		class="block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-100"
 		{ v.TemplAttrs()... }
 		type={ v.Type }
 		id={ v.ID }
