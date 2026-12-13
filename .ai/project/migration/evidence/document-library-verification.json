@@ -1,0 +1,62 @@
+{
+  "captured_at": "2026-12-12T17:15:40.726250+00:00",
+  "source_revision": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_worktree_clean": true,
+  "source_fingerprints": {
+    "summary_documents.php": "eb3073b16b92e6e1dfbbd462be9ea93d7b5df9b999b85ebb217b2fdba8286bc5",
+    "edit_document.php": "db7c26998acb97d6c595b9e10b03128fa346e940aa7e0f01435e7921463585ec",
+    "downloadFile.php": "8b499f6f15a6dd359b5e88fec1e41104fa1347064a2012fe0d9cdeed1b99f73f",
+    "includes/class/class.document.php": "a1719aededf7749ad7f4a57c41fb4586b158d4642ba8af8e44a685b3847c242e",
+    "includes/class/class.documentLookup.php": "ea024fce2fa9f833ba98f644a03bc4ac2847867a774a58495d08dcebb1dcb530",
+    "api/documents.php": "96ba4e4a016aae20a79ee01051695a1f96fb2c24ea93ec2325693d6127087cea"
+  },
+  "document_archive_captured_at": "2026-12-08T22:51:08.051306Z",
+  "current_readonly_source_counts": {
+    "document": 518189,
+    "documentlookup": 343454,
+    "proposal_vendor_document": 29145,
+    "lu_documenttype": 10
+  },
+  "checks": {
+    "library_and_accountability_race_and_browser": "passed",
+    "existing_campaign_and_vendor_documents": "passed",
+    "full_go_tests": "passed",
+    "vet": "passed",
+    "typescript_and_vite": "passed"
+  },
+  "main_preview": {
+    "documents": 518189,
+    "files": 518189,
+    "associations": 372599,
+    "legacy_documents": 518189,
+    "native_documents": 0,
+    "library_actions": 0,
+    "library_receipts": 0,
+    "missing_document_links": 4,
+    "common_change_events": 0,
+    "policies": 59
+  },
+  "business_fixture_scope": "doamanager_slice_test_* only",
+  "preview": "existing staff login; read-only library list/detail/API; genuine action history retained",
+  "architecture": "one master catalog, immutable versions, typed durable owner identities; specialized evidence keeps its own business lifecycle",
+  "related_history": "master, files, links and library actions in /audit?document_id=...",
+  "native_case_coverage": [
+    "atomic batch and rollback",
+    "separate company/campaign/inventory identities",
+    "owner search",
+    "snapshot/projection provenance",
+    "shared edit consent",
+    "exact previous bytes",
+    "no-op/replay/changed replay",
+    "stale and concurrent changes",
+    "association remove/restore",
+    "master soft deletion/restore",
+    "complete related audit",
+    "private metadata redaction",
+    "CSRF and private authorization",
+    "invalid queries",
+    "long filename and mobile layout"
+  ],
+  "storage_limit": "unavailable/cloud-only source assets remain explicit; no provider transfers or external sends",
+  "observed_full_catalog_list": "461460 current rows; index correction reduced paired page/API preview from about 8.5 seconds to 2.0 seconds under local load; not a production benchmark"
+}
