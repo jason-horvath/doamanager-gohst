@@ -2,6 +2,8 @@
 
 Audit date: November 16, 2026. Source-confirmed means the inspected implementation contains the behavior; it does not mean an exploit, a production incident, or every caller was reproduced. Database observations refer only to local snapshots. This planning pass made no runtime fixes.
 
+The tables below preserve the audit baseline. Subsequent authorized implementation is tracked in [implementation status](implementation-status.md): G01–G04 and G08–G09 now have foundation fixes; G05 has a typed account repository but remaining domains still need conversion; G06 has timeouts/pool limits/shutdown but deployment readiness remains; G07 has structured HTTP logs and account API errors, while metrics and worker/integration monitoring remain; G10 is still planned. No legacy PHP/database findings were repaired in place.
+
 ## Legacy findings
 
 | ID / priority | Evidence | Finding and proposed correction |
