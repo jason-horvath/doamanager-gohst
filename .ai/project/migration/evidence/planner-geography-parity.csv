@@ -1,0 +1,20 @@
+application_action,original_source,native_implementation,status,verification_or_limit
+Preserve complete mapping database,doa_map_data all base tables,scripts/export_geography.py and app/migration/geography.go,implemented,All 12 tables and every source occurrence retained
+Preserve full ZIP polygons,geo_area.shape,geodata.records.shape,implemented,Original WKB hash reconciled for every imported area
+Preserve holes and islands,core/Geography/Geometry.php,PostGIS polygon coverage and full geometry,implemented,Hole edge island invalid geometry and axis-order tests
+Preserve all geography versions,geo_dataset and geo_publication,geodata snapshots records publication,implemented,Both ready datasets imported and explicit snapshot/dataset selection
+Preserve source provenance,geo_dataset.source_json,immutable raw metadata and version labels vintage provenance,implemented,Original manifests and checksums retained
+Show target ZIPs,AreaRepository::overlays,GeographyService query shapes and proposal map,implemented,Up to 100 five-digit codes; no partial missing regions
+Show nearby ZIPs,AreaRepository::surroundingZips,PostGIS indexed target-polygon distance and neighbor layer,implemented,Viewport-independent set and per-target associations; sampled original PHP comparison
+Choose border miles,PlannerGeography and AreaRepository,Validated 0–10-mile service and UI,implemented,Geodetic distance; zero-mile touching polygons
+Combine ZIP outlines,build_census_bundle.py ZIP union support,Exact PostGIS union with separate display projection,implemented,Canonical source shapes remain unchanged
+Show market outlines,geo_area market plus geo_membership,Market picker and independent map layer,implemented,Preserved source derived boundaries; no authoritative current Nielsen claim
+Inspect source market membership,geo_membership,Paginated typed memberships API,implemented,County or explicit ZIP memberships retained without invented ZIP assignments
+Browse county ZIP and market context,AreaRepository::overlays,Independent viewport context layer,implemented,Indexed bounding-box display semantics and dateline envelopes
+Fit and clear boundary layers,summaryProposal_aiPlanner.php map controls,Scoped TypeScript map tools,implemented,Late requests cannot restore cleared layers
+Review rejected shapes,geo_import_issue,Preserved immutable issues and paginated source issue UI,implemented,ZIP 28307 remains explicit and missing rather than fabricated
+Preserve legacy ZIP geometry and backups,zip_coord and zip_coord_backup,Immutable records and protected archive,implemented,Rejected legacy geometry text retained; not exposed as generic raw JSON
+Use ZIP demographics and income,zipcode_demo_data zipcode_ethnicity_data zipcode_hhi_data,Indexed leading-zero ZIP facts API,implemented,Exact source values and all ethnicity rows retained; private fields excluded
+Classify candidate board batches,AreaRepository::distances,Shared bounded batch service and spatial join API,implemented,At most 2000 unique points per request; explicit outside and missing semantics
+Use full geography in native Signal candidates,PlannerGeography and Python ranker training scripts,Consumer adapter and training export,pending,Required by proposal-planner.md; batch geography data service is available
+Review and commit Signal/Gemini/solver plans,summaryProposal_aiPlanner.php,New Planner workspace and transactional commands,pending,Not completed or inferred from the geography increment
