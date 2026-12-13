@@ -1,0 +1,18 @@
+{
+  "note_snapshot_id": 1,
+  "campaign_snapshot_id": 7,
+  "captured_at": "2026-12-07T17:02:45.238207Z",
+  "source_notes": 2291,
+  "source_ownership_rows": 2291,
+  "source_campaign_links": 2129,
+  "unmodified_note_field_or_original_metadata_differences": 0,
+  "resolved_campaign_link_differences": 0,
+  "ownership_rows_with_missing_notes": 0,
+  "campaign_links_with_missing_campaigns_in_base_snapshot": 0,
+  "notes_shared_across_distinct_owners": 0,
+  "verification_date": "2026-12-07",
+  "verification_command": "go run ./cmd/legacy verify-notes",
+  "scope": "Local development import; aggregate results only. No production parity or source delta merge is implied.",
+  "workflow_harness": "python3 scripts/verify_campaign_notes.py",
+  "workflow_validation": "Race-enabled edge fixtures and real-source command checks plus production-mode desktop/mobile browser flow passed. All mutations ran in disposable databases, which were removed."
+}
