@@ -26,7 +26,7 @@ This file should be treated as implementation guidance for how middleware is com
 
 ## Chaining Model
 
-`middleware.Chain(handler, middlewares...)` wraps in reverse order, so the last middleware passed becomes the outermost request wrapper.
+`middleware.Chain(handler, middlewares...)` builds wrappers in reverse order, so the **first** middleware passed is the outermost request wrapper and runs first.
 
 Use an order like this for browser route groups:
 
@@ -126,10 +126,11 @@ This still applies even though page rendering is templ-based now. The templ chan
 
 ### Logger
 
-- Logs request metadata and timing.
-- Useful as a per-route-group diagnostic layer.
-
-The current implementation is intentionally simple: method, path, and elapsed time.
+- Emits structured `slog` records with a generated request ID, method, normalized `r.Pattern`, status, bytes and elapsed time.
+- Returns the generated ID in `X-Request-ID`. It does not trust an incoming client ID.
+- Logs route patterns rather than raw URLs, query strings, request bodies or authentication data. Unmatched requests use `unmatched`; a mounted sub-router may be identified by its mount pattern.
+- Apply once around the application mux to cover all controller groups and static responses. Avoid adding duplicate group loggers when a boundary logger is installed.
+- Propagates panics to the outer framework recovery handler. A panic before response headers is recorded as 500.
 
 ### Auth
 
@@ -177,7 +178,7 @@ adminRoutes := middleware.Chain(
 
 - Lives in `internal/middleware/security.go`.
 - Adds standard response security headers such as CSP, frame blocking, referrer policy, permissions policy, and HSTS in production.
-- Adjusts CSP in development to allow the Vite dev server and websocket/HMR flow.
+- Adjusts CSP in development to allow the Vite dev server and websocket/HMR flow on localhost and 127.0.0.1. Production retains its restrictive policy.
 
 Use this for response hardening at the outer router layer or on specific route groups.
 
