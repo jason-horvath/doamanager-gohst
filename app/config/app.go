@@ -50,7 +50,7 @@ var App *AppConfig
 // Initialize sets up the application configuration
 func InitAppConfig() *AppConfig {
 	App = &AppConfig{
-		Name:        config.GetEnv("APP_NAME", "Gohst Application").(string),
+		Name:        config.GetEnv("APP_NAME", "DOA Manager").(string),
 		Version:     config.GetEnv("APP_VERSION", "1.0.0").(string),
 		EnvKey: 	 config.GetEnv("APP_ENV_KEY", "development").(string),
 		Debug:       config.GetEnv("APP_DEBUG", false).(bool),
@@ -59,7 +59,7 @@ func InitAppConfig() *AppConfig {
 		DistPath:    config.GetEnv("APP_DIST_PATH", "static/dist").(string),
 
 		Features: FeatureFlags{
-			EnableRegistration:  config.GetEnv("FEATURE_REGISTRATION", true).(bool),
+			EnableRegistration:  config.GetEnv("FEATURE_REGISTRATION", false).(bool),
 			EnableUserProfiles:  config.GetEnv("FEATURE_USER_PROFILES", true).(bool),
 			EnableNotifications: config.GetEnv("FEATURE_NOTIFICATIONS", false).(bool),
 			MaintenanceMode:     config.GetEnv("MAINTENANCE_MODE", false).(bool),
