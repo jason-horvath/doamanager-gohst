@@ -10,12 +10,8 @@ import templruntime "github.com/a-h/templ/runtime"
 
 import "gohst/internal/render"
 
-// NotFoundPage returns a Page for the 404 view.
 func NotFoundPage() render.Page {
-	return render.Page{
-		Title:   "404 - Page Not Found",
-		Content: notFoundContent(),
-	}
+	return render.Page{Title: "Page not found · DOA Manager", Content: notFoundContent()}
 }
 
 func notFoundContent() templ.Component {
@@ -39,7 +35,7 @@ func notFoundContent() templ.Component {
 			templ_7745c5c3_Var1 = templ.NopComponent
 		}
 		ctx = templ.ClearChildren(ctx)
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div><h1 class=\"m-6 text-6xl font-bold text-center text-white\">404</h1><p class=\"text-xl text-center text-white\">Page not found</p></div>")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<section class=\"mx-auto max-w-xl px-6 py-24 text-center\"><p class=\"text-sm font-semibold text-brand-700\">404</p><h1 class=\"mt-4 text-4xl font-semibold tracking-tight text-slate-950\">This page couldn't be found.</h1><p class=\"mt-5 leading-7 text-slate-500\">Check the address or return to DOA Manager.</p><a href=\"/\" class=\"mt-8 inline-flex rounded-lg bg-brand-950 px-6 py-3 text-sm font-semibold text-white\">Return home</a></section>")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
