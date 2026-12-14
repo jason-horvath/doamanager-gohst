@@ -1,0 +1,153 @@
+{
+  "verified_at": "2026-12-13T19:22:44.010226+00:00",
+  "scope": "Frozen Planner card exploration, persistent personal view controls and complete eligible-view selection with existing reviewed Media commands. No application-wide cutover claim.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "original_sort_controls": 11,
+    "original_row_controls_accounted_for": 12,
+    "pure_original_null_last_both_directions": true,
+    "original_zip_cases": 6,
+    "membership_layers_characterized": true,
+    "database_php_bootstrap_and_provider_calls_in_oracle": false,
+    "intentional_corrections": [
+      "Inclusive checked/current views and explicit checked-active overlap",
+      "Unknown party history stays distinct from known zero",
+      "Only active captured membership takes precedence over duplicate Unused entries",
+      "Deterministic board-ID ties and null-last ordering",
+      "Native full-flight total cost remains explicitly labelled",
+      "Gemini score sort is a labelled rank proxy",
+      "Old per-target ZIP evidence is not inferred from a postal label"
+    ]
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 82,
+    "new_schema_migration": false,
+    "guarded_postgres_race_workflow": true,
+    "production_browser_cases": 8,
+    "original_helper_oracles": 5,
+    "frozen_candidate_fixture": 2000,
+    "sort_direction_cases": 22,
+    "mixed_case_text_and_tier_ordering": true,
+    "null_last_and_identity_ties": true,
+    "primary_and_gemini_tiers": true,
+    "explicit_gemini_rank_proxy": true,
+    "checked_overlap_current_unused_candidate_membership": true,
+    "duplicate_active_unused_precedence": true,
+    "independent_history_zip_tier_and_market_vendor_filters": true,
+    "unknown_history_distinct_from_zero": true,
+    "specific_target_zip_evidence_and_old_card_unknowns": true,
+    "complete_stable_facets_and_empty_views": true,
+    "saved_view_revision_and_actor_isolation": true,
+    "foreign_campaign_and_vendor_role_denied": true,
+    "stale_review_revision_rejected": true,
+    "existing_archived_review_regressions": true,
+    "inspection_writes_no_reviews_audit_or_provider_records": true,
+    "filtered_selection_collects_complete_view": true,
+    "incomplete_global_preset_retains_checks": true,
+    "intervening_manual_selection_wins": true,
+    "view_persists_across_reload": true,
+    "mobile_toolbar_flows_in_document": true,
+    "desktop_mobile_controls_visually_reviewed": true,
+    "existing_engine_discovery_nearby_coverage_apply_settings_regressions": true
+  },
+  "browser": {
+    "full2000CardScope": true,
+    "lazyPhotos": true,
+    "reversibleUnitSort": true,
+    "independentZipTierHistoryFilters": true,
+    "viewPersistsAcrossReload": true,
+    "completeFilteredSelection": true,
+    "checkedFilterUpdatesAfterUncheck": true,
+    "incompletePresetPreservesChecks": true,
+    "manualSelectionWins": true,
+    "geminiTierAndScoreProxy": true,
+    "invalidFiltersAndForeignCampaignDenied": true,
+    "mobileContained": true,
+    "noMediaQuoteOrProviderWrites": true,
+    "noBrowserErrors": true,
+    "mobile_toolbar_static_asserted": true
+  },
+  "performance": {
+    "synthetic_cards": 2000,
+    "feature_values_per_card": 50,
+    "full_payload_page_rows": 40,
+    "three_filtered_page_service_calls_combined_ms": 239.259625,
+    "includes_authorization_count_page_and_facets": true,
+    "benchmark_excludes_http_browser_render_and_provider_latency": true,
+    "local_sample_not_a_production_load_guarantee": true,
+    "read_strategy": "One repeatable-read snapshot per request; indexed run/actor context, scalar filtering/count/facets, forty full cards. Only Unused reads compact captured baseline IDs.",
+    "per_board_inventory_or_history_queries": false,
+    "model_calls_from_exploration": false,
+    "selection_bound": 2000,
+    "maximum_selection_pages": 50,
+    "request_deadline_seconds": 15,
+    "production_planner_bundle_bytes": {
+      "planner.D0HppJou.js": 33839,
+      "planner-comparison.Cj6o_ipy.js": 5258,
+      "planner-nearby.BiuGm7W8.js": 8326,
+      "planner-coverage.CEg3ONOj.js": 10601,
+      "planner-discovery.BUTWdjei.js": 13598
+    },
+    "new_frontend_code_is_typescript_in_planner_page_graph": true,
+    "unrelated_pages_load_explorer": false
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "provider_calls": 0,
+    "review_receipts": 0,
+    "source_snapshot": 7,
+    "personal_reviews": 0,
+    "read_only_business_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "mutating_fixtures_only_in_guarded_disposable_databases": true
+  },
+  "provider_limits": {
+    "paid_google_calls": false,
+    "gemini_local_http_fixture": true,
+    "actual_signal_model": "board-ranker-geo-v1",
+    "shared_signal_reused_without_training_or_promotion": true,
+    "source_repository_modified": false
+  },
+  "remaining_gates": [
+    "Theoretical/generated availability and open-quota/budget-filling workflows",
+    "Native training/export/model quality management",
+    "Additional unified context/map-layer variants",
+    "Closer archived-run geography coupling"
+  ],
+  "logs": {
+    "tmp/planner-explorer-workflow.log": {
+      "sha256": "78d53812cf5487a55188f813463d3e640c5d3d0fcee938cbc9721671aa21ce0f",
+      "bytes": 10999
+    },
+    "tmp/planner-explorer-all-go.log": {
+      "sha256": "2d0567f0de07c64cbee2acc1c6e00d09b552699b119c21fdb8c0b0ed264b68ac",
+      "bytes": 2138
+    },
+    "tmp/planner-explorer-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-explorer-source.log": {
+      "sha256": "409a722aa805b598449d0d8afe02a1cfb602f2a044bb5df0ae483e30d61e2c1f",
+      "bytes": 1448
+    },
+    "tmp/planner-explorer-build.log": {
+      "sha256": "a1f7b6d26c5932859a3d87f0e6b7486ccc0f597a54c0668c8b2575df4d675e19",
+      "bytes": 3246
+    },
+    "tmp/planner-explorer-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    },
+    "tmp/planner-explorer-dev-status.log": {
+      "sha256": "67bf96110111a647b401452b32c9262e75229e6a97031303f0eabda69e25266f",
+      "bytes": 168
+    }
+  }
+}
