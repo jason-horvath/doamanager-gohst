@@ -1,0 +1,169 @@
+{
+  "verified_at": "2026-12-14T00:54:08.346524+00:00",
+  "scope": "Complete bounded proposal billing-code, invoice-memo and identifier preparation workflow, with retained source and audited atomic edits. Outbound accounting issuance and full cutover remain separate.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "original_worktree_clean": true,
+    "source_hashes": {
+      "summaryProposal_quickbooks.php": "4608d23065e36324d1f5c8a10b29ccb4d4e63a59919763436d620c35ba94d09e",
+      "includes/class/class.agencyBillingCode.php": "d0bd421dd2460a18091fff546bfba4a039f7d213388e073af0db4bbda070f3eb",
+      "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+      "report_quickbooksInvoiceExport.php": "2ff14c01c4b0c143dfb4094e41a2dbcad81b1c3a5abc49dd8619b7ae2a75e9d5",
+      "edit_agency.php": "5cad9f0945fd3c947e6b94f564c493331ae8bf4a3b842ad5b5bf8cbef08fba97"
+    },
+    "retained_financial_snapshot": 1,
+    "core_campaign_snapshot_unchanged": 7,
+    "complete_retained_code_records": 20880,
+    "catalog_records": 14,
+    "captured_agencies_with_templates_characterized": 80,
+    "original_memo_fixtures": 4,
+    "original_helper_executed_unchanged_with_in_memory_codes": true,
+    "no_source_or_provider_writes": true
+  },
+  "checks": {
+    "fresh_migrations": 87,
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "guarded_postgres_race": true,
+    "native_billing_input_reader_reused_in_same_transaction": true,
+    "exact_component_rounding_preserves_dated_total_cents": true,
+    "negative_adjustments_not_clamped": true,
+    "literal_zero_code_supported": true,
+    "numeric_and_date_range_tokens": true,
+    "unknown_inactive_malformed_template_evidence_visible": true,
+    "explicit_multi_parent_and_unresolved_parent_choice": true,
+    "conflicting_source_values_retained": true,
+    "source_identity_bound_through_assignment_legacy_id": true,
+    "clear_suppresses_source_fallback": true,
+    "restore_prior_override_and_explicit_reset_to_source": true,
+    "all_batch_inputs_validated_before_one_set_based_write": true,
+    "invalid_batch_rolls_back": true,
+    "concurrent_version_has_one_winner": true,
+    "stale_edits_and_flight_price_exports_rejected": true,
+    "actor_creation_update_soft_delete_metadata": true,
+    "structured_record_kind_id_date_charge_type_in_audit": true,
+    "all_page_copy_fixture_rows": 65,
+    "all_page_copy_affected": 61,
+    "full_cohort_rows": 3000,
+    "full_cohort_code_cells": 42000,
+    "bounded_json_page_under_150kb_for_fixture": true,
+    "oversize_cells_rejected_without_truncation": true,
+    "original_source_download_campaign_guard": true,
+    "csv_formula_text_escaped": true,
+    "no_provider_jobs_or_financial_facts_from_preparation": true,
+    "browser": {
+      "fullSetCompleteness": true,
+      "unsavedDownloadBlocked": true,
+      "atomicCodeSave": true,
+      "copyAcrossPages": true,
+      "clearRestoreReset": true,
+      "literalZero": true,
+      "retainedSourceBytes": true,
+      "identifierPreference": true,
+      "staleExportRejected": true,
+      "privateCSV": true,
+      "csrf": true,
+      "linkedAudit": true,
+      "pageOnlyBundle": true,
+      "mobileContained": true,
+      "noBrowserErrors": true,
+      "firstRowKeyPresent": true
+    },
+    "new_preparation_browser_cases": 1,
+    "existing_billing_browser_cases": 1,
+    "existing_financial_browser_cases": 1,
+    "record_accountability_browser_cases": 1
+  },
+  "performance": {
+    "read_only": true,
+    "source_repository_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "source_hashes": {
+      "summaryProposal_quickbooks.php": "4608d23065e36324d1f5c8a10b29ccb4d4e63a59919763436d620c35ba94d09e",
+      "includes/class/class.agencyBillingCode.php": "d0bd421dd2460a18091fff546bfba4a039f7d213388e073af0db4bbda070f3eb",
+      "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+      "report_quickbooksInvoiceExport.php": "2ff14c01c4b0c143dfb4094e41a2dbcad81b1c3a5abc49dd8619b7ae2a75e9d5",
+      "edit_agency.php": "5cad9f0945fd3c947e6b94f564c493331ae8bf4a3b842ad5b5bf8cbef08fba97"
+    },
+    "counts": {
+      "source_billing_codes": 20880,
+      "code_types": 14,
+      "native_profiles": 0,
+      "native_cells": 0,
+      "quickbooks_jobs": 0,
+      "planner_runs": 0
+    },
+    "campaign": 29112,
+    "assignment_count": 136,
+    "matched_source_records": 1080,
+    "samples_ms": [
+      13.184,
+      8.463,
+      8.711
+    ],
+    "median_ms": 8.711,
+    "indexes": [],
+    "narrow_lookup_ms": 0.454,
+    "narrow_indexes": [
+      "financial_source_billing_event"
+    ],
+    "batch_lookup_not_per_row_or_column": true,
+    "local_samples_not_production_guarantees": true
+  },
+  "frontend": {
+    "typescript_only": true,
+    "page_scoped_bundle": true,
+    "build_entry_kb": 4.47,
+    "gzip_kb": 1.71,
+    "lazy_collapsed_memo_and_original_links": true,
+    "no_maps_upload_or_rich_editor_bundle_on_preparation": true,
+    "horizontal_matrix_paint_contained_on_mobile": true
+  },
+  "main_preview": {
+    "readOnlyBusinessData": true,
+    "status": 200,
+    "lineItems": 544,
+    "columns": 2,
+    "sourceFinancialSnapshot": 1,
+    "missingCells": 8,
+    "firstPageSourceLinks": 50,
+    "batchSourceCodesObserved": true,
+    "requestTimingsMs": [
+      143.94,
+      78.35,
+      60.48
+    ],
+    "mobileContained": true,
+    "noBrowserErrors": true,
+    "noProviderCalls": true
+  },
+  "bounds": {
+    "rows": 20000,
+    "required_columns": 50,
+    "code_cells": 100000,
+    "retained_native_cells": 100000,
+    "source_code_records": 50000,
+    "parents_and_catalog": 100,
+    "template_bytes": 8000,
+    "edited_value_bytes": 1000,
+    "explicit_edits_per_save": 1000,
+    "page_rows": 25,
+    "read_timeout_seconds": 15,
+    "write_timeout_seconds": 20
+  },
+  "qa_isolation": {
+    "all_mutation_fixtures_disposable": true,
+    "main_preparation_profiles": 0,
+    "main_preparation_cells": 0,
+    "main_quickbooks_jobs": 0,
+    "main_planner_runs": 0,
+    "source_checkout_unchanged": true,
+    "main_go_and_vite_ready": true
+  },
+  "remaining": [
+    "Agency-wide CRM billing template/default editing; proposal overrides are implemented",
+    "Reviewed outbound invoice and bill selection, provider entity mappings, numbering, issuance and uncertain-result recovery",
+    "Live Intuit company activation requires credentials/authorization",
+    "Broader historical artifacts, accounting reporting/deltas and cutover acceptance"
+  ]
+}
