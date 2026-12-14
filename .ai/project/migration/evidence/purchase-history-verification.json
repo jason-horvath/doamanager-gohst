@@ -1,0 +1,131 @@
+{
+  "verified_at": "2026-12-13T22:57:25.474191+00:00",
+  "scope": "Exact-party board purchase evidence integrated across proposals, Media and Planner; no full financial/payment/company-family parity claim.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "count_query_extracted_from_original_php": true,
+    "sampled_boards": 40,
+    "original_php_mysql_vs_imported_source_equal": true,
+    "original_pure_helpers_passed": 5
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 82,
+    "new_schema_or_index_migrations": 0,
+    "guarded_postgres_race_workflows": true,
+    "planner_browser_cases": 10,
+    "shared_map_geography_browser_cases": 2,
+    "real_source_media_browser_cases": 1,
+    "real_source_media_pricing_status_and_pdf_workflow": true,
+    "distinct_won_campaigns_independent_of_flight_imports_or_assignments": true,
+    "duplicate_entries_do_not_inflate_campaigns": true,
+    "source_native_overlay_precedence": true,
+    "retained_removed_deleted_nonwon_context": true,
+    "own_campaign_exclusion": true,
+    "unknown_parties_dates_rates_and_spots_remain_explicit": true,
+    "rational_exact_subcent_and_tiny_positive_medians": true,
+    "zero_negative_unknown_rates_separate_from_positive_benchmarks": true,
+    "all_date_counts_separate_from_scope_and_detail_filters": true,
+    "page_fingerprint_rejects_mixed_evidence": true,
+    "max_complete_scoped_entries": 10000,
+    "over_limit_10001_rejected": true,
+    "captured_party_and_frozen_count_comparison": true,
+    "ready_archived_role_campaign_and_membership_checks": true,
+    "old_purchase_policy_worker_and_retry_guard": true,
+    "no_entity_mutations_from_inspection": true,
+    "explicit_opt_in_prior_rate_reuse": true,
+    "media_list_specification_entry_identity_fix": true,
+    "lazy_context_typescript_and_lazy_svg_trends": true,
+    "browser": {
+      "lazyBundle": true,
+      "exactDecimalRates": true,
+      "distinctCampaignCounts": true,
+      "retainedContext": true,
+      "stablePages": true,
+      "detailIndependentBenchmarks": true,
+      "lazyYearlyChart": true,
+      "yearDrilldown": true,
+      "conflictClearsStaleEvidence": true,
+      "refreshRecovery": true,
+      "frozenCurrentComparison": true,
+      "plannerMapPopup": true,
+      "mediaDetail": true,
+      "connectedRecordLinks": true,
+      "escapeFocusRestored": true,
+      "mobileContained": true,
+      "noMediaQuoteProviderWrites": true,
+      "noBrowserErrors": true
+    }
+  },
+  "performance": {
+    "before_board_first_median_ms": 502.98,
+    "final_campaign_first_median_ms": 30.144,
+    "final_samples_ms": [
+      46.9,
+      30.144,
+      30.083
+    ],
+    "sample_board_count": 40,
+    "indexes": [
+      "campaign_agency",
+      "campaign_client",
+      "campaign_media_parent",
+      "entries_pkey",
+      "media_entry_campaign"
+    ],
+    "reuses_existing_parent_indexes": true,
+    "no_per_row_service_queries": true,
+    "source_snapshot": 7,
+    "source_sizes": {
+      "campaign_media": 1383118,
+      "campaigns": 29668,
+      "native_media": 0,
+      "qa_runs": 0,
+      "reviews": 0,
+      "provider_calls": 0
+    },
+    "local_samples_not_production_latency_guarantees": true
+  },
+  "main_preview": {
+    "readOnlyBusinessData": true,
+    "noRunReviewOrProviderCreation": true,
+    "results": [
+      {
+        "path": "/campaigns/29624/purchase-history",
+        "status": 200,
+        "title": "Purchase history",
+        "entityRows": 2,
+        "metricsVisible": true,
+        "dialogOverflow": false,
+        "assetLoaded": true
+      },
+      {
+        "path": "/campaigns/29624/media",
+        "status": 200,
+        "title": "Media selection and pricing",
+        "entityRows": 2,
+        "metricsVisible": true,
+        "dialogOverflow": false,
+        "assetLoaded": true
+      }
+    ],
+    "noBrowserErrors": true
+  },
+  "safety": {
+    "source_repository_unchanged": true,
+    "main_qa_runs_reviews_provider_calls": 0,
+    "disposable_qa_mutations_only": true,
+    "paid_google_calls": 0,
+    "signal_model": "board-ranker-geo-v1",
+    "signal_training_or_promotion": false
+  },
+  "remaining_gaps": [
+    "Verified company-family associations and separately labelled sibling history",
+    "Complete accounting/invoice/payment/artifact reconciliation",
+    "Planner theoretical availability, quota/budget-filling and native model-quality workflows"
+  ]
+}
