@@ -1,0 +1,143 @@
+{
+  "verified_at": "2026-12-13T16:23:18.144690+00:00",
+  "scope": "Gemini-only reranking, separate Signal/Gemini comparison variants, advanced targeting/allocation and existing linked review/Media workflows. Full planner/source parity is not claimed.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "files": {
+      "summaryProposal_aiPlanner.php": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+      "core/AI/Agent/CampaignRankerAgent.php": "0497d5d13c8cb131314edfdcf615ecb2eb35bc71cea77c1621417db37fcbff41",
+      "core/AI/Tool/Impl/Billboards/ImpressionsTool.php": "54dd6595750e9e164ed07791fac63135c14e2f2db90818d0721e0add76a3047e"
+    },
+    "read_only_inspection": true
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 80,
+    "guarded_postgres_race_suite": true,
+    "real_local_signal_inference": "board-ranker-geo-v1",
+    "gemini_http_wire_and_schema_fixtures": true,
+    "closed_unique_complete_shortlist_and_reason_codes": true,
+    "blocked_truncated_redirect_and_invalid_rejection": true,
+    "explicit_transient_model_fallback_only": true,
+    "actual_model_attempts_token_usage_provenance": true,
+    "failed_dual_retains_signal_primary": true,
+    "uncertain_call_reclaim_does_not_repeat_provider": true,
+    "provider_evidence_requested_actor_and_audit": true,
+    "exact_market_share_remainders_and_zero_shares": true,
+    "tier_anchor_vendor_budget_spacing_joint_constraints": true,
+    "manual_apply_revalidates_constraints": true,
+    "final_partial_vendor_percentage": true,
+    "demographic_exact_triple_and_duplicate_resolution": true,
+    "stale_audience_apply_rejected": true,
+    "original_php_numeric_feature_oracle": true,
+    "record_accountability_regression": true,
+    "map_geography_regression": true,
+    "existing_review_and_settings_browser_regression": true
+  },
+  "browser": {
+    "fourEngines": true,
+    "realSignal": true,
+    "localGeminiWireFixture": true,
+    "transientFallback": true,
+    "actualModelAndUsage": true,
+    "groundedAlternative": true,
+    "explicitAlternativeApply": true,
+    "proximityTierAndMarketQuota": true,
+    "perAnchorAndVendorCaps": true,
+    "orderedPriorities": true,
+    "demographicProvenance": true,
+    "explicitShortfalls": true,
+    "invalidGeminiFailsClosed": true,
+    "dualFailureRetainsPrimary": true,
+    "variantReviewPersistence": true,
+    "dualComparison": true,
+    "variantMapAndProximityRings": true,
+    "mobileContained": true,
+    "noBrowserErrors": true,
+    "livePaidGeminiCalls": false
+  },
+  "performance": {
+    "audience_query_sample": {
+      "case": "Actual imported audience triple, batched candidate membership and deterministic duplicate resolution",
+      "candidate_ids": 76,
+      "rows": 76,
+      "execution_ms": 1.023,
+      "planning_ms": 3.709,
+      "indexes": [
+        "planner_audience_observation"
+      ],
+      "source_snapshot": 1,
+      "read_only": true,
+      "sample_not_global_latency_guarantee": true
+    },
+    "gemini_shortlist_maximum": 500,
+    "card_and_comparison_page_rows": 40,
+    "per_side_comparison_maximum": 2000,
+    "audience_lookup": "One batched indexed lookup; no per-board queries. Imported source values/fingerprints preserved.",
+    "comparison_and_map_chunks_lazy": true,
+    "no_provider_call_to_switch_review_variant_or_compare": true,
+    "frontend": "Page-scoped TypeScript entries; strict types/build passed.",
+    "not_a_production_load_benchmark": true
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "personal_reviews": 0,
+    "review_receipts": 0,
+    "provider_calls": 0,
+    "read_only_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "fixture_writes_only_in_disposable_databases": true
+  },
+  "live_provider_limits": {
+    "paid_gemini_calls_made": false,
+    "google_live_delivery_verified": false,
+    "requires_admin_managed_key_and_model": true,
+    "no_php_credentials_borrowed": true,
+    "shared_signal_reused_without_training_or_promotion": true
+  },
+  "remaining_gates": [
+    "Theoretical/generated availability and no-availability/Big-3 discovery",
+    "Additional legacy context filters, nearby-board and baseline-coverage comparisons",
+    "Native training/export/model-quality workflow",
+    "Closer automatic coupling of archived-run map geography controls",
+    "Actual configured Google provider delivery and source business acceptance"
+  ],
+  "logs": {
+    "tmp/planner-engines-workflow.log": {
+      "sha256": "fbc40354d4e3eb7c0dff2bde003a073b1dc2c9e6b833095baa6ddf270ced97cf",
+      "bytes": 8917
+    },
+    "tmp/planner-engines-map-regression.log": {
+      "sha256": "8d5c78a57112950c3299890bbea4d6adc993ceff21e05e49a93715afb0f6a7ca",
+      "bytes": 7553
+    },
+    "tmp/planner-engines-all-go.log": {
+      "sha256": "cff2afb3b76dbd377f3167df20baa5e932fe9148196a4f0052f44f09a121e2ad",
+      "bytes": 2134
+    },
+    "tmp/planner-engines-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-engines-build.log": {
+      "sha256": "5ebb0d9947b5741cfd131947d74bb4c2e9045321bc45102a00fbf665522a88e5",
+      "bytes": 3012
+    },
+    "tmp/planner-engines-audit.log": {
+      "sha256": "9698d092031849d0d642ceee7099c79a69f7d05175776ca116aa5d2f0d7a40d3",
+      "bytes": 7343
+    },
+    "tmp/planner-engines-source-features.log": {
+      "sha256": "375d78968240c4b2dca3f2c1fb7f0353ad5d58e6e6261b682975cdd93d38d1b6",
+      "bytes": 273
+    },
+    "tmp/planner-engines-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    }
+  }
+}
