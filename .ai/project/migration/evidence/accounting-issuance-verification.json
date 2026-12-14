@@ -1,0 +1,351 @@
+{
+  "verified_at": "2026-12-14T03:40:29.644396+00:00",
+  "scope": "Reviewed native invoice/bill creation and uncertain provider delivery recovery, with frozen financial identity and current actor authorization. Explicit accounting/provider boundaries remain.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "original_worktree_clean": true,
+    "hashes": {
+      "report_quickbooksInvoiceExport.php": "2ff14c01c4b0c143dfb4094e41a2dbcad81b1c3a5abc49dd8619b7ae2a75e9d5",
+      "summaryProposal_quickbooks.php": "4608d23065e36324d1f5c8a10b29ccb4d4e63a59919763436d620c35ba94d09e",
+      "includes/class/class.quickbooksClient.php": "b22c6afe8576135c5f13e9e99693fcc4b96e3c9c30cd81954e2799a156203f15",
+      "includes/class/class.quickbooksExport.php": "c0ec2c2bc5a463a2fe71c868c4753995c96b92382f75c528530357cf13ebe9e5",
+      "includes/class/class.agencyBillingCode.php": "d0bd421dd2460a18091fff546bfba4a039f7d213388e073af0db4bbda070f3eb"
+    },
+    "unchanged_original_memo_fixtures": 4,
+    "unchanged_original_grouping_fixtures": 4,
+    "standard_and_one_invoice_per_line_preferences": true,
+    "typed_code_underscore_and_literal_zero_corrections": "Intentional corrections; original empty()/underscore concatenation is not reproduced"
+  },
+  "checks": {
+    "fresh_migrations": 91,
+    "full_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_production_vite": true,
+    "guarded_postgres_race": true,
+    "local_http_provider_creates_and_reads": true,
+    "exact_client_vendor_schedules_and_split_cents": true,
+    "digital_static_items_resolve_from_original_advertising_type_catalog": true,
+    "company_environment_bound_explicit_mappings": true,
+    "legacy_ids_never_assumed_verified": true,
+    "legacy_export_lineage_guard": true,
+    "complete_group_freeze_and_cross_page_selection": true,
+    "atomic_concurrent_reservations_one_winner": true,
+    "idempotent_draft_receipt_and_monotonic_numbers": true,
+    "no_op_mapping_does_not_advance_version": true,
+    "meaningful_mapping_packet_and_document_changes_advance_versions": true,
+    "frozen_exact_request_bytes_and_digest": true,
+    "active_references_currency_custom_fields_and_custom_numbering_verified": true,
+    "source_change_invalidates_first_approval": true,
+    "unreviewed_approval_or_replay_denied": true,
+    "partial_invoice_bill_acceptance_retained": true,
+    "dependent_bill_waits_for_invoice_acceptance": true,
+    "rejected_bill_cancel_and_independent_replacement": true,
+    "lost_created_response_recovered_by_read": true,
+    "worker_crash_after_intent_becomes_uncertain_without_post": true,
+    "no_automatic_repost": true,
+    "explicit_bounded_same_key_same_body_replay": true,
+    "accepted_request_cannot_replay": true,
+    "uncertain_claim_cannot_cancel": true,
+    "different_provider_record_never_adopted": true,
+    "date_edit_does_not_reissue_same_installment": true,
+    "native_acceptance_atomically_feeds_reconciliation": true,
+    "lazy_parent_scoped_response_download": true,
+    "revoked_actor_stops_provider_traffic": true,
+    "immutable_payloads_and_attempts": true,
+    "credential_values_absent_from_generic_audit": true,
+    "provider_transport_classifications": [
+      "validation rejection",
+      "duplicate document ambiguity",
+      "duplicate request ambiguity",
+      "429 uncertainty",
+      "5xx uncertainty",
+      "malformed non-JSON uncertainty",
+      "non-object JSON uncertainty",
+      "mismatched financial identity uncertainty",
+      "redirect not followed",
+      "changed invoice numbering blocks POST"
+    ],
+    "regressions": {
+      "billing_calculation": true,
+      "billing_preparation_postgres_race_and_browser": true,
+      "financial_source_live_capture_and_browser": true,
+      "shared_audit_schema_race_and_browser": true
+    },
+    "browser": {
+      "namespaceMappings": true,
+      "persistentAllPageChecks": true,
+      "freezeWithoutPosting": true,
+      "reviewCheckboxRequired": true,
+      "providerActionUIErrorsMocked": true,
+      "backendProviderWritesTestedByLocalHTTPFixture": true,
+      "exactRequestBytes": true,
+      "lazyParentScopedResponseEvidence": true,
+      "monotonicReservedNumbers": true,
+      "safeDraftCancellation": true,
+      "uncertainClaimsNotCancelled": true,
+      "recoveryControls": true,
+      "unreviewedReplayDenied": true,
+      "csrf": true,
+      "financialEvidenceLinked": true,
+      "pageScopedTypeScript": true,
+      "mobileContained": true,
+      "noBrowserErrors": true
+    }
+  },
+  "performance": {
+    "page_only_typescript_kb": 6.09,
+    "page_only_typescript_gzip_kb": 2.37,
+    "source_party_flags": "Linear map lookup replaces party-by-line nested scans",
+    "status_poll": "Frozen metadata only; no billing/source rebuild",
+    "provider_reads": "Up to 100 reference IDs or 50 document numbers per typed query; 20-second overall verification network deadline",
+    "response_history": "Newest fifty metadata rows; one private body only on deliberate download",
+    "legacy_export_lookup": {
+      "indexed": {
+        "execution_ms": [
+          0.099,
+          0.095,
+          0.095
+        ],
+        "plan": [
+          {
+            "node": "Result",
+            "index": null,
+            "rows": 1,
+            "rows_removed": 0
+          },
+          {
+            "node": "Index Scan",
+            "index": "financial_legacy_export_campaign",
+            "rows": 0,
+            "rows_removed": 0
+          }
+        ]
+      },
+      "equivalent_without_expression_index": {
+        "execution_ms": [
+          29.418,
+          32.7,
+          29.985
+        ],
+        "plan": [
+          {
+            "node": "Result",
+            "index": null,
+            "rows": 1,
+            "rows_removed": 0
+          },
+          {
+            "node": "Index Scan",
+            "index": "financial_legacy_export_campaign",
+            "rows": 0,
+            "rows_removed": 618
+          }
+        ]
+      }
+    },
+    "billing_inventory_query": {
+      "execution_ms": 37.451,
+      "jit": null,
+      "nodes": [
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 4,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 37.283
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 4,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 33.61
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 4,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 30.711
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 4,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 14.541
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 4,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 14.287
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "current_snapshot",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.065
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 21,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 14.185
+        },
+        {
+          "Node Type": "Aggregate",
+          "Plan Rows": 158,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 2.161
+        },
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Relation Name": "records",
+          "Plan Rows": 158,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.845
+        },
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Index Name": "flights_parent",
+          "Plan Rows": 158,
+          "Actual Rows": 136,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.333
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.087
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.001
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 2,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.01
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "companies",
+          "Index Name": "companies_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.013
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "markets",
+          "Index Name": "markets_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.004
+        }
+      ]
+    },
+    "sampled_main_api_ms": [
+      177.4,
+      117.25,
+      181.7
+    ],
+    "sampled_main_api_bytes": 94074,
+    "local_diagnostics_not_production_load_guarantees": true
+  },
+  "main_preview": {
+    "readOnlyBusinessData": true,
+    "status": 200,
+    "groupCount": 68,
+    "firstPageGroups": 25,
+    "blocked": true,
+    "unconnected": true,
+    "emptyNativeHistory": true,
+    "requestTimingsMs": [
+      177.4,
+      117.25,
+      181.7
+    ],
+    "apiBytes": 94074,
+    "mobileContained": true,
+    "noBrowserErrors": true,
+    "noProviderCalls": true
+  },
+  "main_retained_business_counts": {
+    "native_mappings": 0,
+    "native_packets": 0,
+    "native_documents": 0,
+    "native_claims": 0,
+    "native_issued_observations": 0,
+    "financial_source": 22084,
+    "source_observations": 7002,
+    "campaign_snapshot": 7,
+    "financial_snapshot": 1,
+    "active_quickbooks_company": 0,
+    "queued_quickbooks_jobs": 0,
+    "billing_codes": 20880
+  },
+  "bounds": {
+    "documents_per_packet": 100,
+    "lines_per_group": 500,
+    "request_bytes_per_packet": 16777216,
+    "provider_response_bytes": 16777216,
+    "check_evidence_bytes": 16777216,
+    "candidate_and_batch_document_page_size": 25,
+    "sample_lines_per_candidate": 3,
+    "preview_groups": 5000,
+    "retained_claims_per_proposal": 100000,
+    "prior_accepted_invoices_per_proposal": 10000,
+    "batch_history_rows": 30,
+    "document_attempt_metadata_rows": 50,
+    "check_freshness_minutes": 10,
+    "uncertain_replays": 1,
+    "first_intent_local_replay_age_minutes": 30,
+    "worker_lease_seconds": 120,
+    "worker_deadline_seconds": 100
+  },
+  "provider_testing": {
+    "real_intuit_company_connected": false,
+    "real_financial_provider_writes": 0,
+    "real_provider_acceptance_claimed": false,
+    "backend_delivery": "Local httptest HTTP fixture in guarded disposable database",
+    "browser_provider_action_errors": "Explicitly mocked; UI test never approves a real provider request",
+    "main_no_fixture_business_writes": true,
+    "real_app_credentials_authorization_and_explicit_review_required": true
+  },
+  "remaining": [
+    "Actual Intuit sandbox and production acceptance with configured app and deliberate user approval",
+    "Verified US/USD only; non-US tax and other currencies are not inferred",
+    "Historical exported proposals require charge-level lineage reconciliation before native reissuance",
+    "Company-wide agency defaults, enhanced GraphQL custom fields and historical credit/correction workflow",
+    "Provider acceptance does not mean email delivery or payment; no mail/payment creation in this workflow",
+    "Full historical accounting delta reconciliation and cutover acceptance"
+  ],
+  "verification_notes": [
+    "One concurrent regression browser launch stalled before issuing requests; it was interrupted and financial verification passed on an isolated rerun.",
+    "Main smoke once raced a development watcher rebuild; it was repeated after readiness and passed.",
+    "Additional non-object JSON transport cases were checked after the final full issuance fixture; behavior for valid fixture requests is unchanged."
+  ]
+}
