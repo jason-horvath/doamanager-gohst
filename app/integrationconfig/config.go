@@ -140,10 +140,15 @@ type Definition struct {
 }
 
 var Definitions = []Definition{
+	{"quickbooks_client_id", "QuickBooks client ID", "QuickBooks", false, "QUICKBOOKS_CLIENT_ID", "From your Intuit developer app. Connection and synchronization are explicitly initiated; credentials are never copied from legacy hosts."},
+	{"quickbooks_client_secret", "QuickBooks client secret", "QuickBooks", true, "QUICKBOOKS_CLIENT_SECRET", "Encrypted at rest. Leave blank to retain. Changing client credentials requires reconnecting the company."},
+	{"quickbooks_environment", "QuickBooks environment", "QuickBooks", false, "QUICKBOOKS_ENVIRONMENT", "production or sandbox. Each environment/company has its own reconciliation namespace."},
+	{"quickbooks_redirect_uri", "QuickBooks OAuth redirect URI", "QuickBooks", false, "QUICKBOOKS_REDIRECT_URI", "Register this exact callback in your Intuit app. Default: application URL plus /integrations/quickbooks/callback."},
 	{"signal_url", "DOA Signal service URL", "DOA Signal", false, "DOA_SIGNAL_URL", "Server-side base URL. The running local service uses http://127.0.0.1:8091; the optional app-owned Compose profile defaults to port 8092."},
 	{"signal_model", "Signal model key", "DOA Signal", false, "DOA_SIGNAL_MODEL_KEY", "Requested model key; the service controls its active trained model. Changing this identifier does not promote a model. Each run records the actual model version and fallback status returned by Signal."},
+	{"gemini_fallback_models", "Gemini fallback models", "Gemini", false, "DOA_GEMINI_FALLBACK_MODELS", "Optional comma-separated model IDs (at most two). Tried only after explicit transient HTTP rejection; transport uncertainty and invalid output never trigger paid repeats."},
 	{"gemini_model", "Gemini model", "Gemini", false, "DOA_GEMINI_MODEL", "Model identifier for native Gemini integrations. Set an explicit supported model when enabling a Gemini workflow."},
-	{"gemini_api_key", "Gemini API key", "Gemini", true, "DOA_GEMINI_API_KEY", "Encrypted at rest. Leave blank to keep the saved key. This does not enable unfinished Gemini planner modes."},
+	{"gemini_api_key", "Gemini API key", "Gemini", true, "DOA_GEMINI_API_KEY", "Encrypted at rest. Leave blank to keep the saved key. Used only by an explicitly requested Gemini or dual-engine planning run."},
 	{"maps_static_key", "Google Maps static-map key", "Google Maps", true, "CAMPAIGN_STATIC_MAP_KEY", "Server-side campaign PDF and export maps. Restrict this key to the required Google APIs and deployment addresses."},
 	{"maps_browser_key", "Google Maps browser key", "Google Maps", true, "GOOGLE_MAPS_BROWSER_KEY", "For future Google browser maps; browser keys must use referrer and API restrictions. Existing interactive maps use OpenStreetMap."},
 	{"maps_streetview_key", "Google Street View key", "Google Maps", true, "IMAGE_STREETVIEW_KEY", "Server-side Street View image previews. Restrict the key to the required API and deployment addresses."},
