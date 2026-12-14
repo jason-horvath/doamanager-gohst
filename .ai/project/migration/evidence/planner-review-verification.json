@@ -1,0 +1,91 @@
+{
+  "verified_at": "2026-12-13T15:21:27.526562+00:00",
+  "scope": "Durable actor-owned planner review settings and same-campaign run comparison. Separate Gemini dual-engine, nearby-board and baseline-coverage comparisons remain pending.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "review_behavior": "planHistory, loadPlan, saveActivePlanState; retained selected IDs per run in the original source",
+    "access": "Read-only source inspection; no provider/bootstrap/source writes."
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 78,
+    "guarded_postgres_race_suite": true,
+    "exact_cost_differences": true,
+    "unknown_impressions_explicit": true,
+    "comparison_pagination_and_search": true,
+    "actor_isolation": true,
+    "cross_campaign_denial": true,
+    "no_op_and_replay": true,
+    "cas_races": true,
+    "concurrent_receipt_retry": true,
+    "atomic_audit_failure_rollback": true,
+    "created_updated_actor_metadata": true,
+    "archived_review_read_only": true,
+    "record_accountability_regression": true
+  },
+  "browser": {
+    "reloadRestoresChecksAndFilters": true,
+    "runSwitchFlushesChecks": true,
+    "lazyComparison": true,
+    "exactFrozenComparison": true,
+    "mobileContained": true,
+    "csrf": true,
+    "crossCampaignDenied": true,
+    "concurrentTabConflictPreservesLocalChanges": true,
+    "explicitReload": true,
+    "lostResponseRetryPreservesLaterEdits": true,
+    "archivedReadOnly": true,
+    "changedChecksInvalidateConfirmation": true,
+    "noMediaApply": true,
+    "noBrowserErrors": true
+  },
+  "performance": {
+    "per_side_candidate_bound": 2000,
+    "comparison_rows_per_page": 40,
+    "database_reads": "One repeatable-read snapshot; compact scalar card columns and indexed run/actor membership; no per-board database queries or raw run payload transfer.",
+    "comparison_chunk_lazy": true,
+    "planner_js_bytes": 21126,
+    "comparison_js_bytes": 5118,
+    "no_provider_call_for_review_or_compare": true,
+    "not_a_production_load_benchmark": true
+  },
+  "main_preview": {
+    "read_only_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "planner_runs": 0,
+    "personal_reviews": 0,
+    "review_receipts": 0,
+    "fixture_writes_only_in_disposable_databases": true
+  },
+  "logs": {
+    "tmp/planner-review-verification.log": {
+      "sha256": "7e9e8b52f5735a973dc139ccfbf1c7cd59258d9a7483ff5f6a3512eb72f93774",
+      "bytes": 8386
+    },
+    "tmp/planner-review-build.log": {
+      "sha256": "8acf4cb0054c851095edd921997f66af85924a55c4acf59cc938b5ea7cdb4a61",
+      "bytes": 3012
+    },
+    "tmp/planner-review-all-go.log": {
+      "sha256": "5b67e56b7c0d76716e50d17b5661df410f28f089c2bf78f5292801207cdcde7f",
+      "bytes": 2094
+    },
+    "tmp/planner-review-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-review-audit.log": {
+      "sha256": "86e3cc39d0b2364bd43fc59c16fa795e5753d08620517ad9c6f6e76f0bf546eb",
+      "bytes": 7260
+    },
+    "tmp/planner-review-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    }
+  }
+}
