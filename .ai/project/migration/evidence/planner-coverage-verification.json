@@ -1,0 +1,139 @@
+{
+  "verified_at": "2026-12-13T17:38:39.617817+00:00",
+  "scope": "Frozen proposal baseline versus primary/Gemini recommendations or personal saved checks; interactive impact/market drill-downs; complete eligible check presets and count-assisted comparable automatic planning. No full Planner/source parity claim.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "pure_set_arithmetic_oracle": true,
+    "database_or_provider_bootstrap_in_source_oracle": false,
+    "intentional_corrections": [
+      "Count distinct positive board IDs; retain duplicate associations and active precedence",
+      "Only status 2 is Unused; other statuses and unlinked entries remain explicit",
+      "Undefined percentages stay nullable",
+      "Missing candidates are not assumed to be missing vendor responses",
+      "Explicit count assistant avoids ambiguous implicit budget/baseline precedence"
+    ]
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 81,
+    "new_schema_migration_required": false,
+    "guarded_postgres_race_workflow": true,
+    "exact_counts_percentages_plan_costs": true,
+    "duplicate_unknown_and_unlinked_entries": true,
+    "full_metrics_stable_across_filters_and_pagination": true,
+    "market_counts_reconcile": true,
+    "primary_gemini_and_private_review_bases": true,
+    "actor_role_and_campaign_boundaries": true,
+    "archived_ready_reads_unavailable_alternative_rejected": true,
+    "baseline_metadata_frozen_on_new_runs": true,
+    "changed_baseline_metadata_rejects_apply": true,
+    "coverage_does_not_mutate_media_reviews_audit_or_provider_calls": true,
+    "compact_safe_projection_without_features_or_raw_association_data": true,
+    "original_coverage_nearby_and_signal_feature_oracles": true,
+    "existing_signal_gemini_nearby_review_settings_regressions": true,
+    "actual_signal_model": "board-ranker-geo-v1",
+    "desktop_mobile_metrics_reviewed": true
+  },
+  "browser": {
+    "lazyCoverage": true,
+    "visualMetricDrilldown": true,
+    "fullDenominatorsPreserved": true,
+    "pagination": true,
+    "eligibilityFilters": true,
+    "presetAcrossPages": true,
+    "manualSelectionWinsRace": true,
+    "incompletePresetRetainsChecks": true,
+    "personalReviewBasis": true,
+    "countAssistPreservesChecks": true,
+    "newAutomaticRunUsesAssistedCount": true,
+    "reviewedAtomicApply": true,
+    "coverageFrozenAfterApply": true,
+    "crossCampaignDenied": true,
+    "mobileContained": true,
+    "noBrowserErrors": true
+  },
+  "performance": {
+    "actual_baseline_batch": {
+      "case": "Actual imported proposal baseline metadata captured in one indexed batch",
+      "source_snapshot": 7,
+      "requested_boards": 1163,
+      "returned_boards": 1163,
+      "execution_ms": 97.027,
+      "planning_ms": 14.668,
+      "indexes": [
+        "companies_pkey",
+        "directory_company_type",
+        "inventory_market_scope",
+        "inventory_pkey"
+      ],
+      "read_only": true,
+      "sample_not_a_production_load_benchmark": true
+    },
+    "detail_page_rows": 40,
+    "source_candidate_bound": 2000,
+    "baseline_entry_bound": 2000,
+    "data_read": "One repeatable-read snapshot; compact baseline association fields and only indexed chosen/baseline card IDs, no per-board database queries.",
+    "coverage_chunk_deferred": true,
+    "production_bundle_bytes": {
+      "planner-comparison.Cj6o_ipy.js": 5258,
+      "planner.CCK1X_Jx.js": 29513,
+      "planner-coverage.CEg3ONOj.js": 10601,
+      "planner-nearby.DUIb8qlh.js": 8272
+    },
+    "no_model_or_photo_fetch_for_coverage_read": true,
+    "not_a_production_load_benchmark": true
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "personal_reviews": 0,
+    "review_receipts": 0,
+    "provider_calls": 0,
+    "read_only_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "fixture_mutations_only_in_guarded_disposable_databases": true
+  },
+  "live_provider_limits": {
+    "paid_google_calls_made": false,
+    "source_repo_modified": false,
+    "count_assist_calls_a_provider": false,
+    "shared_signal_reused_without_training": true
+  },
+  "remaining_gates": [
+    "No-availability and Big-3 diagnostic discovery context",
+    "Theoretical/generated availability and open-quota/budget-filling modes",
+    "Additional legacy filters/context variants",
+    "Native model training/export and model quality management",
+    "Closer archived-run map geography coupling"
+  ],
+  "logs": {
+    "tmp/planner-coverage-workflow.log": {
+      "sha256": "608964b80409eebe237b4257dfcc747937b4b728254971d1ff62dd199a53cab2",
+      "bytes": 9804
+    },
+    "tmp/planner-coverage-all-go.log": {
+      "sha256": "c4284c649d7adfa3fbd1c323ae7295f9bd6cf64ae5cf2dbb7cbf9fe936f37616",
+      "bytes": 2138
+    },
+    "tmp/planner-coverage-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-coverage-build.log": {
+      "sha256": "d4778d563cda7767aebedf9704f41c5038c74a5addd8f2b0dc1b64ed7d42592c",
+      "bytes": 3168
+    },
+    "tmp/planner-coverage-source.log": {
+      "sha256": "20e04f92e967769ab26aa113e91591a8a76218b303f974def3782d565bb2108e",
+      "bytes": 857
+    },
+    "tmp/planner-coverage-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    }
+  }
+}
