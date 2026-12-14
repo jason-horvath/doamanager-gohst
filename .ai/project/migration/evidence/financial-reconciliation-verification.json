@@ -1,0 +1,305 @@
+{
+  "verified_at": "2026-12-14T00:19:24.523712+00:00",
+  "scope": "Explicit sibling-company purchase history; immutable financial archive; reviewed CSV and live read-only QuickBooks reconciliation. No full accounting cutover or real provider activation claim.",
+  "source": {
+    "repository_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "original_worktree_clean": true,
+    "complete_independent_tables": {
+      "association": 572,
+      "billing_data": 0,
+      "quickbooks_export": 618,
+      "agency_billing_code": 20880,
+      "lu_agency_billing_code_type": 14
+    },
+    "projected_observations": 7002,
+    "actual_archived_payment_entities": 0,
+    "financial_snapshot": 1,
+    "campaign_snapshot_unchanged": 7,
+    "real_source_preservation_replay_and_truncation_rollback_tested": true,
+    "multi_parent_children_characterized": 47
+  },
+  "checks": {
+    "fresh_migrations": 85,
+    "pure_exact_decimal_evidence_and_provider_tests": true,
+    "guarded_postgres_race_workflows": true,
+    "source_replay_and_rollback": true,
+    "explicit_parent_choice_no_arbitrary_or_transitive_grouping": true,
+    "duplicate_cycle_orphan_retained_relationship_cases": true,
+    "exact_and_frozen_planner_counts_preserved": true,
+    "canonical_private_original_bytes_and_versions": true,
+    "all_rows_validated_before_draft": true,
+    "explicit_owner_review_confirmation_revision_baseline": true,
+    "idempotent_replay_and_cross_campaign_identity_guards": true,
+    "namespace_kind_currency_totals_separate": true,
+    "unknowns_conflicts_credits_reversals_subcent_precision": true,
+    "dated_balance_and_complete_history_boundaries": true,
+    "audited_reviews_stale_on_evidence_change": true,
+    "exclude_restore_preserves_facts": true,
+    "review_campaign_identity_isolated": true,
+    "browser": {
+      "explicitSiblingChoice": true,
+      "exactModelCountsRetained": true,
+      "lazyFinancialEvidence": true,
+      "datedBalancesAndExactPrecision": true,
+      "dottedUpload": true,
+      "previewBeforeApplication": true,
+      "immutableCanonicalDocument": true,
+      "explicitConfirmation": true,
+      "paymentsAndCreditsReconcile": true,
+      "auditedReview": true,
+      "excludeRestore": true,
+      "restoredReviewStale": true,
+      "unassignedRetained": true,
+      "mobileContained": true,
+      "csrf": true,
+      "noBrowserErrors": true
+    },
+    "financial_browser_cases": 1,
+    "planner_settings_browser_cases": 10,
+    "shared_map_geography_browser_cases": 2,
+    "record_accountability_browser_cases": 1,
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true
+  },
+  "quickbooks": {
+    "live_integration_implemented": true,
+    "verification_transport": "Local HTTP fixtures only; no real Intuit company/credentials connected",
+    "browser_bound_one_use_oauth_wrong_cookie_and_replay_checks": true,
+    "current_account_auth_version_and_company_environment_binding": true,
+    "encrypted_tokens_and_secret_free_dto_audit": true,
+    "expired_access_refresh_tested": true,
+    "serialized_refresh_implementation": "Transaction/advisory connection lock",
+    "financial_provider_requests_are_get_only": true,
+    "idempotent_job_receipt": true,
+    "scoped_private_json_capture_becomes_review_draft": true,
+    "reviewed_identical_scope_replacement_without_double_counting": true,
+    "provider_failure_creates_no_partial_draft": true,
+    "queued_cancellation_makes_no_provider_request": true,
+    "multi_document_and_separate_credit_line_cash_remains_unknown": true,
+    "explicit_audited_legacy_namespace_mapping": true,
+    "disconnect_and_fixture_revocation": true,
+    "actual_company_activation_pending": true,
+    "outbound_accounting_writes_implemented": false
+  },
+  "performance": {
+    "initial_proposal_identity_check_median_ms": 795.079,
+    "final": {
+      "read_only": true,
+      "counts": {
+        "financial_snapshot": 1,
+        "campaign_snapshot": 7,
+        "relationships": 572,
+        "exports": 618,
+        "observations": 7002,
+        "statement_batches": 0,
+        "quickbooks_jobs": 0,
+        "planner_runs": 0,
+        "planner_reviews": 0,
+        "provider_calls": 0,
+        "native_media": 0
+      },
+      "queries": {
+        "proposal_evidence": {
+          "samples_ms": [
+            1.511,
+            1.698,
+            1.341
+          ],
+          "median_ms": 1.511,
+          "indexes": [
+            "financial_observation_campaign",
+            "quickbooks_connection_pkey"
+          ],
+          "sequential_scans": [
+            {
+              "table": "import",
+              "rows": 1,
+              "removed": null
+            },
+            {
+              "table": "statement_batches",
+              "rows": 0,
+              "removed": null
+            },
+            {
+              "table": "import",
+              "rows": 1,
+              "removed": null
+            },
+            {
+              "table": "statement_batches",
+              "rows": 0,
+              "removed": null
+            }
+          ]
+        },
+        "proposal_identity_conflicts": {
+          "samples_ms": [
+            9.34,
+            6.135,
+            5.997
+          ],
+          "median_ms": 6.135,
+          "indexes": [
+            "financial_observation_campaign",
+            "quickbooks_connection_pkey",
+            "statement_batches_pkey"
+          ],
+          "sequential_scans": [
+            {
+              "table": "import",
+              "rows": 1,
+              "removed": null
+            },
+            {
+              "table": "statement_batches",
+              "rows": 0,
+              "removed": null
+            },
+            {
+              "table": "import",
+              "rows": 1,
+              "removed": null
+            },
+            {
+              "table": "observations",
+              "rows": 6953,
+              "removed": 49
+            }
+          ]
+        },
+        "global_evidence": {
+          "samples_ms": [
+            12.068,
+            11.03,
+            10.391
+          ],
+          "median_ms": 11.03,
+          "indexes": [
+            "quickbooks_connection_pkey"
+          ],
+          "sequential_scans": [
+            {
+              "table": "import",
+              "rows": 0,
+              "removed": null
+            },
+            {
+              "table": "observations",
+              "rows": 0,
+              "removed": 0
+            },
+            {
+              "table": "statement_batches",
+              "rows": 0,
+              "removed": null
+            },
+            {
+              "table": "import",
+              "rows": 1,
+              "removed": null
+            },
+            {
+              "table": "observations",
+              "rows": 7002,
+              "removed": 0
+            },
+            {
+              "table": "statement_batches",
+              "rows": 0,
+              "removed": null
+            }
+          ]
+        }
+      },
+      "batch_scalar_reads_no_raw_payload_parsing": true,
+      "local_samples_not_production_latency_guarantees": true
+    },
+    "purchase_original_php_mysql_comparison": {
+      "read_only": true,
+      "source_snapshot": 7,
+      "source_sizes": {
+        "campaign_media": 1383118,
+        "campaigns": 29668,
+        "native_media": 0,
+        "qa_runs": 0,
+        "reviews": 0,
+        "provider_calls": 0
+      },
+      "sample_board_count": 40,
+      "original_php_count_query_vs_imported_source_equal": true,
+      "cohort_distinct_campaign_sum": 13,
+      "batch_query_execution_ms": [
+        49.46,
+        18.561,
+        22.872
+      ],
+      "batch_query_median_ms": 22.872,
+      "indexes": [
+        "campaign_agency",
+        "campaign_client",
+        "campaign_media_parent",
+        "entries_pkey",
+        "media_entry_campaign"
+      ],
+      "sequential_scans": [
+        {
+          "table": "current_snapshot",
+          "rows": 0,
+          "removed": 0
+        }
+      ],
+      "reuses_existing_indexes": true,
+      "new_migrations": 0,
+      "sample_not_a_load_guarantee": true
+    },
+    "fixes": [
+      "Scalar singleton namespace lookup avoids inflated connection join estimates and JIT",
+      "Grouped owned-identity join replaces repeated correlated scans",
+      "Financial lists use typed scalar observations; detail JSON is loaded only on request",
+      "Existing campaign-first batched purchase counts generalize to explicit party groups"
+    ]
+  },
+  "main_preview": {
+    "readOnlyBusinessData": true,
+    "realFinancialSnapshot": 1,
+    "sourceExports": 618,
+    "globalDocuments": 6953,
+    "resolvedProposalLazyEvidence": true,
+    "mobileContained": true,
+    "quickbooksSettingsAvailable": true,
+    "actualProviderConnected": false,
+    "providerCalls": 0,
+    "noBrowserErrors": true
+  },
+  "bounds": {
+    "csv_bytes": 4194304,
+    "csv_rows": 5000,
+    "working_observations": 20000,
+    "document_page_size": 25,
+    "document_detail_observations": 100,
+    "attempt_or_unapplied_display_rows": 50,
+    "statement_metadata_records": 1000,
+    "quickbooks_exact_ids_per_document_type": 100,
+    "quickbooks_records_per_page": 1000,
+    "quickbooks_pages_per_transaction_type": 20,
+    "quickbooks_related_rows": 5000,
+    "quickbooks_capture_bytes": 16777216,
+    "worker_deadline_seconds": 100
+  },
+  "remaining": [
+    "Actual Intuit app credentials, registered redirect and user authorization for real provider acceptance",
+    "Agency billing-code and memo inheritance editors plus outbound invoice/bill/export workflow",
+    "Full historical artifact/accounting reconciliation and delta/cutover acceptance",
+    "Automatic scheduling/webhooks/CDC and supported exact credit allocations beyond supplied evidence"
+  ],
+  "qa_isolation": {
+    "all_mutation_fixtures_disposable": true,
+    "main_contains_only_real_financial_source_import": true,
+    "main_qa_batches_jobs_planner_runs_reviews_provider_calls": 0,
+    "main_service_ready": true,
+    "main_vite_ready": true,
+    "original_source_unchanged": true
+  }
+}
