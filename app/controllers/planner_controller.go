@@ -34,6 +34,15 @@ func (c *PlannerController) RegisterRoutes() http.Handler {
 		m.Handle("POST "+base+"/runs", limit.Middleware(http.HandlerFunc(c.Request)))
 		m.HandleFunc("GET "+base+"/runs/{runID}", c.Job)
 		m.HandleFunc("GET "+base+"/runs/{runID}/baseline", c.Baseline)
+		m.Handle("GET "+base+"/runs/{runID}/map-workbench", limit.Middleware(http.HandlerFunc(c.MapWorkbench)))
+		m.Handle("GET "+base+"/runs/{runID}/discovery/nearby", limit.Middleware(http.HandlerFunc(c.DiscoveryNearby)))
+		m.Handle("GET "+base+"/runs/{runID}/discovery", limit.Middleware(http.HandlerFunc(c.Discovery)))
+		m.Handle("GET "+base+"/runs/{runID}/coverage", limit.Middleware(http.HandlerFunc(c.Coverage)))
+		m.Handle("GET "+base+"/runs/{runID}/nearby", limit.Middleware(http.HandlerFunc(c.Nearby)))
+		m.HandleFunc("GET "+base+"/runs/{runID}/review", c.Review)
+		m.Handle("GET "+base+"/runs/{runID}/engine-comparison", limit.Middleware(http.HandlerFunc(c.EngineComparison)))
+		m.Handle("POST "+base+"/runs/{runID}/review", limit.Middleware(http.HandlerFunc(c.SaveReview)))
+		m.Handle("GET "+base+"/runs/{runID}/compare", limit.Middleware(http.HandlerFunc(c.Compare)))
 		m.Handle("GET "+base+"/runs/{runID}/map", limit.Middleware(http.HandlerFunc(c.Map)))
 		m.Handle("GET "+base+"/runs/{runID}/cards", limit.Middleware(http.HandlerFunc(c.Cards)))
 		for _, action := range []string{"cancel", "archive", "retry", "apply"} {
@@ -124,9 +133,24 @@ func (c *PlannerController) Cards(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	q := planner.CardQuery{State: r.URL.Query().Get("state"), Sort: r.URL.Query().Get("sort"), Query: r.URL.Query().Get("q")}
+	q := planner.CardQuery{Direction: r.URL.Query().Get("direction"), ZIP: r.URL.Query().Get("zip"), History: r.URL.Query().Get("history"), Tier: r.URL.Query().Get("tier"), Variant: r.URL.Query().Get("variant"), State: r.URL.Query().Get("state"), Sort: r.URL.Query().Get("sort"), Query: r.URL.Query().Get("q")}
+	if raw := r.URL.Query().Get("review_revision"); raw != "" {
+		revision, e := strconv.ParseInt(raw, 10, 64)
+		if e != nil {
+			c.failure(w, r, services.ErrInvalidFilter)
+			return
+		}
+		q.ReviewRevision = &revision
+	}
+	if raw := r.URL.Query().Get("include_ids"); raw != "" {
+		if raw != "1" && raw != "0" {
+			c.failure(w, r, services.ErrInvalidFilter)
+			return
+		}
+		q.IncludeIDs = raw == "1"
+	}
 	var e error
-	for key, v := range map[string]*int64{"market_id": &q.MarketID, "vendor_id": &q.VendorID} {
+	for key, v := range map[string]*int64{"focus_id": &q.FocusID, "market_id": &q.MarketID, "vendor_id": &q.VendorID} {
 		if raw := r.URL.Query().Get(key); raw != "" {
 			*v, e = strconv.ParseInt(raw, 10, 64)
 			if e != nil {
@@ -203,7 +227,7 @@ func (c *PlannerController) Map(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	d, e := c.planner.Map(r.Context(), a, pathID(r), plannerID(r))
+	d, e := c.planner.MapVariant(r.Context(), a, pathID(r), plannerID(r), r.URL.Query().Get("variant"))
 	if e != nil {
 		c.failure(w, r, e)
 		return
