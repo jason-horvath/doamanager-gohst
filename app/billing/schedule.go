@@ -24,28 +24,33 @@ type Flight struct {
 	Billable bool   `json:"billable"`
 }
 type Line struct {
-	Kind        string  `json:"kind"`
-	ID          int64   `json:"id"`
-	Revision    int64   `json:"revision"`
-	FlightID    int64   `json:"flight_id"`
-	BoardID     int64   `json:"board_id"`
-	VendorID    int64   `json:"vendor_id"`
-	MarketID    int64   `json:"market_id"`
-	Unit        string  `json:"unit"`
-	Market      string  `json:"market"`
-	Vendor      string  `json:"vendor"`
-	Description string  `json:"description"`
-	Rate        string  `json:"rate"`
-	Spots       string  `json:"spots"`
-	Install     string  `json:"install"`
-	Production  string  `json:"production"`
-	PeriodType  string  `json:"period_type"`
-	Quantity    string  `json:"quantity"`
-	Start       string  `json:"start"`
-	End         string  `json:"end"`
-	Periods     string  `json:"periods"`
-	Selected    bool    `json:"selected"`
-	MediaIDs    []int64 `json:"media_ids"`
+	VendorRate       string  `json:"vendor_rate"`
+	VendorSpots      string  `json:"vendor_spots"`
+	VendorInstall    string  `json:"vendor_install"`
+	VendorProduction string  `json:"vendor_production"`
+	Digital          string  `json:"digital"`
+	Kind             string  `json:"kind"`
+	ID               int64   `json:"id"`
+	Revision         int64   `json:"revision"`
+	FlightID         int64   `json:"flight_id"`
+	BoardID          int64   `json:"board_id"`
+	VendorID         int64   `json:"vendor_id"`
+	MarketID         int64   `json:"market_id"`
+	Unit             string  `json:"unit"`
+	Market           string  `json:"market"`
+	Vendor           string  `json:"vendor"`
+	Description      string  `json:"description"`
+	Rate             string  `json:"rate"`
+	Spots            string  `json:"spots"`
+	Install          string  `json:"install"`
+	Production       string  `json:"production"`
+	PeriodType       string  `json:"period_type"`
+	Quantity         string  `json:"quantity"`
+	Start            string  `json:"start"`
+	End              string  `json:"end"`
+	Periods          string  `json:"periods"`
+	Selected         bool    `json:"selected"`
+	MediaIDs         []int64 `json:"media_ids"`
 }
 type Input struct {
 	CampaignID  int64    `json:"campaign_id"`
