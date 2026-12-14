@@ -9,6 +9,11 @@ import (
 )
 
 type AppRouter struct {
+	issuance         *services.IssuanceService
+	preparation      *services.BillingPreparationService
+	quickbooks       *services.QuickBooksService
+	financial        *services.FinancialService
+	purchases        *services.PurchaseHistoryService
 	integrations     *services.IntegrationSettingsService
 	planner          *services.PlannerService
 	geography        *services.GeographyService
@@ -104,8 +109,66 @@ func (r *AppRouter) WithIntegrationSettings(s *services.IntegrationSettingsServi
 	r.integrations = s
 	return r
 }
+func (r *AppRouter) WithPurchaseHistory(s *services.PurchaseHistoryService) *AppRouter {
+	r.purchases = s
+	return r
+}
+func (r *AppRouter) WithQuickBooks(q *services.QuickBooksService) *AppRouter {
+	r.quickbooks = q
+	return r
+}
+func (r *AppRouter) WithFinancial(f *services.FinancialService) *AppRouter { r.financial = f; return r }
+func (r *AppRouter) WithBillingPreparation(s *services.BillingPreparationService) *AppRouter {
+	r.preparation = s
+	return r
+}
+func (r *AppRouter) WithIssuance(s *services.IssuanceService) *AppRouter { r.issuance = s; return r }
 func (r *AppRouter) SetupRoutes() http.Handler {
 	mux := http.NewServeMux()
+	if r.issuance != nil {
+		h := controllers.NewIssuanceController(r.accounts, r.issuance).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			base := prefix + "/campaigns/{id}/issuance"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
+	if r.preparation != nil {
+		h := controllers.NewBillingPreparationController(r.accounts, r.preparation).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			base := prefix + "/campaigns/{id}/billing-preparation"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
+	if r.quickbooks != nil {
+		h := controllers.NewQuickBooksController(r.accounts, r.quickbooks).RegisterRoutes()
+		mux.Handle("/integrations/quickbooks/callback", h)
+		for _, p := range []string{"", "/api/v1"} {
+			mux.Handle(p+"/admin/quickbooks", h)
+			mux.Handle(p+"/admin/quickbooks/", h)
+			mux.Handle(p+"/campaigns/{id}/reconciliation/quickbooks", h)
+			mux.Handle(p+"/campaigns/{id}/reconciliation/quickbooks/", h)
+		}
+	}
+	if r.financial != nil {
+		h := controllers.NewFinancialController(r.accounts, r.financial).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			base := prefix + "/campaigns/{id}/reconciliation"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+			mux.Handle(prefix+"/finance/reconciliation", h)
+			mux.Handle(prefix+"/finance/reconciliation/", h)
+		}
+	}
+	if r.purchases != nil {
+		h := controllers.NewPurchaseHistoryController(r.accounts, r.purchases).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			base := prefix + "/campaigns/{id}/purchase-history"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
 	if r.integrations != nil {
 		h := controllers.NewIntegrationSettingsController(r.accounts, r.integrations).RegisterRoutes()
 		mux.Handle("/admin/integrations", h)
