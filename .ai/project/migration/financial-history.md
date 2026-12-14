@@ -31,3 +31,14 @@ Define each metric's grain, company scope, campaign version, business statuses, 
 3. Compare financial totals and representative historical reports/documents by campaign, company, accounting period and export batch, with explicit discrepancy explanations. The local empty/new pricing-detail table is an open source-characterization issue, not permission to fabricate historical totals.
 4. Exercise new service queries, APIs, UI drill-through, exports and provider adapters using the same real source fixtures. Preserve immutable issued files where exact regeneration is impossible.
 5. Complete full import/delta/rollback rehearsals and obtain business acceptance of history and analytics before retiring PHP. A raw archive alone does not complete usable purchase/financial-history parity.
+
+## Sibling scope and invoice/payment evidence increment — 2026-12-13
+
+[Financial reconciliation](financial-reconciliation.md) now delivers explicit one-hop sibling history, immutable preservation of all current association/billing-data/agency-code/QuickBooks-export rows, proposal/global invoice and bill evidence, exact dated reconciliation, reviewed canonical CSV uploads, reversible exclusion and actor-attributed review. [Live QuickBooks](quickbooks-live.md) adds OAuth, encrypted refreshable tokens and scoped read-only captures using the same review workflow. Actual source contains 618 archived exports and no payment ledger; missing payment evidence remains unknown. Core campaign snapshot and frozen Planner counts are preserved.
+
+This increment does not establish complete accounting migration or authorize provider financial writes. Agency memo-template/code editing and outbound export, full original historical artifacts, provider-side credits/adjustments and reporting/delta/cutover acceptance remain separate. Live provider acceptance requires the real Intuit credentials/company authorization; automated QA uses fixtures. See [verification](evidence/financial-reconciliation-verification.json) for tested bounds and provenance.
+
+
+## Billing-code and memo preparation increment — 2026-12-13
+
+[Proposal billing preparation](billing-preparation.md) now makes the retained agency billing codes usable: explicit inherited/custom memo configuration, required columns, source/override conflicts, exact dated charge components, identifier choices, all-page copy, audited atomic changes, original evidence and checked CSV. It uses the existing billing policy and retains human business context after flight edits. Outbound invoice/bill issuance and provider delivery/recovery, company-wide agency defaults editing and broader accounting/artifact/cutover acceptance remain open. [Verification](evidence/billing-preparation-verification.json) distinguishes fixture checks, original helper comparisons and read-only main inspection.
