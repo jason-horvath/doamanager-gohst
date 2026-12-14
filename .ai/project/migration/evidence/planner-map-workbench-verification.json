@@ -1,0 +1,160 @@
+{
+  "verified_at": "2026-12-13T20:53:14.619657+00:00",
+  "scope": "Planner map workbench: complete filtered frozen maps, membership layers, exact card focus, persistent preferences, viewport personal selection and compact projections; no full application/cutover parity claim.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "trace": [
+      "candidateLayer",
+      "markerVisible",
+      "mapFilters",
+      "showHistoryOnly",
+      "map/card focus controls"
+    ],
+    "original_pure_helper_characterizations": 5,
+    "database_or_provider_bootstrap_in_oracles": false
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 82,
+    "new_schema_migration": false,
+    "guarded_postgres_race_workflow": true,
+    "planner_browser_cases": 9,
+    "shared_map_geography_browser_cases": 2,
+    "closed_compact_projection_and_private_payload_exclusion": true,
+    "max_candidates_and_baseline_entries_each": 2000,
+    "max_combined_unique_boards": 4000,
+    "complete_matching_ids_beyond_page": true,
+    "ids_reconcile_with_count_snapshot": true,
+    "exact_duplicate_unit_label_focus": true,
+    "primary_variant_and_unavailable_alternative_validation": true,
+    "actor_campaign_vendor_role_boundaries": true,
+    "frozen_baseline_context_and_duplicate_status_precedence": true,
+    "missing_coordinates_reported": true,
+    "legacy_retained_baseline_metadata_explicitly_unfrozen": true,
+    "archived_map_reads_and_review_write_denial": true,
+    "map_preferences_saved_with_existing_review_revision_audit": true,
+    "map_and_matching_reads_write_no_reviews_media_audit_or_provider_records": true,
+    "viewport_selection_excludes_context_and_blocked_rows": true,
+    "failed_filtered_projection_preserves_checks": true,
+    "dateline_and_coincident_coordinate_display": true,
+    "independent_anchor_icons_and_proximity_rings": true,
+    "point_updates_preserve_boundary_layers_and_viewport": true,
+    "initial_filtered_result_fit": true,
+    "lazy_map_code_popup_bodies_and_hover_labels": true,
+    "mobile_and_desktop_ui_reviewed": true,
+    "existing_signal_gemini_discovery_nearby_review_coverage_apply_settings_regressions": true,
+    "parallel_verifiers_use_separate_browser_artifact_directories": true
+  },
+  "browser": {
+    "lazyMapChunk": true,
+    "hoverLabelsAvoidClutter": true,
+    "frozenContextAndMissingCoordinates": true,
+    "datelineViewport": true,
+    "eligibleViewportSelection": true,
+    "contextNeverChecked": true,
+    "liveMembershipLayers": true,
+    "boundariesAndViewportPreserved": true,
+    "independentRingsWithoutAnchorPins": true,
+    "noProjectionRefetchForLayers": true,
+    "exactDuplicateLabelFocus": true,
+    "completeFilteredMapBeyondPage": true,
+    "preferencesReload": true,
+    "filteredInitialFit": true,
+    "failedProjectionRetainsChecks": true,
+    "sourceAndScopeLabels": true,
+    "mobileContained": true,
+    "noMediaQuoteOrProviderWrites": true,
+    "noBrowserErrors": true
+  },
+  "performance": {
+    "fixture_cards": 2000,
+    "feature_values_per_card": 50,
+    "compact_map_service_ms": 104.560292,
+    "compact_projection_json_bytes": 674752,
+    "full_scored_card_array_json_bytes": 4375591,
+    "projected_json_reduction_percent": 84.58,
+    "size_comparison_is_not_legacy_map_http_response_size": true,
+    "local_service_sample_not_production_load_guarantee": true,
+    "read_strategy": "Authorized repeatable-read run metadata, compact captured context and narrow scalar card rows; no full card or input payload transfer. Retained baseline lookup only for boards outside candidate set.",
+    "per_board_inventory_history_or_provider_queries": false,
+    "map_projection_refetch_for_pan_or_layer_changes": false,
+    "optional_geography_context_retains_independent_viewport_queries": true,
+    "matching_id_projection_only_while_map_active": true,
+    "full_card_page_rows": 40,
+    "visible_key_page_rows": 20,
+    "lazy_popup_group_entry_limit": 25,
+    "map_request_deadline_seconds": 15,
+    "new_map_chunk_lazy": true,
+    "production_bundle_bytes": {
+      "planner-comparison.Cj6o_ipy.js": 5258,
+      "planner-discovery.CdUDcTLo.js": 13598,
+      "planner-map.CFQEahRC.js": 10404,
+      "planner-coverage.CEg3ONOj.js": 10601,
+      "planner-nearby.BOfE5Zwv.js": 8326,
+      "planner.snNzGBvM.js": 35594
+    }
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "provider_calls": 0,
+    "review_receipts": 0,
+    "source_snapshot": 7,
+    "personal_reviews": 0,
+    "read_only_business_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "mutating_fixtures_only_in_guarded_disposable_databases": true
+  },
+  "provider_limits": {
+    "paid_google_calls": false,
+    "actual_signal_model": "board-ranker-geo-v1",
+    "shared_signal_reused_without_training_or_promotion": true,
+    "gemini_uses_local_http_fixture": true,
+    "map_inspection_invokes_ai": false,
+    "source_repository_modified": false
+  },
+  "remaining_gates": [
+    "Theoretical/generated availability and open-quota/budget-filling workflows",
+    "Native model training/export and model quality management",
+    "Closer archived-run boundary coupling",
+    "Separately labelled unified current reference/discovery overlay"
+  ],
+  "logs": {
+    "tmp/planner-map-workbench-workflow.log": {
+      "sha256": "540d41728f7b7e6c6b6869ef2fde204a5f8da40d83d15daa6e1ad4b8cb3cc6fd",
+      "bytes": 11549
+    },
+    "tmp/planner-map-workbench-shared-map.log": {
+      "sha256": "043d9b329506467a54a957173213e2fc6afeaf5ca8da5363878d247aea0791c1",
+      "bytes": 7718
+    },
+    "tmp/planner-map-workbench-all-go.log": {
+      "sha256": "9fdb61d7c6a6e2165f69c842bf0e7c0d92c5fe7e6954df98ea3195ea86e4af23",
+      "bytes": 2140
+    },
+    "tmp/planner-map-workbench-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-map-workbench-source.log": {
+      "sha256": "726b0227d7f903d1742622087a7d0af62bd2d0c6c1506f1c7f3ec07fcfeb0782",
+      "bytes": 1448
+    },
+    "tmp/planner-map-workbench-build.log": {
+      "sha256": "ca0a2c2ec2f1bd83152f196996d66726c03e332e52b5896e5197f8b52b4d7605",
+      "bytes": 3324
+    },
+    "tmp/planner-map-workbench-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    },
+    "tmp/planner-map-workbench-dev-status.log": {
+      "sha256": "67bf96110111a647b401452b32c9262e75229e6a97031303f0eabda69e25266f",
+      "bytes": 168
+    }
+  }
+}
