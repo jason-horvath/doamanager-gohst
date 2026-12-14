@@ -1,0 +1,159 @@
+{
+  "verified_at": "2026-12-13T17:00:34.438638+00:00",
+  "scope": "Nearby Impression Check from completed planner cards, frozen baseline entries and planning-map popups; current active reference inventory, source-specific generic audience, private photos and optional separate map. Full Planner/source parity is not claimed.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "planner_sha256": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+    "helpers": [
+      "aiPlannerSummaryImpressionSummary",
+      "aiPlannerSummaryNearbyBillboards",
+      "renderNearbyCompare",
+      "fetchNearbyCompare"
+    ],
+    "pure_helper_oracle": true,
+    "source_database_or_provider_bootstrap": false,
+    "intentional_improvements": [
+      "Geodesic indexed radius replaces approximate lat/lon box, including dateline/polar correctness",
+      "Preserve valid fractional audience rather than flooring",
+      "Explicit source/unknown/frozen-current distinctions and per-source sample medians",
+      "Exact total and truncation, stable distance/ID tie break, bounded detail batch",
+      "Current visible vendor policy; reference IDs never gain planning membership"
+    ]
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 81,
+    "guarded_postgres_race_workflow": true,
+    "source_audience_precedence": true,
+    "fractional_unknown_nan_infinite_overflow_handling": true,
+    "exact_count_stable_order_and_limits": true,
+    "cross_vendor_other_market_no_quote_references": true,
+    "inactive_deleted_invalid_and_deleted_vendor_exclusion": true,
+    "inactive_starting_board_labelled": true,
+    "antimeridian_and_polar_radius": true,
+    "imported_facing_read_lookup_fallbacks": true,
+    "run_campaign_and_role_authorization": true,
+    "unfinished_run_rejected_archived_ready_allowed": true,
+    "private_raw_source_fields_not_returned": true,
+    "frozen_demographic_not_substituted_for_generic_current": true,
+    "content_fingerprint_excludes_observation_clock": true,
+    "no_media_availability_review_audit_or_provider_writes_during_inspection": true,
+    "existing_signal_gemini_review_settings_workflow": true,
+    "shared_campaign_map_and_geography_regression": true,
+    "actual_local_signal_model": "board-ranker-geo-v1",
+    "desktop_mobile_screenshots_reviewed": true
+  },
+  "browser": {
+    "lazyComparisonChunk": true,
+    "mapOnlyOnRequest": true,
+    "lazyPrivatePhotos": true,
+    "sourceLabelsAndSeparateMedians": true,
+    "exactTotalAndTruncation": true,
+    "scopeAndBounds": true,
+    "referenceOnlyMap": true,
+    "photoViewer": true,
+    "mobileContained": true,
+    "escapeAndFocusReturn": true,
+    "checksPreserved": true,
+    "noMutationRequests": true,
+    "closeCancelsRequest": true,
+    "frozenAndCurrentDistinct": true,
+    "mapPopupEntry": true,
+    "emptyResultsKeepOrigin": true,
+    "antimeridianComparison": true,
+    "noBrowserErrors": true
+  },
+  "performance": {
+    "actual_imported_data_query_sample": {
+      "case": "Actual imported current active inventory, one-mile radius, exact total and 50-row bounded details",
+      "source_snapshot": 7,
+      "execution_ms": 13.907,
+      "planning_ms": 25.491,
+      "returned_rows": 1,
+      "indexes": [
+        "companies_pkey",
+        "inventory_markets_pkey",
+        "inventory_pkey",
+        "planner_inventory_nearby",
+        "records_pkey"
+      ],
+      "spatial_index_used": true,
+      "jit": false,
+      "read_only": true,
+      "sample_not_global_latency_guarantee": true
+    },
+    "maximum_references": 50,
+    "maximum_radius_miles": 25,
+    "lazy_nearby_module": true,
+    "leaflet_only_when_requested": true,
+    "private_images_observed_in_bounded_scroll_pane": true,
+    "no_per_board_database_queries": true,
+    "no_provider_calls_for_nearby_inspection": true,
+    "production_planner_bundles_bytes": {
+      "planner-comparison.Cj6o_ipy.js": 5258,
+      "planner-nearby.DUIb8qlh.js": 8272,
+      "planner.bS_N-5Uk.js": 28408
+    },
+    "not_a_production_load_benchmark": true
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "personal_reviews": 0,
+    "review_receipts": 0,
+    "provider_calls": 0,
+    "read_only_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "fixture_writes_only_in_guarded_disposable_databases": true
+  },
+  "live_provider_limits": {
+    "paid_google_calls": false,
+    "shared_signal_reused": true,
+    "no_source_repository_writes": true
+  },
+  "remaining_gates": [
+    "Baseline coverage comparison",
+    "No-availability and Big-3 discovery context",
+    "Theoretical/generated availability",
+    "Additional legacy review filters/sorts",
+    "Native training/export/model quality workflow",
+    "Closer archived-run geography UI coupling"
+  ],
+  "logs": {
+    "tmp/planner-nearby-workflow.log": {
+      "sha256": "494d58d67ee937b051f74e136f976ecfaf756426977d88ec62abc7fd34417629",
+      "bytes": 9409
+    },
+    "tmp/planner-nearby-map-regression.log": {
+      "sha256": "f9b510113141e6234a1a1efafb742a7091dd2a281afc1ae3417140295be5f973",
+      "bytes": 7635
+    },
+    "tmp/planner-nearby-all-go.log": {
+      "sha256": "4228175e9287ce67734ef07eb9a3a3d777cf8478d0c28d1602df2566c63ae9e0",
+      "bytes": 2138
+    },
+    "tmp/planner-nearby-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-nearby-build.log": {
+      "sha256": "f49d13e9bcad7c623b2aa821986771bdc4ea7b37250d786d7d708ba368752839",
+      "bytes": 3090
+    },
+    "tmp/planner-nearby-source.log": {
+      "sha256": "aecd5321db5bef436fe02ff46520fc89bf3f2ea001a1c9ff1aa80f3786843c1f",
+      "bytes": 559
+    },
+    "tmp/planner-nearby-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    },
+    "tmp/planner-nearby-main-migration.log": {
+      "sha256": "6d0aff09f8e01e65b2cd1dfba2a4fc41c08e48e51900386e90ab3c74199e118c",
+      "bytes": 294
+    }
+  }
+}
