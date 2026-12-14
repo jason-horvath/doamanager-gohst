@@ -12,7 +12,8 @@ Current catalog:
 | --- | --- | --- |
 | Signal URL | `DOA_SIGNAL_URL` | Planner and native Signal image tools (feature-specific `IMAGE_SIGNAL_URL` remains explicit) |
 | Signal model key | `DOA_SIGNAL_MODEL_KEY` | Requested ranker model key; the Python service controls actual active weights |
-| Gemini model/key | `DOA_GEMINI_MODEL`, `DOA_GEMINI_API_KEY` | Native Gemini image workflows; explicit `IMAGE_GEMINI_*` feature overrides remain in force |
+| Gemini model/key | `DOA_GEMINI_MODEL`, `DOA_GEMINI_API_KEY` | Native planner reranking/dual-engine comparison and image workflows; explicit `IMAGE_GEMINI_*` image overrides remain in force |
+| Gemini fallback models | `DOA_GEMINI_FALLBACK_MODELS` | Up to two ordered planner fallback model IDs, only after explicit transient HTTP failure |
 | Static maps key | `CAMPAIGN_STATIC_MAP_KEY` | Existing campaign PDF and export map adapter |
 | Browser maps key | `GOOGLE_MAPS_BROWSER_KEY` | Stored for a future Google browser-map adapter; current interactive maps use OSM |
 | Places key | `GOOGLE_MAPS_PLACES_KEY` | Stored for native Places integration; saving does not initiate a request |
@@ -37,3 +38,8 @@ Multi-tenancy is intentionally not implemented by this screen. If added, a trust
 ## Verification
 
 Vault round-trip/tamper/wrong-key/non-reused-nonce/private-file tests; disposable PostgreSQL revision/no-op/replay/blank/clear/override tests; audit and API plaintext-leak checks; staff/vendor authorization; browser CSRF/stale-save/masked-field/clear flows and identical settings across different request host headers. `scripts/verify_planner.py` exercises the settings and Signal workflow in isolated databases. Shared record-accountability verification classifies both new relations. Gemini/Google live provider delivery is not claimed by configuration tests.
+
+
+## Planner Gemini adapter — December 13, 2026
+
+Saved Gemini key/model now enable the Planner's Gemini-only and Signal+Gemini modes. Saving settings itself makes no paid call. The planner worker resolves the current server-side configuration at execution and records the actual used model/version and allowed fallback attempts. Model IDs are validated; keys remain masked and encrypted. `DOA_GEMINI_BASE_URL` is a trusted deployment-only endpoint override for controlled environments/tests, never a host-derived setting or browser input. Production defaults to Google's generate-content endpoint. Gemini wire fixtures and failure handling are verified; no paid Google request was made. See [detailed engine/allocation behavior](proposal-planner.md#gemini-reranking-dual-engine-comparison-and-advanced-allocations--december-13-2026).
