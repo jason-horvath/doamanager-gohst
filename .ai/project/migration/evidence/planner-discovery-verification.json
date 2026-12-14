@@ -1,0 +1,484 @@
+{
+  "verified_at": "2026-12-13T18:37:41.433381+00:00",
+  "scope": "Completed/archived Planner current availability diagnostics and reference discovery with scoped nearby/page maps and explicit fresh-plan transitions; no full Planner or application parity claim.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "worktree_clean": true,
+    "sha256": {
+      "summaryProposal_aiPlanner.php": "2d810cd6202edf73a8cbf7a6d715670097fcba1b90c23d8e6c943ccbcb9ddaa2",
+      "core/AI/Agent/CampaignPlannerAgent.php": "99b4ace6b8fb9f7ba81883aa13c7643920473ba88d67f4ce3723a6ddbcc933dc",
+      "api/ai_planner.php": "b700a26bae9e3bd138ce7cc46b713199cd30ed933be11ca036a4ee14f1867e38",
+      "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba"
+    },
+    "original_reference_oracle": true,
+    "core_company_ids_and_aliases": 14,
+    "regional_brand_prefixes": 3,
+    "source_bootstrap_database_or_provider_calls": false
+  },
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_and_vite": true,
+    "fresh_migrations": 82,
+    "postgres_race_workflow": true,
+    "production_browser_cases": 7,
+    "shared_map_regression_browser_cases": 2,
+    "all_nine_primary_response_categories": true,
+    "whole_rfp_decline_preserves_board_response_facts": true,
+    "source_native_and_latest_quote_precedence": true,
+    "hidden_generated_reference_and_vendor_decline_excluded_before_capture_cap": true,
+    "quote_policy_version": 2,
+    "old_queued_and_retried_capture_requires_fresh_input": true,
+    "frozen_quote_terms_and_current_change_apply_guard": true,
+    "current_and_frozen_provenance_distinct": true,
+    "exact_full_scope_counts_and_facets": true,
+    "reference_axis_independent_of_status": true,
+    "missing_coordinate_direct_response_and_baseline_context": true,
+    "active_vendor_inventory_scope_and_exclusions": true,
+    "stable_filtered_pages_and_content_conflicts": true,
+    "anchor_overlap_and_dateline_deduplication": true,
+    "early_20000_board_guard": true,
+    "role_actor_campaign_archive_scope": true,
+    "reference_scoped_nearby_without_inventing_run_membership": true,
+    "read_only_media_quote_review_provider_and_audit_assertions": true,
+    "native_flag_values_equivalent_to_original_1000_line_expression": true,
+    "duplicate_native_flag_identity_rejected": true,
+    "original_coverage_audience_signal_feature_helpers": true,
+    "actual_local_signal_model": "board-ranker-geo-v1",
+    "desktop_mobile_metrics_visually_reviewed": true
+  },
+  "browser": {
+    "lazyDiscovery": true,
+    "allStatusCategories": true,
+    "referenceAndStatusAxes": true,
+    "fullScopeCountsStable": true,
+    "lazyPrivatePhotos": true,
+    "noReferenceCheckboxes": true,
+    "scopedReferenceNearby": true,
+    "sourceLabelledPageMap": true,
+    "photoViewer": true,
+    "consistentPagination": true,
+    "changedProjectionRequiresRefresh": true,
+    "capturedCardReview": true,
+    "checksPreserved": true,
+    "freshPlanningInputs": true,
+    "outsideMarketRequiresExplicitCampaignEdit": true,
+    "crossCampaignAndBounds": true,
+    "mobileContained": true,
+    "noMediaOrQuoteWrites": true,
+    "noBrowserErrors": true
+  },
+  "performance": {
+    "imported_query_samples": {
+      "source_snapshot": 7,
+      "captured_baseline_ids": 1163,
+      "queries": [
+        {
+          "case": "small_anchor",
+          "radius_miles": 1,
+          "market_scope": false,
+          "stages": [
+            {
+              "stage": "scope_ids",
+              "rows": 1154,
+              "execution_ms": 31.108,
+              "execution_samples_ms": [
+                29.34,
+                32.086,
+                31.108
+              ],
+              "planning_ms": 16.954,
+              "indexes": [
+                "companies_pkey",
+                "inventory_pkey",
+                "planner_inventory_nearby",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": true,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                }
+              ]
+            },
+            {
+              "stage": "narrow_projection",
+              "rows": 1154,
+              "execution_ms": 65.78,
+              "execution_samples_ms": [
+                58.571,
+                65.78,
+                67.026
+              ],
+              "planning_ms": 14.26,
+              "indexes": [
+                "campaign_excluded_parent",
+                "companies_pkey",
+                "inventory_market_scope",
+                "inventory_pkey",
+                "media_exclusion_campaign",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "rfp_inventory_rules_pkey",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": false,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                },
+                {
+                  "relation": "records",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "exclusions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 0,
+                  "removed": 0
+                }
+              ]
+            }
+          ],
+          "combined_execution_ms": 96.888
+        },
+        {
+          "case": "wide_anchor",
+          "radius_miles": 75,
+          "market_scope": false,
+          "stages": [
+            {
+              "stage": "scope_ids",
+              "rows": 2743,
+              "execution_ms": 102.876,
+              "execution_samples_ms": [
+                102.876,
+                99.871,
+                103.466
+              ],
+              "planning_ms": 19.185,
+              "indexes": [
+                "companies_pkey",
+                "inventory_pkey",
+                "planner_inventory_nearby",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": true,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                }
+              ]
+            },
+            {
+              "stage": "narrow_projection",
+              "rows": 2743,
+              "execution_ms": 81.675,
+              "execution_samples_ms": [
+                83.852,
+                78.19,
+                81.675
+              ],
+              "planning_ms": 16.693,
+              "indexes": [
+                "campaign_excluded_parent",
+                "companies_pkey",
+                "inventory_market_scope",
+                "inventory_pkey",
+                "media_exclusion_campaign",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": false,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                },
+                {
+                  "relation": "rfp_inventory_rules",
+                  "rows": 72049,
+                  "removed": 72049
+                },
+                {
+                  "relation": "records",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "exclusions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 0,
+                  "removed": 0
+                }
+              ]
+            }
+          ],
+          "combined_execution_ms": 184.551
+        },
+        {
+          "case": "wide_requested_market",
+          "radius_miles": 75,
+          "market_scope": true,
+          "stages": [
+            {
+              "stage": "scope_ids",
+              "rows": 696,
+              "execution_ms": 80.508,
+              "execution_samples_ms": [
+                80.508,
+                81.783,
+                79.698
+              ],
+              "planning_ms": 21.12,
+              "indexes": [
+                "companies_pkey",
+                "inventory_market_scope",
+                "inventory_pkey",
+                "planner_inventory_nearby",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": true,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                }
+              ]
+            },
+            {
+              "stage": "narrow_projection",
+              "rows": 696,
+              "execution_ms": 33.493,
+              "execution_samples_ms": [
+                33.493,
+                37.925,
+                33.356
+              ],
+              "planning_ms": 19.17,
+              "indexes": [
+                "campaign_excluded_parent",
+                "companies_pkey",
+                "inventory_market_scope",
+                "inventory_pkey",
+                "media_exclusion_campaign",
+                "records_pkey",
+                "requests_campaign_id_company_id_key",
+                "requests_pkey",
+                "rfp_availability_current",
+                "rfp_inventory_rules_pkey",
+                "submission_lines_pkey",
+                "submissions_pkey"
+              ],
+              "spatial_index_used": false,
+              "sequential_scans": [
+                {
+                  "relation": "submissions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 1,
+                  "removed": null
+                },
+                {
+                  "relation": "records",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "exclusions",
+                  "rows": 0,
+                  "removed": null
+                },
+                {
+                  "relation": "current_snapshot",
+                  "rows": 0,
+                  "removed": 0
+                }
+              ]
+            }
+          ],
+          "combined_execution_ms": 114.001
+        }
+      ],
+      "read_only": true,
+      "execution_ms_is_three_trial_stage_median": true,
+      "sample_not_a_production_load_benchmark": true
+    },
+    "synthetic_native_flag_expression": {
+      "case": "Synthetic 1000-line immutable submission; equivalent forced-production flags",
+      "results": {
+        "prior_per_line_scan": {
+          "matching_true_flags": 500,
+          "execution_ms": [
+            141.886,
+            140.824,
+            140.381
+          ],
+          "median_execution_ms": 140.824
+        },
+        "per_submission_projection": {
+          "matching_true_flags": 500,
+          "execution_ms": [
+            4.5,
+            4.567,
+            5.107
+          ],
+          "median_execution_ms": 4.567
+        }
+      },
+      "median_ratio": 30.84,
+      "read_only": true,
+      "not_an_end_to_end_quote_or_production_load_benchmark": true
+    },
+    "scope_guard_service_elapsed_ms": 250.961083,
+    "scope_guard_separate_explain_execution_ms": 109.948,
+    "scope_guard_sample_is_not_a_load_guarantee": true,
+    "detail_page_rows": 40,
+    "distinct_scope_bound": 20000,
+    "automatic_all_anchor_bound": 75,
+    "maximum_radius_miles": 150,
+    "spatial_index": "planner_inventory_nearby",
+    "spatial_ids_not_rejoined_to_all_inventory": true,
+    "bounded_ids_before_metadata_distance_hash_and_photos": true,
+    "page_details": "One batched forty-ID source/nearby detail lookup; no per-row database or provider calls.",
+    "consistency": "Repeatable read and complete-scope content fingerprints; cancellation and 25-second repository deadline.",
+    "lazy_discovery_photos_and_page_map": true,
+    "production_bundle_bytes": {
+      "planner-comparison.Cj6o_ipy.js": 5258,
+      "planner-nearby.BiuGm7W8.js": 8326,
+      "planner-coverage.CEg3ONOj.js": 10601,
+      "planner.qmbSzitU.js": 31140,
+      "planner-discovery.BUTWdjei.js": 13598
+    },
+    "reproduction": "python3 scripts/measure_planner_discovery.py --campaign-id <imported-campaign-id>"
+  },
+  "main_preview": {
+    "planner_runs": 0,
+    "provider_calls": 0,
+    "review_receipts": 0,
+    "source_snapshot": 7,
+    "personal_reviews": 0,
+    "read_only_business_page_smoke": true,
+    "go_ready": true,
+    "vite_ready": true,
+    "fixture_mutations_only_in_guarded_disposable_databases": true
+  },
+  "provider_limits": {
+    "paid_google_calls_made": false,
+    "gemini_http_fixture": true,
+    "shared_signal_reused_without_training_or_promotion": true,
+    "discovery_calls_ai_provider": false,
+    "source_repo_modified": false
+  },
+  "remaining_gates": [
+    "Theoretical/generated availability creation and open-quota/budget-filling modes",
+    "Additional original card/filter/sort variants",
+    "Native training/export and model quality management",
+    "Closer archived-run map boundary coupling"
+  ],
+  "logs": {
+    "tmp/planner-discovery-workflow.log": {
+      "sha256": "c9392a5ea180a110d7e62b6f150626d2617d40e0fe6ec7cdfcc953d5db8b41dc",
+      "bytes": 10468
+    },
+    "tmp/planner-discovery-all-go.log": {
+      "sha256": "eca3c20a3e5fb61dfb881e2d7c9ed177de815b4fd850441b419549665fbacc91",
+      "bytes": 2138
+    },
+    "tmp/planner-discovery-vet.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "tmp/planner-discovery-build.log": {
+      "sha256": "870f8d7c274992503793519be8acd9bc191cf89d3f1d12fed3034db37e9240be",
+      "bytes": 3246
+    },
+    "tmp/planner-discovery-source.log": {
+      "sha256": "68f1937bcb63424ad5e1d84555d388adae55704a019d2e04cf60e59dea9f4fcb",
+      "bytes": 1091
+    },
+    "tmp/planner-discovery-main-smoke.log": {
+      "sha256": "0e2777849a26da97c3aab1783722d19d95dc56aecfda170d7b8b933c3f479eb4",
+      "bytes": 103
+    },
+    "tmp/planner-discovery-map-regression.log": {
+      "sha256": "42af6c9e11d0c5f6513093b58c2c45f2b10812ee0dc171b2a250eac167891a52",
+      "bytes": 7635
+    },
+    "tmp/planner-discovery-performance.log": {
+      "sha256": "0a4393044ddc92f9e2554a6d827a3cbc4fcffcf07df9dc00247a2cc4bffe14a8",
+      "bytes": 9277
+    },
+    "tmp/planner-discovery-main-migration.log": {
+      "sha256": "45182f274dcc17ae1afb07cc1db78a28e22a7084d7d7721ba100796009c473f3",
+      "bytes": 295
+    }
+  }
+}
