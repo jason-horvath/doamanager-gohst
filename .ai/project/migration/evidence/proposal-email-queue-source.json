@@ -1,0 +1,31 @@
+{
+  "verified_at": "2026-12-15T15:31:33.007398+00:00",
+  "repository": "/Users/jasonhorvath/LocalDev/DOA/doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "summary_mailQueue.php": "f504aeee08463d41d32320a987fd76934008e21306ad3988c9301f61c711981e",
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9",
+    "includes/class/class.mass_email_queue.php": "15eb2968e863c6b521a16b0318bcf1a9805ec47b23a6229aece9ef03841352d2",
+    "core/Email/ProposalMessageService.php": "a7ec10a11c5371e415f303150295067f3a10de9292c5baceb59252e78d19e7ca",
+    "migrations/2026_09_08_160000_add_email_queue_worker_index.sql": "00a663ea848eba2c1c73a9b872c4e40b2ecfc70f0b16f556a18abeb8930d7c30"
+  },
+  "trace": [
+    "summary_proposal.php Email Queue tab -> summary_mailQueue.php messageType=proposal/messageId -> EmailQueue::getMessages proposalId filter -> message preview / source sent/open/history / delete / requeue",
+    "Original joins contact company OR explicit queue company, permitting duplicate metadata rows; source sorting interpolates orderBy/direction",
+    "Original requeue resets datetimeSent; GET deletion/requeue mutate business facts"
+  ],
+  "intentional_corrections": [
+    "First-class proposal tab; metadata-only union of supported native confirmation and explicit unsupported RFP queue",
+    "Exact campaign/vendor source identities; allowlisted sorts, literal search, whole-set filters/counts and bounded paging/export",
+    "Reviewed CSRF commands, immutable exact message and attempt evidence, explicit schedule and zero-to-five retry budget",
+    "Confirmed temporary non-acceptance retries with backoff/jitter and current eligibility; unknown/permanent/configuration/deadline failures isolated",
+    "Earlier marked-sent timestamps kept separately from native SMTP acceptance; no fabricated human-read signal"
+  ],
+  "remaining": [
+    "Full 638,387-record/~6GB PHP email archive, source types/batches/attachments still requires reconciled import",
+    "RFP sender adapter and additional mail types still require migration to shared delivery",
+    "Provider bounce/complaint evidence, independent production worker supervision and live relay/domain acceptance"
+  ]
+}
