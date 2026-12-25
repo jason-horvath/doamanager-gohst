@@ -12,7 +12,7 @@ import (
 // bucket. Requested markets with zero boards remain visible; selected extras
 // and deleted/missing inventory are not lost through inner joins.
 const campaignMarketsCTE = `WITH requested AS (
- SELECT coalesce(market_id,0) AS id,count(*) AS entries FROM readmodel.campaign_markets
+ SELECT coalesce(market_id,0) AS id,count(*) AS entries FROM readmodel.effective_campaign_markets
  WHERE snapshot_id=$1 AND campaign_id=$2 GROUP BY coalesce(market_id,0)
 ), media AS (
  SELECT coalesce(im.market_id,0) AS id,count(*) AS total,
@@ -115,11 +115,11 @@ func campaignMarketContext(ctx context.Context, tx *sql.Tx, snapshot, id int64, 
 func campaignContext(ctx context.Context, tx *sql.Tx, snapshot, id int64) (models.CampaignContext, error) {
 	d := models.CampaignContext{Locations: []models.CampaignLocation{}}
 	err := tx.QueryRowContext(ctx, `SELECT coalesce(x.cancellation_id,0),x.cancellation_title,x.cancellation_content,coalesce(x.coverage_id,0),x.coverage,coalesce(x.billing_type_id,0),x.billing_type,coalesce(x.billing_time_id,0),x.billing_time,x.strength,x.client_rate_percent,x.photo_fee,x.hold_until_raw,x.submitted_raw,x.specs_requested,x.pops_requested,x.media_id_format,x.radius1,x.radius2,x.radius3,x.external_id,x.created_by_api,coalesce(trim(concat_ws(' ',buyer.first_name,buyer.last_name)),''),coalesce(buyer.email,''),buyer.id IS NOT NULL
- FROM readmodel.campaign_context x JOIN readmodel.campaigns p ON p.snapshot_id=x.snapshot_id AND p.id=x.campaign_id LEFT JOIN directory_contacts buyer ON buyer.id=p.contact_id WHERE x.snapshot_id=$1 AND x.campaign_id=$2`, snapshot, id).Scan(&d.CancellationID, &d.CancellationTitle, &d.CancellationContent, &d.CoverageID, &d.Coverage, &d.BillingTypeID, &d.BillingType, &d.BillingTimeID, &d.BillingTime, &d.Strength, &d.ClientRatePercent, &d.PhotoFee, &d.HoldUntilRaw, &d.SubmittedRaw, &d.SpecsRequested, &d.POPsRequested, &d.MediaIDFormat, &d.Radius1, &d.Radius2, &d.Radius3, &d.ExternalID, &d.CreatedByAPI, &d.BuyerName, &d.BuyerEmail, &d.BuyerFound)
+ FROM readmodel.effective_campaign_context x JOIN readmodel.effective_campaigns p ON p.snapshot_id=x.snapshot_id AND p.id=x.campaign_id LEFT JOIN directory_contacts buyer ON buyer.id=p.contact_id WHERE x.snapshot_id=$1 AND x.campaign_id=$2`, snapshot, id).Scan(&d.CancellationID, &d.CancellationTitle, &d.CancellationContent, &d.CoverageID, &d.Coverage, &d.BillingTypeID, &d.BillingType, &d.BillingTimeID, &d.BillingTime, &d.Strength, &d.ClientRatePercent, &d.PhotoFee, &d.HoldUntilRaw, &d.SubmittedRaw, &d.SpecsRequested, &d.POPsRequested, &d.MediaIDFormat, &d.Radius1, &d.Radius2, &d.Radius3, &d.ExternalID, &d.CreatedByAPI, &d.BuyerName, &d.BuyerEmail, &d.BuyerFound)
 	if err != nil {
 		return d, err
 	}
-	rows, err := tx.QueryContext(ctx, `SELECT r.id,coalesce(r.location_list_id,0),coalesce(l.title,''),l.row_status FROM readmodel.campaign_locations r LEFT JOIN readmodel.location_lists l ON l.snapshot_id=r.snapshot_id AND l.id=r.location_list_id WHERE r.snapshot_id=$1 AND r.campaign_id=$2 ORDER BY r.id`, snapshot, id)
+	rows, err := tx.QueryContext(ctx, `SELECT r.id,r.list_id,coalesce(l.title,''),CASE WHEN l.id IS NULL THEN NULL WHEN l.is_deleted THEN 0 ELSE 1 END FROM locations.effective_links r LEFT JOIN locations.effective_lists l ON l.id=r.list_id WHERE $1::bigint>=0 AND r.campaign_id=$2 AND r.role='target' AND NOT r.is_deleted ORDER BY r.id`, snapshot, id)
 	if err != nil {
 		return d, err
 	}
