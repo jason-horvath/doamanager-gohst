@@ -7,6 +7,7 @@ import (
 	"errors"
 	"fmt"
 	"gohst/app/media"
+	"gohst/app/proximity"
 	"math"
 	"math/big"
 	"regexp"
@@ -128,6 +129,24 @@ func BuildFeatures(s *Snapshot) error {
 	periods := number(c.Periods)
 	budget := number(c.Budget)
 	groups := map[int64][]int{}
+	treeFor := func(anchors []Anchor) *proximity.Tree {
+		points := make([]proximity.Point, len(anchors))
+		for i, a := range anchors {
+			points[i] = proximity.Point{Latitude: a.Latitude, Longitude: a.Longitude}
+		}
+		return proximity.New(points)
+	}
+	anchorTree, excludedTree, zipTree := treeFor(s.Anchors), treeFor(s.ExcludedAnchors), treeFor(s.ZIPCentroids)
+	indexedNearest := func(b Candidate, anchors []Anchor, tree *proximity.Tree) (float64, *int) {
+		if !Coordinates(b) {
+			return 9999, nil
+		}
+		i, ok := tree.Nearest(proximity.Point{Latitude: *b.Board.Latitude, Longitude: *b.Board.Longitude})
+		if !ok {
+			return 9999, nil
+		}
+		return Miles(*b.Board.Latitude, *b.Board.Longitude, anchors[i].Latitude, anchors[i].Longitude), &i
+	}
 	for i := range s.Candidates {
 		b := &s.Candidates[i]
 		b.CPM = nil
@@ -146,13 +165,13 @@ func BuildFeatures(s *Snapshot) error {
 		total.Add(total, media.Zero(b.Quote.Production))
 		total.Add(total, media.Zero(b.Quote.Install))
 		b.TotalCost = media.Money(total)
-		distance, anchor := nearest(*b, s.Anchors)
+		distance, anchor := indexedNearest(*b, s.Anchors, anchorTree)
 		b.NearestAnchor = anchor
 		if anchor != nil {
 			b.Distance = ptr(distance)
 		}
-		excluded, _ := nearest(*b, s.ExcludedAnchors)
-		centroid, _ := nearest(*b, s.ZIPCentroids)
+		excluded, _ := indexedNearest(*b, s.ExcludedAnchors, excludedTree)
+		centroid, _ := indexedNearest(*b, s.ZIPCentroids, zipTree)
 		set("campaignDays", days)
 		set("campaignPeriods", periods)
 		set("budget", budget)
@@ -514,10 +533,24 @@ func Select(s *Snapshot) Summary {
 		}
 	}
 	if c.UnitsPerAnchor > 0 || len(c.Tiers) > 0 {
+		// Preserve ranked order and balanced turns, skipping empty geographic
+		// anchors instead of repeatedly scanning all candidates for every target.
+		byAnchor := map[int][]int{}
+		anchorIDs := []int{}
+		for _, i := range ids {
+			a := s.Candidates[i].NearestAnchor
+			if a != nil && *a >= 0 && *a < len(s.Anchors) {
+				if _, ok := byAnchor[*a]; !ok {
+					anchorIDs = append(anchorIDs, *a)
+				}
+				byAnchor[*a] = append(byAnchor[*a], i)
+			}
+		}
+		sort.Ints(anchorIDs)
 		for turn := 0; turn < c.Units; turn++ {
 			changed := false
-			for anchor := range s.Anchors {
-				for _, i := range ids {
+			for _, anchor := range anchorIDs {
+				for _, i := range byAnchor[anchor] {
 					b := s.Candidates[i]
 					if b.NearestAnchor != nil && *b.NearestAnchor == anchor && take(i) {
 						changed = true
