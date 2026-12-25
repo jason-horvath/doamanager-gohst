@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-15T16:13:41.536Z",
+  "exact_recipient_preview": true,
+  "rendered_sandboxed_email_preview": true,
+  "changed_inputs_invalidate_review": true,
+  "acknowledgement_required": true,
+  "reviewed_queue_to_smtp_acceptance": true,
+  "retained_eml_download": true,
+  "retained_mime_sha256": "dde42a4604d8893c68637c9548ad4f28a65a75dc29d5c3b4168108252fb3c1b8",
+  "external_recovery_evidence_required": true,
+  "manual_acceptance_distinct_from_observed_smtp": true,
+  "no_extra_recovery_send": true,
+  "full_counts_bounded_rows": 50,
+  "vendor_denied": true,
+  "csrf": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "exact_retained_mime_received_by_trusted_tls_fixture": true
+}
