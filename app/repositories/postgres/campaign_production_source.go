@@ -48,7 +48,7 @@ func productionSource(ctx context.Context, tx *sql.Tx, a models.StaffProfile, c 
 	if e != nil {
 		return d, e
 	}
-	if e = tx.QueryRowContext(ctx, `SELECT coalesce(data->>'printerOrderId','0') FROM legacy.records r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, c).Scan(&d.LegacyOrderRef); e != nil {
+	if e = tx.QueryRowContext(ctx, `SELECT coalesce(data->>'printerOrderId','0') FROM campaign.effective r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, c).Scan(&d.LegacyOrderRef); e != nil {
 		return d, e
 	}
 	if e = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM production.import)`).Scan(&d.SourceImported); e != nil {
