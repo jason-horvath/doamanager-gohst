@@ -1,0 +1,24 @@
+{
+  "verified_at": "2026-12-15T01:20:39.984459+00:00",
+  "repository": "../doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "edit_proposal.php": "eca7a16ec3f7aa5aa3a407d14aef1c68d9fe9496d15c5514d56d19be09420b8b",
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e"
+  },
+  "source_behavior": [
+    "Media Preference / Formats of Interest checkboxes",
+    "saveAdvertisingTypes physically deletes and reinserts every submitted association",
+    "format changes may reset default contacts",
+    "empty effective selection means unrestricted formats"
+  ],
+  "deliberate_corrections": [
+    "immutable source with revisioned native selections",
+    "explicit eligibility review before save",
+    "preserve custom contacts, recipients, quotes, selected boards and issued evidence",
+    "catalog/revision and live eligibility proof checks",
+    "materialize the active vendor cohort before inventory joins"
+  ]
+}
