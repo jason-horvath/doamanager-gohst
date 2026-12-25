@@ -107,3 +107,19 @@ Proposal campaign map: [campaign-map-verification.json](campaign-map-verificatio
 
 
 [Accounting issuance verification](accounting-issuance-verification.json) records original grouping comparisons, reviewed frozen invoice/bill requests, race-safe reservations/numbering, partial acceptance, lost-response/lease recovery, exact replay and duplicate protection, immutable private evidence, actor attribution, reconciliation, provider failure classifications, production UI and read-only real-data performance checks. Local HTTP fixtures perform provider writes; no real Intuit posting or accounting cutover is claimed.
+
+
+[Proposal proximity verification](proximity-verification.json) records the 2,500-board/13,000-target workload, real 18,984-target scope, brute-force and original-distance comparisons, GiST plans, current-snapshot/list pruning fixes, frozen Planner/map/PDF trees, source policy, bounded/lazy UI and connected regressions. [The current workflow queue](../feature-queue.md) links the source inventory and separates remaining list management from completed analysis.
+
+Campaign location management: `locations-source-trace.json` records current PHP file hashes; `campaign-locations-parity.csv` maps business capabilities and the remaining explicit geocoding follow-up; `campaign-locations-verification.json` records disposable acceptance, query performance, regression and main read-only checks.
+
+Reviewed coordinate enrichment: `location-geocoding-source.json`, `location-geocoding-parity.csv` and `location-geocoding-verification.json` capture source trace, business parity, fixture-only provider and durable recovery/application acceptance. Live provider activation requires the installation key.
+
+Requested proposal formats: [source trace](campaign-formats-source.json), [production browser acceptance](campaign-formats-browser.json) and [aggregate verification/performance](campaign-formats-verification.json). Read [the workflow contract](../campaign-formats.md) for source behavior, intentional corrections and remaining commercial/lifecycle work.
+
+Commercial/lifecycle/version/copy evidence (2026-12-14): [reviewed source hashes](campaign-commercial-source.json), [production Chrome](commercial-browser.json), [aggregate verification and performance](campaign-commercial-verification.json). The workflow contract is [campaign-commercial.md](../campaign-commercial.md). Mutation evidence comes from guarded disposable databases; main checks are read-only business inspection. Raw catalog exports, login data, full proposal payloads and private screenshots stay outside committed evidence. Original version baseline, independent graph-copy scope, provider/mail boundaries and next holds/reconfirmation work are explicit.
+
+
+Availability holds/reconfirmation (2026-12-15): [source hashes and intentional corrections](confirmations-source.json), [actual original PHP comparison and read-only query sample](confirmations-source-comparison.json), [production browser acceptance](confirmations-browser.json), [aggregate verification](confirmations-verification.json) and [functional action map](confirmations-parity.csv). Tests use guarded disposable databases; raw source rows, credentials and private specification files stay outside committed evidence. Prepared notices are distinct from actual delivery; the remaining transport/history/asset gates are recorded in [the workflow](../campaign-holds.md).
+
+Confirmation mail delivery/recovery: [source trace](confirmation-delivery-source.json), [SMTP/database race acceptance](confirmation-delivery-backend.json), [production UI and independently received exact TLS MIME](confirmation-delivery-browser.json), [read-only main preview](confirmation-delivery-main.json) and [aggregate verification](confirmation-delivery-verification.json). See [the runbook](../confirmation-delivery.md) for configuration, recovery, limits and explicit live/archive gates. No real vendor email was sent during QA.
