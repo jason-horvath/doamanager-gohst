@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-15T23:30:48.785Z",
+  "read_only": true,
+  "admin_email_screen_status": 200,
+  "live_sending_disabled": true,
+  "provider_events": 0,
+  "active_suppressions": 0,
+  "source_document_descriptors": 33889,
+  "retained_attachment_files": 0,
+  "transfer_jobs": 0,
+  "source_campaign": 26680,
+  "archive_messages": 722,
+  "page_rows": 50,
+  "credentials_redacted": true,
+  "mobile_contained": true,
+  "page_errors": []
+}
