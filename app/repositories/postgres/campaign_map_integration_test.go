@@ -103,7 +103,7 @@ func TestCampaignMap(t *testing.T) {
 		exec(`INSERT INTO rfp_coverage.source(snapshot_id,source_table,source_id,data)SELECT snapshot_id,$1,$2,$3 FROM rfp_coverage.import`, table, id, b)
 	}
 	for _, l := range []struct{ id, owner int64 }{{1, 3}, {2, 99}, {3, 0}} {
-		target("location_lists", l.id, map[string]any{"id": l.id, "company_id": l.owner, "createdByApi": 0})
+		target("location_lists", l.id, map[string]any{"id": l.id, "company_id": l.owner, "createdByApi": 0, "rowStatus": 1})
 	}
 	for i, list := range []int64{1, 1, 2, 3} {
 		target("proposal_locations", int64(i+1), map[string]any{"proposalId": 1, "locationListId": list})
@@ -112,7 +112,7 @@ func TestCampaignMap(t *testing.T) {
 		id, list int64
 		lat      string
 		status   int
-	}{{1, 1, "40.001", 1}, {2, 2, "40.001", 1}, {3, 3, "50", 1}, {4, 1, "40.001", 0}, {5, 1, "0", 1}} {
+	}{{1, 1, "40.001", 1}, {2, 2, "40.001", 1}, {3, 3, "50", 1}, {4, 1, "40.001", 0}, {5, 1, "0", 1}, {6, 1, "malformed", 1}} {
 		target("location", l.id, map[string]any{"id": l.id, "locationListId": l.list, "locationName": "Client target", "latitude": l.lat, "longitude": "-75", "rowStatus": l.status, "address": "Target address"})
 	}
 	svc := services.NewCampaignMapService(NewCampaignMap(db))
@@ -171,7 +171,7 @@ func TestCampaignMap(t *testing.T) {
 		}
 	}
 	exec(`INSERT INTO flights.import SELECT true,id FROM flights.snapshots`)
-	exec(`INSERT INTO readmodel.campaign_media(snapshot_id,id,campaign_id,unit_id,status,row_status) SELECT $1,i,1,1,1,1 FROM generate_series(1000,3001)i`, snap)
+	exec(`INSERT INTO readmodel.campaign_media(snapshot_id,id,campaign_id,unit_id,status,row_status) SELECT $1,i,1,1,1,1 FROM generate_series(1000,21001)i`, snap)
 	_, e = svc.Page(ctx, a, 1, models.CampaignMapFilter{})
 	var validation *services.ValidationError
 	if !errors.As(e, &validation) {
