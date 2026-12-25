@@ -88,7 +88,7 @@ func TestPublicIndexAndAuthenticatedWorkspace(t *testing.T) {
 			t.Fatalf("relationship route %s did not require staff: %d", path, resp.StatusCode)
 		}
 	}
-	for _, path := range []string{"/api/v1/activity", "/api/v1/activity/types", "/api/v1/activity/entities/document/3", "/api/v1/campaigns/101/activity", "/api/v1/notifications", "/api/v1/notifications/settings", "/api/v1/notifications/count", "/api/v1/vendor-access", "/api/v1/portal/companies", "/api/v1/portal/account", "/api/v1/campaigns/101/contacts", "/api/v1/campaigns/101/contacts/history", "/api/v1/campaigns/101/notes", "/api/v1/campaigns/101/notes/501", "/api/v1/campaigns/101/notes/501/history", "/api/v1/campaigns/101/rfp", "/api/v1/campaigns/101/rfp/vendors/12", "/api/v1/portal/companies/12/rfps", "/api/v1/portal/companies/12/rfps/99"} {
+	for _, path := range []string{"/api/v1/campaigns/101/formats", "/api/v1/activity", "/api/v1/activity/types", "/api/v1/activity/entities/document/3", "/api/v1/campaigns/101/activity", "/api/v1/notifications", "/api/v1/notifications/settings", "/api/v1/notifications/count", "/api/v1/vendor-access", "/api/v1/portal/companies", "/api/v1/portal/account", "/api/v1/campaigns/101/contacts", "/api/v1/campaigns/101/contacts/history", "/api/v1/campaigns/101/notes", "/api/v1/campaigns/101/notes/501", "/api/v1/campaigns/101/notes/501/history", "/api/v1/campaigns/101/rfp", "/api/v1/campaigns/101/rfp/vendors/12", "/api/v1/portal/companies/12/rfps", "/api/v1/portal/companies/12/rfps/99"} {
 		resp, body = get(path)
 		if resp.StatusCode != 401 || !json.Valid([]byte(body)) {
 			t.Fatalf("activity route %s did not require staff: %d", path, resp.StatusCode)
@@ -206,3 +206,10 @@ func TestPublicIndexAndAuthenticatedWorkspace(t *testing.T) {
 }
 
 func serverOriginForTest() string { return "http://localhost" }
+
+func (fixtureCampaigns) Formats(context.Context, models.StaffProfile, int64) (models.CampaignFormats, error) {
+	return models.CampaignFormats{}, nil
+}
+func (fixtureCampaigns) ChangeFormats(context.Context, models.StaffProfile, int64, models.CampaignFormatCommand) (models.CampaignFormats, error) {
+	return models.CampaignFormats{}, nil
+}
