@@ -1,0 +1,109 @@
+{
+  "verified_at": "2026-12-15T05:25:44.917180+00:00",
+  "scope": "Availability holds, selected-media reconfirmation and reviewed per-vendor/selected-respondent reset",
+  "fresh_migrations": 114,
+  "mutation_database_guard": "doamanager_slice_test_",
+  "main_business_mutations": false,
+  "source_trace": "confirmations-source.json",
+  "source_comparison": {
+    "verified_at": "2026-12-15T05:16:01.641751+00:00",
+    "read_only_business_data": true,
+    "campaign": 21172,
+    "original_active_assignments": 210,
+    "native_rows_including_retained": 213,
+    "compared_cells": 1890,
+    "differences": 0,
+    "compared_fields": [
+      "unit_id",
+      "start",
+      "end",
+      "vendor_cost",
+      "digital",
+      "pixel_width",
+      "pixel_height",
+      "bleed_width",
+      "bleed_height"
+    ],
+    "cohort_plan": {
+      "execution_ms": 369.67,
+      "planning_ms": 343.553,
+      "shared_hit_blocks": 14624,
+      "shared_read_blocks": 1284,
+      "temp_written_blocks": 0
+    },
+    "main_integrity": {
+      "events": 0,
+      "outbox": 0,
+      "targets": 0,
+      "requests": 0,
+      "addresses": 0,
+      "responses": 0,
+      "core_snapshot": 7,
+      "native_versions": 0,
+      "native_campaign_headers": 0
+    }
+  },
+  "acceptance": {
+    "source_native_and_retained_cohorts": true,
+    "whole_decimal_dimensions_and_zero_date_fallback": true,
+    "partial_accepted_declined_backup_answers": true,
+    "digital_and_static_spec_shipping_rules": true,
+    "per_vendor_checked_rows_and_respondent_filter": true,
+    "reset_reason_acknowledgement_review_required": true,
+    "new_generation_blocks_stale_forms": true,
+    "exact_receipt_retry_without_duplicate_request": true,
+    "concurrent_answers_one_success_one_conflict": true,
+    "date_price_drift_rejected": true,
+    "company_membership_revocation_and_foreign_vendor_denial": true,
+    "immutable_question_response_events": true,
+    "document_file_identity_and_shipping_snapshot_frozen": true,
+    "details_no_op_has_no_new_history": true,
+    "reconfirmation_changes_current_availability_not_original_quote_or_rate": true,
+    "removed_media_task_can_be_withdrawn": true,
+    "injected_reset_history_failure_rolls_back_requests_targets_notices_and_receipt": true,
+    "outbox_present_in_common_campaign_audit": true
+  },
+  "performance": {
+    "placement_scope": 2503,
+    "rows_returned": 50,
+    "events_per_page": 25,
+    "latest_race_workspace_seconds": 3.723998042,
+    "prior_race_workspace_seconds": 1.723668792,
+    "timing_limit": "Local samples during concurrent QA; not an SLA. Counts use full scope before page limits.",
+    "answer_reference_resolution": "Two batch queries for shipping facts and exact private specification versions, not one query per row",
+    "contextual_script_kb": 4.05,
+    "contextual_script_gzip_kb": 1.6,
+    "main_read_only_page": {
+      "readOnlyBusinessData": true,
+      "campaign": 21172,
+      "status": 200,
+      "sourceRows": 213,
+      "vendors": 2,
+      "apiBytes": 925,
+      "apiMs": 707.72,
+      "mobileContained": true,
+      "noBrowserErrors": true
+    },
+    "empty_native_reconfirmation_scope": "Guarded before scanning candidate media"
+  },
+  "validation": {
+    "go_test_all": true,
+    "go_vet_all": true,
+    "typescript_strict_and_vite_production_build": true,
+    "domain_and_postgres_race": true,
+    "planner_and_purchase_history_browser_regressions": 10,
+    "actual_document_source_and_browser_regressions": true,
+    "commercial_regression": true,
+    "record_accountability_regression": true,
+    "source_php_syntax": true,
+    "git_diff_check": true,
+    "production_browser_and_readable_before_after_history": true
+  },
+  "browser_evidence": "confirmations-browser.json",
+  "boundaries": [
+    "Actual email transport/delivery recovery remains pending; outbox is prepared/cancelled only",
+    "Complete historical mail queue and private original specification transfer require independent reconciliation",
+    "Requested inventory changing vendors requires explicit ownership reconciliation",
+    "Vendor artwork/POP intake and final cutover remain separate"
+  ]
+}
