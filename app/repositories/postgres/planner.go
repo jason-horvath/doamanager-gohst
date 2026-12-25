@@ -60,7 +60,7 @@ func (r *Planner) Page(ctx context.Context, a models.StaffProfile, c int64, page
 		return out, e
 	}
 	var saved []byte
-	if e = tx.QueryRowContext(ctx, `SELECT r.data FROM legacy.records r JOIN legacy.current_snapshot cs ON cs.snapshot_id=r.snapshot_id WHERE r.source_table='proposal' AND r.source_id=$1`, c).Scan(&saved); e != nil {
+	if e = tx.QueryRowContext(ctx, `SELECT r.data FROM campaign.effective r JOIN legacy.current_snapshot cs ON cs.snapshot_id=r.snapshot_id WHERE r.source_table='proposal' AND r.source_id=$1`, c).Scan(&saved); e != nil {
 		return out, e
 	}
 	defaults := mediaValues(saved)
@@ -116,7 +116,7 @@ func (r *Planner) Page(ctx context.Context, a models.StaffProfile, c int64, page
 	if e != nil {
 		return out, e
 	}
-	rows, e = tx.QueryContext(ctx, `SELECT DISTINCT m.market_id,coalesce(mk.short_name,mk.name,'Market '||m.market_id::text) FROM readmodel.campaign_markets m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id LEFT JOIN readmodel.markets mk ON mk.snapshot_id=m.snapshot_id AND mk.id=m.market_id WHERE m.campaign_id=$1 ORDER BY 2,1`, c)
+	rows, e = tx.QueryContext(ctx, `SELECT DISTINCT m.market_id,coalesce(mk.short_name,mk.name,'Market '||m.market_id::text) FROM readmodel.effective_campaign_markets m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id LEFT JOIN readmodel.markets mk ON mk.snapshot_id=m.snapshot_id AND mk.id=m.market_id WHERE m.campaign_id=$1 ORDER BY 2,1`, c)
 	if e != nil {
 		return out, e
 	}
@@ -255,7 +255,7 @@ func (r *Planner) Claim(ctx context.Context, token string) (planner.Run, error) 
 }
 func (r *Planner) Alive(ctx context.Context, j planner.Run) error {
 	var alive bool
-	e := r.db.QueryRowContext(ctx, `SELECT j.state='running' AND j.lease_token=$2 AND j.lease_until>clock_timestamp() AND NOT j.is_deleted AND u.active AND u.auth_version=j.auth_version AND r.name='admin' AND EXISTS(SELECT 1 FROM readmodel.campaigns p JOIN legacy.current_snapshot cs ON cs.snapshot_id=p.snapshot_id WHERE p.id=j.campaign_id AND p.row_status=1) FROM planner.runs j JOIN users u ON u.id=j.actor_id JOIN roles r ON r.id=u.role_id WHERE j.id=$1`, j.ID, j.LeaseToken).Scan(&alive)
+	e := r.db.QueryRowContext(ctx, `SELECT j.state='running' AND j.lease_token=$2 AND j.lease_until>clock_timestamp() AND NOT j.is_deleted AND u.active AND u.auth_version=j.auth_version AND r.name='admin' AND EXISTS(SELECT 1 FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot cs ON cs.snapshot_id=p.snapshot_id WHERE p.id=j.campaign_id AND p.row_status=1) FROM planner.runs j JOIN users u ON u.id=j.actor_id JOIN roles r ON r.id=u.role_id WHERE j.id=$1`, j.ID, j.LeaseToken).Scan(&alive)
 	if e != nil {
 		return e
 	}
