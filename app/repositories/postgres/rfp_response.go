@@ -36,7 +36,7 @@ func (r *RFPs) Workspace(ctx context.Context, a models.StaffProfile, company, id
 	out.Brief = b
 	if a.Role == "vendor" {
 		var hidden, deleted bool
-		err = tx.QueryRowContext(ctx, `SELECT coalesce(hide_from_vendors,0)=1,coalesce(row_status,0)<>1 FROM readmodel.campaigns WHERE snapshot_id=$1 AND id=$2`, s, out.Request.CampaignID).Scan(&hidden, &deleted)
+		err = tx.QueryRowContext(ctx, `SELECT coalesce(hide_from_vendors,0)=1,coalesce(row_status,0)<>1 FROM readmodel.effective_campaigns WHERE snapshot_id=$1 AND id=$2`, s, out.Request.CampaignID).Scan(&hidden, &deleted)
 		if err != nil {
 			return out, err
 		}
