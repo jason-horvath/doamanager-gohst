@@ -1,0 +1,20 @@
+{
+  "verified_at": "2026-12-15T16:19:41.621Z",
+  "first_class_proposal_tab": true,
+  "bounded_metadata_rows": 50,
+  "whole_set_csv": true,
+  "formula_safe_csv": true,
+  "rfp_native_review_visible": true,
+  "reviewed_schedule_retry_budget": true,
+  "reviewed_release_one_attempt": true,
+  "scheduled_cancellation": true,
+  "unknown_recovery_link": true,
+  "read_only_polling_preserves_filter_edits": true,
+  "vendor_denied": true,
+  "csrf": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "retained_mime_sha256": "d3eea8e4ea4573e7767fcb39a0edc95ffb7190115bb76e2db0ac3b0d0a91e085",
+  "page_errors": [],
+  "exact_retained_mime_received_by_trusted_tls_fixture": true
+}
