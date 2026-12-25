@@ -27,7 +27,7 @@ func purchaseGroupCounts(ctx context.Context, tx *sql.Tx, snapshot, campaign int
 	if len(ids) == 0 {
 		return out, nil
 	}
-	rows, e := tx.QueryContext(ctx, `WITH parties AS MATERIALIZED(SELECT id,agency_id,client_id,start_date FROM readmodel.campaigns WHERE snapshot_id=$1 AND id<>$2 AND stage_id=2 AND row_status=1 AND(agency_id=ANY($3) OR client_id=ANY($4)))
+	rows, e := tx.QueryContext(ctx, `WITH parties AS MATERIALIZED(SELECT id,agency_id,client_id,start_date FROM readmodel.effective_campaigns WHERE snapshot_id=$1 AND id<>$2 AND stage_id=2 AND row_status=1 AND(agency_id=ANY($3) OR client_id=ANY($4)))
  SELECT m.unit_id,count(DISTINCT p.id) FILTER(WHERE p.agency_id=ANY($3)),count(DISTINCT p.id) FILTER(WHERE p.client_id=ANY($4)),count(DISTINCT p.id),count(*),(max(p.start_date) FILTER(WHERE p.agency_id=ANY($3)))::text,(max(p.start_date) FILTER(WHERE p.client_id=ANY($4)))::text FROM parties p CROSS JOIN LATERAL(SELECT m.unit_id FROM readmodel.effective_campaign_media m WHERE m.snapshot_id=$1 AND m.campaign_id=p.id AND m.unit_id=ANY($5) AND m.status=1 AND m.row_status=1 OFFSET 0)m GROUP BY m.unit_id`, snapshot, campaign, pq.Array(agencies), pq.Array(clients), pq.Array(ids))
 	if e != nil {
 		return out, e
