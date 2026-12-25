@@ -152,7 +152,7 @@ func (r *Contracts) List(ctx context.Context, a models.StaffProfile, campaign, p
 	where := `campaign_id=$1 AND ($2::bigint=0 OR party_id=$2) AND kind IN('vendor','agency') AND ($3='all' OR ($3='deleted' AND is_deleted) OR ($3='history' AND NOT is_deleted AND (phase IN('superseded','cancelled') OR phase='legacy' AND data->>'status'='3')) OR ($3='current' AND NOT is_deleted AND phase NOT IN('superseded','cancelled') AND (phase<>'legacy' OR coalesce(data->>'status','')<>'3'))) AND ($4='' OR concat_ws(' ',data->>'contractNumber',data->>'vendorName',data->>'clientName',data->>'campaignName') ILIKE $5)`
 	args := []any{campaign, party, state, q, literalSearch(q)}
 	if vendor {
-		where = `party_id=$2 AND ` + contractVendorVisible + ` AND ($1::bigint=0 OR campaign_id=$1) AND ($4='' OR concat_ws(' ',data->>'contractNumber',data->>'campaignName') ILIKE $5) AND $3::text IS NOT NULL AND EXISTS(SELECT 1 FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=campaign_id AND p.row_status=1 AND coalesce(p.hide_from_vendors,0)<>1)`
+		where = `party_id=$2 AND ` + contractVendorVisible + ` AND ($1::bigint=0 OR campaign_id=$1) AND ($4='' OR concat_ws(' ',data->>'contractNumber',data->>'campaignName') ILIKE $5) AND $3::text IS NOT NULL AND EXISTS(SELECT 1 FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=campaign_id AND p.row_status=1 AND coalesce(p.hide_from_vendors,0)<>1)`
 	}
 
 	if e = tx.QueryRowContext(ctx, "SELECT count(*) FROM contracts.records WHERE "+where, args...).Scan(&d.Total); e != nil {
