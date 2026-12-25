@@ -1,0 +1,19 @@
+{
+  "verified_at": "2026-12-15T19:09:19.458Z",
+  "admin_navigation_encrypted_redacted": true,
+  "public_key_setup_in_app": true,
+  "sandbox_no_delivery": true,
+  "retained_request_sha256": "fbda6197ae5e978a604fda308312bb2cf93fd63ab422d6e524bb5e69f44632e8",
+  "signed_webhook_no_session_required": true,
+  "unsigned_callback_denied": true,
+  "duplicate_out_of_order_events": true,
+  "machine_opens_labelled": true,
+  "private_scoped_attachment_download": true,
+  "dotted_upload_version_replacement": true,
+  "csrf_ack_required": true,
+  "vendor_denied": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "exact_retained_request_received_by_local_provider": true
+}
