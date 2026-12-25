@@ -45,7 +45,7 @@ func campaignBillingInputTx(ctx context.Context, tx *sql.Tx, a models.StaffProfi
 	in.Stage = out.Campaign.StageID
 	in.JobStage = out.Campaign.JobStageID
 	var base, fs, cs sql.NullInt64
-	if e = tx.QueryRowContext(ctx, `SELECT s.snapshot_id,(SELECT snapshot_id FROM flights.import),(SELECT snapshot_id FROM contracts.import),coalesce((r.data->>'billingTypeId')::int,0),coalesce((r.data->>'billingTime')::int,0),(SELECT x.imported_at FROM flights.snapshots x JOIN flights.import i ON i.snapshot_id=x.id),(SELECT x.imported_at FROM contracts.snapshots x JOIN contracts.import i ON i.snapshot_id=x.id) FROM legacy.current_snapshot s JOIN legacy.records r ON r.snapshot_id=s.snapshot_id AND r.source_table='proposal' AND r.source_id=$1`, campaign).Scan(&base, &fs, &cs, &in.BillingType, &in.BillingTime, &out.FlightImportedAt, &out.ContractImportedAt); e != nil {
+	if e = tx.QueryRowContext(ctx, `SELECT s.snapshot_id,(SELECT snapshot_id FROM flights.import),(SELECT snapshot_id FROM contracts.import),coalesce((r.data->>'billingTypeId')::int,0),coalesce((r.data->>'billingTime')::int,0),(SELECT x.imported_at FROM flights.snapshots x JOIN flights.import i ON i.snapshot_id=x.id),(SELECT x.imported_at FROM contracts.snapshots x JOIN contracts.import i ON i.snapshot_id=x.id) FROM legacy.current_snapshot s JOIN campaign.effective r ON r.snapshot_id=s.snapshot_id AND r.source_table='proposal' AND r.source_id=$1`, campaign).Scan(&base, &fs, &cs, &in.BillingType, &in.BillingTime, &out.FlightImportedAt, &out.ContractImportedAt); e != nil {
 		return out, e
 	}
 	in.Snapshots = []int64{base.Int64, fs.Int64, cs.Int64}
