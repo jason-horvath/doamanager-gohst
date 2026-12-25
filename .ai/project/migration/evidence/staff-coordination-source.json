@@ -1,0 +1,16 @@
+{
+  "head": "bfa9e9f2917bb2897ce6e5e01d856a1039d7676b",
+  "reviewed_at": "2026-12-26",
+  "files": {
+    "proposal_queueRFP.php": "67f2b7d68ccd731a73ab51fc11d6eedbf25280e4537b699fd22a203dc4814919",
+    "includes/class/class.email_queue.php": "cb10e96fc4af770a8d248535e6febca6a572d533d9d378b2e3efa90f01b82ce2",
+    "core/Email/ProposalMessageService.php": "2b811a4d3b9b60ae8fac609b65d3bbaa534054b60ec9f918845521987ac64864",
+    "core/Email/QueuedCcRecipients.php": "7028253f39f9ccc945aa3066a586b6e1459e424739573ad15415173077263879",
+    "core/Email/CcRecipients.php": "7482011b2cd08606674937ee8d7ccd6812face898bb91d578c0eafea8529045d"
+  },
+  "original_rfp_behavior": "Owner CC on first prepared vendor record; vendor and internal delivery coupled",
+  "newer_general_correspondence": "Selected staff CCs in email_queue_cc and direct internal-only messages; separate native adapter/archive refresh required",
+  "implemented": "Explicit separate staff summaries for retained native RFP/hold/reconfirmation messages",
+  "intentional_improvement": "Independent exact-message delivery/recovery; no hidden CC; account freshness checked again before body",
+  "source_writes": false
+}
