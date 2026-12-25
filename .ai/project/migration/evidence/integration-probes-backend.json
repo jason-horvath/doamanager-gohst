@@ -1,0 +1,14 @@
+{
+  "blank_retains_saved_secret": true,
+  "credentials_not_in_results_or_history": true,
+  "duplicate_and_pending_no_replay": true,
+  "explicit_clear_not_sent": true,
+  "geocoding_quota_shared": true,
+  "immutable_completed_history": true,
+  "override_precedence": true,
+  "paid_ack_required": true,
+  "stale_and_revoked_admin_denied": true,
+  "tests_never_save_settings": true,
+  "unsaved_secret_model_used": true,
+  "unsaved_url_used": true
+}
