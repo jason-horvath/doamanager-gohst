@@ -47,7 +47,7 @@ func (r *Flights) CoverageSource(ctx context.Context, campaign int64) (models.Fl
  JOIN readmodel.effective_campaign_flights f ON f.snapshot_id=s.snapshot_id AND f.campaign_id=m.campaign_id AND f.id=a.flight_id AND f.row_status=1
  WHERE m.campaign_id=$1 AND m.row_status=1 AND m.status=1
  UNION ALL SELECT DISTINCT ` + identity + `coalesce(nullif(nullif(a.start_raw,'0000-00-00'),''),p.start_raw),coalesce(nullif(nullif(a.end_raw,'0000-00-00'),''),p.end_raw),'availability'` + common + `
- JOIN readmodel.campaigns p ON p.snapshot_id=s.snapshot_id AND p.id=m.campaign_id
+ JOIN readmodel.effective_campaigns p ON p.snapshot_id=s.snapshot_id AND p.id=m.campaign_id
  JOIN readmodel.rfp_availability a ON a.snapshot_id=s.snapshot_id AND a.campaign_id=m.campaign_id AND a.unit_id=b.id AND a.row_status=1 AND a.available=1
  JOIN legacy.records availability ON availability.snapshot_id=s.snapshot_id AND availability.source_table='availability' AND availability.source_id=a.id AND coalesce((availability.data->>'hidden')::int,0)=0
  WHERE m.campaign_id=$1 AND m.row_status=1 AND m.status=1 AND NOT EXISTS(SELECT 1 FROM flights.records assigned WHERE assigned.kind='assignment' AND assigned.campaign_id=m.campaign_id AND NOT assigned.is_deleted AND (assigned.data->>'billboardId')::bigint=b.id)`
