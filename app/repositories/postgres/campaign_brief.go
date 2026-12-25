@@ -21,9 +21,19 @@ func (r *Campaigns) UpdateBrief(ctx context.Context, id, expected, actor int64, 
 	if _, err = tx.ExecContext(ctx, "SET LOCAL lock_timeout='5s'"); err != nil {
 		return err
 	}
+	if _, err = tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(617230421,$1::integer)`, id); err != nil {
+		return err
+	}
+	var staff bool
+	if err = tx.QueryRowContext(ctx, `SELECT u.active AND role.name='admin' FROM users u JOIN roles role ON role.id=u.role_id WHERE u.id=$1 FOR SHARE OF u`, actor).Scan(&staff); err != nil {
+		return err
+	}
+	if !staff {
+		return services.ErrForbidden
+	}
 	var revision int64
 	var before []byte
-	err = tx.QueryRowContext(ctx, `SELECT b.revision,b.content FROM campaign.briefs b JOIN readmodel.campaigns p ON p.id=b.campaign_id JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE b.campaign_id=$1 AND p.row_status=1 FOR UPDATE OF b`, id).Scan(&revision, &before)
+	err = tx.QueryRowContext(ctx, `SELECT b.revision,b.content FROM campaign.briefs b JOIN readmodel.effective_campaigns p ON p.id=b.campaign_id JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE b.campaign_id=$1 AND p.row_status=1 FOR UPDATE OF b`, id).Scan(&revision, &before)
 	if err != nil {
 		return err
 	}
@@ -57,7 +67,7 @@ func (r *Campaigns) UpdateBrief(ctx context.Context, id, expected, actor int64, 
 
 	var owner, csr int64
 	var title string
-	if err = tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0),p.name FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, id).Scan(&owner, &csr, &title); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0),p.name FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, id).Scan(&owner, &csr, &title); err != nil {
 		return err
 	}
 	if _, err = PublishActivity(ctx, tx, models.ActivityDraft{OperationKey: fmt.Sprintf("campaign:brief:%d:%d", id, revision+1), EventType: "campaign_brief_updated", Category: "sales", SubjectType: "proposal", SubjectID: id, CampaignID: id, ActorID: actor, Title: "Campaign brief updated", Summary: title, Metadata: map[string]any{"proposalTitle": title}, RelatedLegacyUsers: []int64{owner, csr}}); err != nil {
