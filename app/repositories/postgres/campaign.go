@@ -15,10 +15,10 @@ type Campaigns struct{ db *sql.DB }
 func NewCampaigns(db *sql.DB) *Campaigns { return &Campaigns{db: db} }
 
 const campaignColumns = `p.id,p.name,p.title,coalesce(p.agency_id,0),coalesce(agency.name,''),coalesce(p.client_id,0),coalesce(client.name,''),coalesce(p.product_id,0),coalesce(product.name,''),coalesce(p.owner_id,0),coalesce(owner.name,''),coalesce(p.csr_id,0),coalesce(csr.name,''),coalesce(p.contact_id,0),coalesce(p.team_id,0),coalesce(p.plant_id,0),coalesce(p.stage_id,0),coalesce(stage.label,'Status '||p.stage_id::text,''),coalesce(p.job_stage_id,0),coalesce(job.label,''),coalesce(p.row_status,0),coalesce(p.version,0),p.start_raw,p.end_raw,p.start_date::text,p.end_date::text,coalesce((SELECT to_char(d.vendor_due,'YYYY-MM-DD HH24:MI:SS') FROM rfp.campaign_settings d WHERE d.campaign_id=p.id),p.due_raw),coalesce((SELECT to_char(d.client_due,'YYYY-MM-DD HH24:MI:SS') FROM rfp.campaign_settings d WHERE d.campaign_id=p.id),p.client_due_raw),p.created_raw,p.budget,coalesce(p.agency_approval,0),coalesce(p.hide_from_vendors,0)`
-const campaignFrom = `readmodel.campaigns p
+const campaignFrom = `readmodel.effective_campaigns p
  LEFT JOIN directory_companies agency ON agency.id=p.agency_id
  LEFT JOIN directory_companies client ON client.id=p.client_id
- LEFT JOIN readmodel.campaign_products product ON product.snapshot_id=p.snapshot_id AND product.id=p.product_id
+ LEFT JOIN readmodel.effective_campaign_products product ON product.snapshot_id=p.snapshot_id AND product.id=p.product_id
  LEFT JOIN readmodel.campaign_people owner ON owner.snapshot_id=p.snapshot_id AND owner.id=p.owner_id
  LEFT JOIN readmodel.campaign_people csr ON csr.snapshot_id=p.snapshot_id AND csr.id=p.csr_id
  LEFT JOIN readmodel.campaign_stages stage ON stage.snapshot_id=p.snapshot_id AND stage.kind='campaign' AND stage.id=p.stage_id
@@ -135,7 +135,7 @@ func (r *Campaigns) Workspace(ctx context.Context, id int64, q models.CampaignSe
 		return result, err
 	}
 	var brief []byte
-	if err = tx.QueryRowContext(ctx, "SELECT b.content,b.revision,b.updated_at FROM campaign.briefs b JOIN readmodel.campaigns p ON p.id=b.campaign_id WHERE p.snapshot_id=$1 AND p.id=$2", snapshot, id).Scan(&brief, &result.BriefRevision, &result.BriefUpdatedAt); err != nil {
+	if err = tx.QueryRowContext(ctx, "SELECT b.content,b.revision,b.updated_at FROM campaign.briefs b JOIN readmodel.effective_campaigns p ON p.id=b.campaign_id WHERE p.snapshot_id=$1 AND p.id=$2", snapshot, id).Scan(&brief, &result.BriefRevision, &result.BriefUpdatedAt); err != nil {
 		return result, err
 	}
 	// Null source text is empty text; never project source credential/private keys.
