@@ -1,0 +1,12 @@
+business_capability,source,native_behavior_and_limits
+Hold cohort,Proposal::getHoldBillboards; billboard_pop,Flight placement identity; active/retained distinction; dates and vendor prices; 50-row pages with whole-set counts
+Reconfirmation cohort,Proposal::getAvailabilityConfirmationBillboards; handleResubmit,Selected media; all distinct current windows; separate current availability; original quotes and prices retained
+Recipient review,proposal_queueHold.php; proposal_queueAvails.php,Explicit active company availability contacts; frozen prepared notifications; no actual delivery claimed
+Vendor partial replies,Holds\Response::prepare/save,Accepted/declined/backup; reasons and primary expiry; certification; exact current owned rows only
+Production corrections,holdRequest.php; vendor-hold-validation.js,Positive digital pixels; static address plus dimensions or owned retained specification; scoped corrections; no global inventory overwrite
+Shipping and specifications,inc.shipToLocation.php; custom spec document lookup,Inline attributed address creation; dotted private PDF/image uploads; versioned master document links and immutable response snapshots
+Reviewed reset,Legacy developer database clearing,"One vendor and exact selected rows, optional respondent filter; reason/acknowledgement/review proof; new generation retains evidence and blocks old forms"
+Withdraw obsolete tasks,Legacy one-shot hold flags,Reasoned acknowledgement; pending notice cancellation; removed media retained for withdrawal; no contract release
+Retry and audit,Legacy current mutable flags,Actor-wide receipts; source/current proofs; transactional row and common audit/activity; injected failure rolls back publication/reset
+Ownership,Legacy private-key vendor links,Current authenticated membership/contact/owned inventory; foreign vendor denied; changed owner requires explicit reconciliation
+Historical assets and mail,Legacy documents and email queue,Original metadata preserved; private file transfer and actual transport/recovery/history remain explicit gates
