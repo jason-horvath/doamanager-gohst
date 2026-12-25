@@ -1,0 +1,93 @@
+{
+  "verified_at": "2026-12-15T19:12:58.651559+00:00",
+  "checks": {
+    "sendgrid_full_browser": true,
+    "final_backend_and_real_ecdsa_race_tests": true,
+    "existing_smtp_archive_browser": true,
+    "record_accountability_backend_browser": true,
+    "go_all": true,
+    "go_vet": true,
+    "typescript": true,
+    "main_read_only_browser": true,
+    "migrations_main_two": true,
+    "source_php_unchanged": true
+  },
+  "php_head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "source_hashes": {
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9",
+    "includes/class/class.mass_email_queue.php": "15eb2968e863c6b521a16b0318bcf1a9805ec47b23a6229aece9ef03841352d2"
+  },
+  "main": {
+    "verified_at": "2026-12-15T19:11:34.658Z",
+    "read_only": true,
+    "admin_email_screen_status": 200,
+    "live_sending_disabled": true,
+    "provider_events": 0,
+    "active_suppressions": 0,
+    "source_document_descriptors": 33889,
+    "retained_attachment_files": 0,
+    "transfer_jobs": 0,
+    "source_campaign": 26680,
+    "archive_messages": 722,
+    "page_rows": 50,
+    "credentials_redacted": true,
+    "mobile_contained": true,
+    "page_errors": []
+  },
+  "browser": {
+    "verified_at": "2026-12-15T19:09:19.458Z",
+    "admin_navigation_encrypted_redacted": true,
+    "public_key_setup_in_app": true,
+    "sandbox_no_delivery": true,
+    "retained_request_sha256": "fbda6197ae5e978a604fda308312bb2cf93fd63ab422d6e524bb5e69f44632e8",
+    "signed_webhook_no_session_required": true,
+    "unsigned_callback_denied": true,
+    "duplicate_out_of_order_events": true,
+    "machine_opens_labelled": true,
+    "private_scoped_attachment_download": true,
+    "dotted_upload_version_replacement": true,
+    "csrf_ack_required": true,
+    "vendor_denied": true,
+    "mobile_contained": true,
+    "contextual_typescript": true,
+    "page_errors": [],
+    "exact_retained_request_received_by_local_provider": true
+  },
+  "backend": {
+    "bounded_http429_exact_retry": true,
+    "browser_archive": 100,
+    "browser_rfp": 1000000010013,
+    "cross_campaign_file_denied": true,
+    "duplicate_events_idempotent": true,
+    "encrypted_admin_credentials": true,
+    "group_scope_and_reviewed_clearance": true,
+    "immutable_evidence": true,
+    "lease_fencing_and_admin_revocation": true,
+    "machine_open_distinct": true,
+    "missing_source_explicit": true,
+    "older_retained_version_download": true,
+    "out_of_order_delivery_preserved": true,
+    "root_drift_pause_resume_cancel": true,
+    "sandbox_no_delivery": true,
+    "server_error_reconciliation": true,
+    "signed_recipient_bound_webhook": true,
+    "source_document": 8,
+    "unknown_not_replayed_provider_proof_reconciles": true,
+    "verified_private_copy": true,
+    "versioned_upload_idempotent_stale_guard": true
+  },
+  "main_native_envelopes": 0,
+  "main_delivery_jobs": 0,
+  "main_archived_messages": 638089,
+  "new_migrations": [
+    "2026_12_15_130000_sendgrid_operations.sql",
+    "2026_12_15_140000_mail_archive_assets.sql"
+  ],
+  "no_real_provider_requests": true,
+  "api_key_and_verification_setup": "Admin \u2192 Email delivery & files (/admin/email)",
+  "limitations": [
+    "Live sending disabled pending saved credentials/account/domain setup and explicit activation",
+    "Original historical bytes require available source folder or approved uploads; 33889 descriptors are not file-transfer claims",
+    "Remaining purpose adapters, explicit staff copies/outgoing attachment policies, legacy spreadsheet response and independent worker monitoring remain separate work"
+  ]
+}
