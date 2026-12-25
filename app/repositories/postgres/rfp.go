@@ -19,8 +19,8 @@ type RFPs struct{ db *sql.DB }
 
 func NewRFPs(db *sql.DB) *RFPs { return &RFPs{db} }
 
-const rfpColumns = `coalesce((SELECT to_char(d.vendor_due,'YYYY-MM-DD HH24:MI:SS') FROM rfp.campaign_settings d WHERE d.campaign_id=q.campaign_id),p.due_raw),q.native,q.id,q.campaign_id,q.company_id,coalesce(p.name,''),c.name,q.state,q.revision,q.message,q.note,q.decline_reason,q.updated_at,q.submitted_at,(SELECT count(*) FROM rfp.delivery_outbox o WHERE o.request_id=q.id AND o.state='held')`
-const rfpFrom = `rfp.requests q JOIN crm.companies c ON c.id=q.company_id JOIN legacy.current_snapshot snap ON true JOIN readmodel.campaigns p ON p.snapshot_id=snap.snapshot_id AND p.id=q.campaign_id`
+const rfpColumns = `coalesce((SELECT to_char(d.vendor_due,'YYYY-MM-DD HH24:MI:SS') FROM rfp.campaign_settings d WHERE d.campaign_id=q.campaign_id),p.due_raw),q.native,q.id,q.campaign_id,q.company_id,coalesce(p.name,''),c.name,q.state,q.revision,q.message,q.note,q.decline_reason,q.updated_at,q.submitted_at,(SELECT count(*)FROM mail_queue.envelopes e LEFT JOIN confirmation.deliveries d ON d.notice_id=e.id WHERE e.origin='rfp'AND e.request_id=q.id AND e.state='prepared'AND d.notice_id IS NULL)`
+const rfpFrom = `rfp.requests q JOIN crm.companies c ON c.id=q.company_id JOIN legacy.current_snapshot snap ON true JOIN readmodel.effective_campaigns p ON p.snapshot_id=snap.snapshot_id AND p.id=q.campaign_id`
 
 func scanRFP(row scanner) (models.RFPRequest, error) {
 	var p models.RFPRequest
@@ -57,12 +57,12 @@ func campaignRFPState(ctx context.Context, tx *sql.Tx, campaign int64) (int64, m
 	var s int64
 	var stage, row, hidden int
 	var rules, complete bool
-	err := tx.QueryRowContext(ctx, `SELECT p.snapshot_id,p.name,coalesce(c.name,''),p.start_raw,p.end_raw,coalesce(to_char(settings.vendor_due,'YYYY-MM-DD HH24:MI:SS'),p.due_raw),coalesce(to_char(settings.client_due,'YYYY-MM-DD HH24:MI:SS'),p.client_due_raw),coalesce((SELECT string_agg(DISTINCT coalesce(nullif(m.short_name,''),m.name),' · ') FROM readmodel.campaign_markets cm JOIN readmodel.markets m ON m.snapshot_id=cm.snapshot_id AND m.id=cm.market_id WHERE cm.snapshot_id=p.snapshot_id AND cm.campaign_id=p.id),''),coalesce((SELECT string_agg(t.data->>'content',', ' ORDER BY t.source_id) FROM readmodel.rfp_campaign_rules rr JOIN legacy.records t ON t.snapshot_id=rr.snapshot_id AND t.source_table='lu_advertisingtype' AND t.source_id=ANY(rr.format_ids) WHERE rr.snapshot_id=p.snapshot_id AND rr.campaign_id=p.id),''),coalesce(br.content->>'rfpSpecifics',p.brief->>'rfpSpecifics',''),coalesce(br.content->>'targetAudienceDetails',p.brief->>'targetAudienceDetails',''),coalesce(p.stage_id,0),coalesce(p.row_status,0),coalesce(p.hide_from_vendors,0),(SELECT (metadata->>'version')::integer>=5 FROM legacy.snapshots WHERE id=p.snapshot_id),EXISTS(SELECT 1 FROM readmodel.campaign_markets cm WHERE cm.snapshot_id=p.snapshot_id AND cm.campaign_id=p.id) FROM readmodel.campaigns p JOIN legacy.current_snapshot current ON current.snapshot_id=p.snapshot_id LEFT JOIN crm.companies c ON c.id=p.client_id LEFT JOIN campaign.briefs br ON br.campaign_id=p.id LEFT JOIN rfp.campaign_settings settings ON settings.campaign_id=p.id WHERE p.id=$1`, campaign).Scan(&s, &b.Name, &b.Client, &b.Start, &b.End, &b.Due, &b.ClientDue, &b.Markets, &b.Formats, &b.Specifics, &b.Audience, &stage, &row, &hidden, &complete, &rules)
+	err := tx.QueryRowContext(ctx, `SELECT p.snapshot_id,p.name,coalesce(c.name,''),p.start_raw,p.end_raw,coalesce(to_char(settings.vendor_due,'YYYY-MM-DD HH24:MI:SS'),p.due_raw),coalesce(to_char(settings.client_due,'YYYY-MM-DD HH24:MI:SS'),p.client_due_raw),coalesce((SELECT string_agg(DISTINCT coalesce(nullif(m.short_name,''),m.name),' · ') FROM readmodel.effective_campaign_markets cm JOIN readmodel.markets m ON m.snapshot_id=cm.snapshot_id AND m.id=cm.market_id WHERE cm.snapshot_id=p.snapshot_id AND cm.campaign_id=p.id),''),coalesce((SELECT string_agg(t.data->>'content',', ' ORDER BY t.source_id) FROM readmodel.effective_rfp_campaign_rules rr JOIN legacy.records t ON t.snapshot_id=rr.snapshot_id AND t.source_table='lu_advertisingtype' AND t.source_id=ANY(rr.format_ids) WHERE rr.snapshot_id=p.snapshot_id AND rr.campaign_id=p.id),''),coalesce(br.content->>'rfpSpecifics',p.brief->>'rfpSpecifics',''),coalesce(br.content->>'targetAudienceDetails',p.brief->>'targetAudienceDetails',''),coalesce(p.stage_id,0),coalesce(p.row_status,0),coalesce(p.hide_from_vendors,0),(SELECT (metadata->>'version')::integer>=5 FROM legacy.snapshots WHERE id=p.snapshot_id),EXISTS(SELECT 1 FROM readmodel.effective_campaign_markets cm WHERE cm.snapshot_id=p.snapshot_id AND cm.campaign_id=p.id) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot current ON current.snapshot_id=p.snapshot_id LEFT JOIN crm.companies c ON c.id=p.client_id LEFT JOIN campaign.briefs br ON br.campaign_id=p.id LEFT JOIN rfp.campaign_settings settings ON settings.campaign_id=p.id WHERE p.id=$1`, campaign).Scan(&s, &b.Name, &b.Client, &b.Start, &b.End, &b.Due, &b.ClientDue, &b.Markets, &b.Formats, &b.Specifics, &b.Audience, &stage, &row, &hidden, &complete, &rules)
 	if err != nil {
 		return s, b, "", notVendorFound(err)
 	}
 	var content []byte
-	if err = tx.QueryRowContext(ctx, `SELECT coalesce(br.content,p.brief),p.budget,coalesce(original.data->>'hardTakeDownDate',''),coalesce(cx.coverage,'') FROM readmodel.campaigns p LEFT JOIN campaign.briefs br ON br.campaign_id=p.id LEFT JOIN readmodel.campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.id JOIN legacy.records original ON original.snapshot_id=p.snapshot_id AND original.source_table='proposal' AND original.source_id=p.id WHERE p.snapshot_id=$1 AND p.id=$2`, s, campaign).Scan(&content, &b.Budget, &b.HardTakeDown, &b.Coverage); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT coalesce(br.content,p.brief),p.budget,coalesce(original.data->>'hardTakeDownDate',''),coalesce(cx.coverage,'') FROM readmodel.effective_campaigns p LEFT JOIN campaign.briefs br ON br.campaign_id=p.id LEFT JOIN readmodel.effective_campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.id JOIN campaign.effective original ON original.snapshot_id=p.snapshot_id AND original.source_table='proposal' AND original.source_id=p.id WHERE p.snapshot_id=$1 AND p.id=$2`, s, campaign).Scan(&content, &b.Budget, &b.HardTakeDown, &b.Coverage); err != nil {
 		return s, b, "", err
 	}
 	var fields map[string]string
@@ -257,7 +257,7 @@ func rfpAudit(ctx context.Context, tx *sql.Tx, a models.StaffProfile, q models.R
 }
 func rfpActivity(ctx context.Context, tx *sql.Tx, a models.StaffProfile, q models.RFPRequest, kind, title string) error {
 	var owner, csr int64
-	if err := tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot c ON c.snapshot_id=p.snapshot_id WHERE p.id=$1`, q.CampaignID).Scan(&owner, &csr); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot c ON c.snapshot_id=p.snapshot_id WHERE p.id=$1`, q.CampaignID).Scan(&owner, &csr); err != nil {
 		return err
 	}
 	category := "vendor"
@@ -404,12 +404,19 @@ func createRFPTx(ctx context.Context, tx *sql.Tx, a models.StaffProfile, campaig
 	if err != nil {
 		return out, err
 	}
+	subject := strings.TrimSpace(c.Subject)
+	if subject == "" {
+		subject = "New RFP · " + b.Name
+	}
+	if len([]rune(subject)) > 250 {
+		subject = string([]rune(subject)[:250])
+	}
 	for i, v := range recipients {
 		var owner any
 		if i == 0 {
-			_ = tx.QueryRowContext(ctx, `SELECT owner_id FROM readmodel.campaigns WHERE snapshot_id=$1 AND id=$2`, s, campaign).Scan(&owner)
+			_ = tx.QueryRowContext(ctx, `SELECT owner_id FROM readmodel.effective_campaigns WHERE snapshot_id=$1 AND id=$2`, s, campaign).Scan(&owner)
 		}
-		if _, err = tx.ExecContext(ctx, `INSERT INTO rfp.delivery_outbox(request_id,request_revision,contact_id,recipient_email,recipient_name,from_account_id,cc_owner_id,subject,message,portal_path,payload) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`, id, out.Revision, v.ID, v.Email, v.Name, a.ID, owner, "New RFP · "+b.Name, c.Message, fmt.Sprintf("/portal/companies/%d/rfps/%d", company, id), rfpBriefJSON(b)); err != nil {
+		if _, err = tx.ExecContext(ctx, `INSERT INTO rfp.delivery_outbox(request_id,request_revision,contact_id,recipient_email,recipient_name,from_account_id,cc_owner_id,subject,message,portal_path,payload) VALUES($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11)`, id, out.Revision, v.ID, v.Email, v.Name, a.ID, owner, subject, c.Message, fmt.Sprintf("/portal/companies/%d/rfps/%d", company, id), rfpBriefJSON(b)); err != nil {
 			return out, err
 		}
 	}
@@ -470,6 +477,9 @@ func (r *RFPs) Deadlines(ctx context.Context, a models.StaffProfile, campaign in
 	if err = verifyRFPStaff(ctx, tx, a); err != nil {
 		return err
 	}
+	if _, err = tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock(617230421,$1::integer)`, campaign); err != nil {
+		return err
+	}
 	if _, err = tx.ExecContext(ctx, `SELECT pg_advisory_xact_lock($1)`, campaign+711170300000); err != nil {
 		return err
 	}
@@ -482,11 +492,11 @@ func (r *RFPs) Deadlines(ctx context.Context, a models.StaffProfile, campaign in
 		return services.ErrConflict
 	}
 	var oldVendor, oldClient string
-	if err = tx.QueryRowContext(ctx, `SELECT p.due_raw,p.client_due_raw FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1 AND p.row_status=1`, campaign).Scan(&oldVendor, &oldClient); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT p.due_raw,p.client_due_raw FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1 AND p.row_status=1`, campaign).Scan(&oldVendor, &oldClient); err != nil {
 		return notVendorFound(err)
 	}
 	if existing > 0 {
-		if err = tx.QueryRowContext(ctx, `SELECT vendor_due::text,client_due::text FROM rfp.campaign_settings WHERE campaign_id=$1`, campaign).Scan(&oldVendor, &oldClient); err != nil {
+		if err = tx.QueryRowContext(ctx, `SELECT coalesce(vendor_due::text,''),coalesce(client_due::text,'') FROM rfp.campaign_settings WHERE campaign_id=$1`, campaign).Scan(&oldVendor, &oldClient); err != nil {
 			return err
 		}
 	}
@@ -499,7 +509,7 @@ func (r *RFPs) Deadlines(ctx context.Context, a models.StaffProfile, campaign in
 	}
 	var owner, csr int64
 	var title string
-	if err = tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&title, &owner, &csr); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&title, &owner, &csr); err != nil {
 		return err
 	}
 	if _, err = PublishActivity(ctx, tx, models.ActivityDraft{OperationKey: fmt.Sprintf("rfp:deadlines:%d:%d", campaign, existing+1), EventType: "proposal_updated", Category: "sales", SubjectType: "proposal", SubjectID: campaign, CampaignID: campaign, ActorID: a.ID, Title: "RFP deadlines updated", Summary: title, RelatedLegacyUsers: []int64{owner, csr}, Metadata: map[string]any{"changes": []map[string]string{{"label": "Vendor RFP due", "old": oldVendor, "new": c.VendorDue}, {"label": "Client RFP deadline", "old": oldClient, "new": c.ClientDue}}}}); err != nil {
@@ -556,7 +566,7 @@ func (r *RFPs) PublishBatch(ctx context.Context, a models.StaffProfile, campaign
 		if len(contacts) == 0 {
 			return out, rfpError(fmt.Sprintf("Choose availability recipients for vendor #%d before publishing.", target.CompanyID))
 		}
-		q, e := createRFPTx(ctx, tx, a, campaign, target.CompanyID, models.RFPCreate{Revision: target.Revision, ContactIDs: contacts, Message: c.Message}, false)
+		q, e := createRFPTx(ctx, tx, a, campaign, target.CompanyID, models.RFPCreate{Revision: target.Revision, ContactIDs: contacts, Message: c.Message, Subject: c.Subject}, false)
 		if e != nil {
 			var validation *services.ValidationError
 			if errors.As(e, &validation) {
