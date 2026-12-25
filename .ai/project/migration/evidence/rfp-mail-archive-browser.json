@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-12-15T19:12:02.797Z",
+  "historical_pagination_filters_types": true,
+  "csv_full_set_formula_safe": true,
+  "deleted_zero_date_source_preserved": true,
+  "original_json_download": true,
+  "archive_preview_sandbox_no_scripts_tracking": true,
+  "attachment_descriptors_explicit": true,
+  "cross_campaign_denied": true,
+  "rfp_shared_review_to_acceptance": true,
+  "retained_mime_sha256": "6696f85fafebfd0e377808b9975d82e3d4383a8869065e7c42a222b7b8eea5c7",
+  "sendgrid_settings_guidance": true,
+  "vendor_denied_all_history_routes": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "exact_retained_mime_received_by_trusted_tls_fixture": true
+}
