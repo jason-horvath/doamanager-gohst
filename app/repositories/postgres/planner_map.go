@@ -48,7 +48,7 @@ func (r *Planner) MapWorkbench(ctx context.Context, a models.StaffProfile, c, id
 	if e = json.Unmarshal(raw, &frozen); e != nil {
 		return out, e
 	}
-	if len(frozen.Current) > 2000 || len(frozen.Anchors) > 2000 || len(frozen.BaselineBoards) > 2000 {
+	if len(frozen.Current) > 2000 || len(frozen.Anchors) > 100000 || len(frozen.BaselineBoards) > 2000 {
 		return out, plannerProblem("Map context exceeds its capture bound. Create a narrowed run.")
 	}
 	out.BaselineFrozen = frozen.BaselineVersion == 1
@@ -145,6 +145,7 @@ func (r *Planner) MapWorkbench(ctx context.Context, a models.StaffProfile, c, id
 			out.Boards[i].Longitude = nil
 		}
 	}
+	planner.FocusMapAnchors(&out)
 	out.Warnings = append(out.Warnings, "Frozen candidates and proposal baseline only. Context rows do not establish vendor availability and cannot be checked from this map. Current response/reference discovery is separate. Boundary exploration remains separate from the captured planning decision.")
 	return out, nil
 }
