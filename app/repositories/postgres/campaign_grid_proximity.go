@@ -5,8 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"gohst/app/grid"
-	"math"
-	"sort"
+	"gohst/app/proximity"
 	"strconv"
 	"strings"
 )
@@ -21,30 +20,13 @@ func gridProximity(ctx context.Context, tx *sql.Tx, c int64, s *grid.Sheet, fiel
 	if !needed {
 		return nil
 	}
-	type target struct {
-		name, address, city, state, number string
-		lat, lon                           float64
-	}
-	targets := []target{}
-	rows, e := tx.QueryContext(ctx, `SELECT DISTINCT coalesce(l.data->>'locationName',''),coalesce(l.data->>'address',''),coalesce(l.data->>'city',''),coalesce(st.code,''),coalesce(l.data->>'locationNumber',''),(l.data->>'latitude')::numeric,(l.data->>'longitude')::numeric FROM grid_source.source l JOIN grid_source.import imp ON imp.snapshot_id=l.snapshot_id JOIN readmodel.campaign_locations pl ON pl.location_list_id=(l.data->>'locationListId')::bigint JOIN legacy.current_snapshot cs ON cs.snapshot_id=pl.snapshot_id JOIN readmodel.location_lists ll ON ll.snapshot_id=cs.snapshot_id AND ll.id=pl.location_list_id AND ll.row_status=1 LEFT JOIN crm.states st ON st.id=(l.data->>'state')::bigint WHERE pl.campaign_id=$1 AND l.source_table='location' AND l.data->>'rowStatus'='1' AND (l.data->>'latitude')::numeric BETWEEN -90 AND 90 AND (l.data->>'longitude')::numeric BETWEEN -180 AND 180 LIMIT 10001`, c)
+	campaign, e := flightCampaign(ctx, tx, c, false)
 	if e != nil {
 		return e
 	}
-	for rows.Next() {
-		var t target
-		if e = rows.Scan(&t.name, &t.address, &t.city, &t.state, &t.number, &t.lat, &t.lon); e != nil {
-			rows.Close()
-			return e
-		}
-		targets = append(targets, t)
-	}
-	e = rows.Err()
-	rows.Close()
+	scope, e := targetScopeTx(ctx, tx, campaign, "grid")
 	if e != nil {
 		return e
-	}
-	if len(targets) > 10000 || len(targets)*len(s.Rows) > 50000000 {
-		return mediaProblem("This proximity source is too large. Reduce the source scope or omit proximity fields; no rows were dropped.")
 	}
 	var radius sql.NullFloat64
 	if e = tx.QueryRowContext(ctx, `SELECT nullif(content->>'locationRadius1','')::numeric FROM campaign.briefs WHERE campaign_id=$1`, c).Scan(&radius); e != nil {
@@ -59,76 +41,58 @@ func gridProximity(ctx context.Context, tx *sql.Tx, c int64, s *grid.Sheet, fiel
 	if !latok || !lonok {
 		return nil
 	}
-	join := func(v ...string) string {
-		out := []string{}
-		for _, x := range v {
-			if x = strings.TrimSpace(x); x != "" {
-				out = append(out, x)
-			}
-		}
-		return strings.Join(out, ", ")
-	}
-	for _, row := range s.Rows {
-		if e = ctx.Err(); e != nil {
-			return e
-		}
+	points := []proximity.InputPoint{}
+	for i, row := range s.Rows {
 		lat, e1 := strconv.ParseFloat(row[latidx], 64)
 		lon, e2 := strconv.ParseFloat(row[lonidx], 64)
-		if e1 != nil || e2 != nil || lat < -90 || lat > 90 || lon < -180 || lon > 180 {
-			continue
+		if e1 == nil && e2 == nil && proximity.Valid(proximity.Point{Latitude: lat, Longitude: lon}) {
+			points = append(points, proximity.InputPoint{ID: int64(i), Latitude: lat, Longitude: lon})
 		}
-		nearest := math.Inf(1)
-		chosen := -1
-		within := map[string]bool{}
-		for i, t := range targets {
-			r := math.Pi / 180
-			a := math.Sin((t.lat - lat) * r / 2)
-			b := math.Sin((t.lon - lon) * r / 2)
-			h := a*a + math.Cos(lat*r)*math.Cos(t.lat*r)*b*b
-			distance := 2 * 6370986 * math.Asin(math.Sqrt(min(1, max(0, h)))) / 1609.34
-			if distance < nearest {
-				nearest = distance
-				chosen = i
-			}
-			if radius.Valid && radius.Float64 > 0 && distance <= radius.Float64 && strings.TrimSpace(t.name) != "" {
-				within[t.name] = true
-			}
+	}
+	// Nearest labels and all matching names are looked up in batches on the server.
+	matches, e := lookupProximityTx(ctx, tx, "grid", scope, points, 0, false)
+	if e != nil {
+		return e
+	}
+	ranges := map[int64]string{}
+	if radius.Valid && radius.Float64 > 0 {
+		ranges, e = proximityNamesTx(ctx, tx, "grid", scope, points, radius.Float64)
+		if e != nil {
+			return e
 		}
+	}
+	for i, row := range s.Rows {
 		set := func(h, v string) {
-			if i, ok := idx[h]; ok {
-				row[i] = v
+			if col, ok := idx[h]; ok {
+				row[col] = v
 			}
 		}
-		if chosen >= 0 {
-			t := targets[chosen]
-			address := join(t.address, t.city, t.state)
-			display := strings.TrimSpace(t.name)
-			full := address
-			withAddress := address
+		// Clear stale supplied values when coordinates or linked targets are absent.
+		for _, h := range []string{"Distance to Closest Location", "Closest Location", "Closest Location Full", "Closest Location with Address", "Closest Location #", "Closest Location and Distance", "Locations In Range"} {
+			set(h, "")
+		}
+		m := matches[int64(i)]
+		if m.Miles != nil {
+			display := strings.TrimSpace(m.Name)
+			full, withAddress := m.Address, m.Address
 			if display != "" {
 				full = display
-				if address != "" {
-					full += ": " + address
-					withAddress = display + ", " + address
-				} else {
-					withAddress = display
+				withAddress = display
+				if m.Address != "" {
+					full += ": " + m.Address
+					withAddress += ", " + m.Address
 				}
 			} else {
-				display = address
+				display = m.Address
 			}
-			set("Distance to Closest Location", fmt.Sprintf("%.1f", nearest))
+			set("Distance to Closest Location", fmt.Sprintf("%.1f", *m.Miles))
 			set("Closest Location", display)
-			set("Closest Location Full", fmt.Sprintf("%.2f miles from %s", nearest, full))
+			set("Closest Location Full", fmt.Sprintf("%.2f miles from %s", *m.Miles, full))
 			set("Closest Location with Address", withAddress)
-			set("Closest Location #", t.number)
-			set("Closest Location and Distance", fmt.Sprintf("%.2f miles from %s", nearest, display))
+			set("Closest Location #", m.Number)
+			set("Closest Location and Distance", fmt.Sprintf("%.2f miles from %s", *m.Miles, display))
 		}
-		names := []string{}
-		for name := range within {
-			names = append(names, name)
-		}
-		sort.Strings(names)
-		set("Locations In Range", strings.Join(names, ", "))
+		set("Locations In Range", ranges[int64(i)])
 	}
 	return nil
 }
