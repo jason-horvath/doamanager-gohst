@@ -53,7 +53,7 @@ func preparationInputTx(ctx context.Context, tx *sql.Tx, a models.StaffProfile, 
 	if e != nil && e != sql.ErrNoRows {
 		return out, e
 	}
-	e = tx.QueryRowContext(ctx, `SELECT coalesce(data->>'quickbooksInvoiceUnitIdPreference','DOA_UNIT_ID') FROM legacy.records WHERE snapshot_id=$1 AND source_table='proposal' AND source_id=$2`, out.Billing.Source.Snapshots[0], c).Scan(&out.SourcePreference)
+	e = tx.QueryRowContext(ctx, `SELECT coalesce(data->>'quickbooksInvoiceUnitIdPreference','DOA_UNIT_ID') FROM campaign.effective WHERE snapshot_id=$1 AND source_table='proposal' AND source_id=$2`, out.Billing.Source.Snapshots[0], c).Scan(&out.SourcePreference)
 	if e != nil && e != sql.ErrNoRows {
 		return out, e
 	}
