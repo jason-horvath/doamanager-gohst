@@ -1,0 +1,102 @@
+{
+  "verified_at": "2026-12-14T22:32:40.779605+00:00",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "original_worktree_clean": true,
+    "hashes": {
+      "summaryProposal_locations.php": "69110a1a3f585564dd51942c60525f8cbf1fd5237e80a4b2fc79e3d5547f6c88",
+      "search_locationLists.php": "fea7871ac1aafcfc1fd500e88a7ad184fad501090deb16c380f454afde1e91c6",
+      "edit_locationList.php": "b69e1e0de140b6b9cc575ff15ad683a7c0b1f613e20bf0f4c70ce46c2749117c",
+      "edit_location.php": "d4cf769d4d545fe0c94f4e6dc0cfbadd20bcfbf6f67bc74dcfd1935c96280684",
+      "locationlist_stream.php": "266b50757939a37753c074ebd2ab388a8012138b7fb01e8fdfca19ebe193b4e4",
+      "import_locations.php": "52be824334778d26aa70d1c8bfbd0c74085eb4b2b69c8d34373a1952401c2ab6",
+      "addnewlocationsToList.php": "dbb8676c0eb20e016eab2a7fa956571af88ee6e1ed6e4d72f38590e4c7a21651",
+      "api/locations.php": "f2bfd77d3095fbcd01c3bb5816f8bbdf835e813cbe7285b4af282cd35e95d282",
+      "includes/class/class.locationlist.php": "5f09f6700521380a0913761da39c0185a2df814f2dc4796e6bf99c58aba8c58d",
+      "includes/class/class.location.php": "a64cad11aa5ad32cd6523a0a13c6a72e509b78f8c4e8b7029a352e0dcae3e72d"
+    }
+  },
+  "fresh_migrations": 100,
+  "scope": "In-campaign reusable client/shared location libraries, inline point management, reviewed atomic file imports, lifecycle, user history and fresh downstream inputs. Explicit provider geocoding remains separate.",
+  "checks": {
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_vite": true,
+    "quoted_csv_multiline_utf8_bom": true,
+    "xlsx_zero_masks_and_coordinate_precision": true,
+    "source_creation_dates_authors_not_invented": true,
+    "shared_confirmation_and_independent_client_copy": true,
+    "explicit_automation_classification": true,
+    "independent_stale_association_proofs": true,
+    "orphan_source_association_repair": true,
+    "concurrent_command_retries_create_once": true,
+    "duplicate_create_id_bypass_rejected": true,
+    "full_review_all_invalid_blocks_apply": true,
+    "injected_database_failure_atomic_rollback": true,
+    "private_original_download_and_redacted_dto": true,
+    "native_record_actor_time_revision_and_reason": true,
+    "indexed_source_native_nearest_and_radius": true,
+    "planner_signal_gemini_explorer_map_purchase_browser_regression": 10,
+    "record_accountability_schema_and_browser_regression": true,
+    "main_read_only_business_data": true,
+    "original_php_checkout_unchanged": true,
+    "no_paid_provider_calls_or_emails": true
+  },
+  "browser": {
+    "inlineCreation": true,
+    "inlinePointEdit": true,
+    "dottedUpload": true,
+    "quotedCSV": true,
+    "leadingZeroIdentifiers": true,
+    "duplicateReview": true,
+    "atomicApply": true,
+    "privateOriginal": true,
+    "bulkArchiveRestore": true,
+    "userTracking": true,
+    "responsive": true,
+    "scopedTypeScript": true,
+    "noBrowserErrors": true
+  },
+  "load": {
+    "boards": 2500,
+    "original_targets": 13000,
+    "source_kernel_ms": 313.711,
+    "native_targets": 13002,
+    "native_kernel_ms": 329.257833,
+    "import_review_apply_rows": 13000,
+    "import_review_apply_with_go_race_seconds": 14.06496775,
+    "page_module_kb": 4.44
+  },
+  "main": {
+    "readOnlyBusinessData": true,
+    "status": 200,
+    "sourceSnapshot": 1,
+    "eligibleLibrary": 46,
+    "boundedLists": 46,
+    "linkedLists": 1,
+    "activePoints": 18984,
+    "missingCoordinates": 2,
+    "boundedPoints": 50,
+    "libraryMs": 369.64,
+    "selectedListMs": 437.39,
+    "mobileContained": true,
+    "noBrowserErrors": true,
+    "noProviderCalls": true
+  },
+  "main_preservation": {
+    "core_snapshot": 7,
+    "location_snapshot": 1,
+    "grid_snapshot": 1,
+    "planner_exclusion_snapshot": 1,
+    "native_lists": 0,
+    "native_points": 0,
+    "native_links": 0,
+    "native_imports": 0,
+    "native_receipts": 0,
+    "geocoding_candidates": 0
+  },
+  "remaining": [
+    "Explicit provider-backed geocoding candidate/review workflow; manual coordinates and reviewed coordinate imports are available.",
+    "Historical asset transfer and broader proposal commercial/lifecycle work retain their own source gates."
+  ]
+}
