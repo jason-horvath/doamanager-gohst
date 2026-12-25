@@ -37,7 +37,7 @@ func plannerAudience(ctx context.Context, tx *sql.Tx, s *planner.Snapshot) error
 		s.AudienceRatingsRange = 1
 	}
 	if s.AudienceID == 0 && snapshot.Valid {
-		e := tx.QueryRowContext(ctx, `SELECT (data->>'demoId')::bigint FROM grid_source.source WHERE snapshot_id=$1 AND source_table='proposal_tab' AND (data->>'proposalId')::bigint=$2 ORDER BY source_id LIMIT 1`, snapshot.Int64, s.Campaign.ID).Scan(&s.AudienceID)
+		e := tx.QueryRowContext(ctx, `SELECT (data->>'demoId')::bigint FROM campaign.effective_audiences WHERE $1::bigint>=0 AND campaign_id=$2 ORDER BY id LIMIT 1`, snapshot.Int64, s.Campaign.ID).Scan(&s.AudienceID)
 		if e != nil && e != sql.ErrNoRows {
 			return e
 		}
