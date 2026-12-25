@@ -1,0 +1,11 @@
+{
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "worktree_unchanged": true,
+  "sha256": {
+    "edit_location.php": "d4cf769d4d545fe0c94f4e6dc0cfbadd20bcfbf6f67bc74dcfd1935c96280684",
+    "includes/class/class.location.php": "a64cad11aa5ad32cd6523a0a13c6a72e509b78f8c4e8b7029a352e0dcae3e72d",
+    "includes/class/class.radarClient.php": "f3aa3ec7e8ea4e9c4266fbfb757d44ab9c32d725ecc206f8ed87a84445562dd9",
+    "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6",
+    "summaryProposal_locations.php": "69110a1a3f585564dd51942c60525f8cbf1fd5237e80a4b2fc79e3d5547f6c88"
+  }
+}
