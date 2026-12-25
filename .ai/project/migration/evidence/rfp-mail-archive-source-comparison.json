@@ -1,0 +1,96 @@
+{
+  "source_current_counts": {
+    "rows": 638089,
+    "sent": 631195,
+    "opened": 195,
+    "queued": 638089,
+    "states": {
+      "legacy_sent": 630868,
+      "legacy_failed": 0,
+      "legacy_deleted": 4779,
+      "legacy_pending": 2442
+    }
+  },
+  "independent_source_and_retained_payload_samples": [
+    {
+      "id": 255799,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 300000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 400000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 500000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 600000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 700000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 800000,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    },
+    {
+      "id": 893892,
+      "exact_source_json_sha256_matches": true,
+      "retained_bytes_match": true
+    }
+  ],
+  "original_mysql_read_only": true,
+  "derived_source_counts_after_fractional_date_reconciliation": {
+    "rows": 638089,
+    "queued": 638089,
+    "sent": 631195,
+    "opened": 195,
+    "states": {
+      "legacy_deleted": 4779,
+      "legacy_pending": 2442,
+      "legacy_sent": 630868,
+      "legacy_failed": 0
+    }
+  },
+  "whole_source_timestamp_and_state_counts_match": true,
+  "immutable_projection_repair_history": {
+    "version": 2,
+    "source_digest": "684852ce2f74d4848f1a7831bc33171259e154c735a11bbf3017a94b756ca6da",
+    "reason": "Recognize MySQL fractional-second timestamps; original payloads and native delivery evidence remain unchanged.",
+    "actor_label": "Mail archive projection CLI",
+    "created_at": "2026-12-15T16:15:06.850101+00:00",
+    "before_counts": {
+      "sent": 0,
+      "opened": 0,
+      "queued": 0,
+      "states": {
+        "legacy_deleted": 4779,
+        "legacy_pending": 633310
+      }
+    },
+    "after_counts": {
+      "sent": 631195,
+      "opened": 195,
+      "queued": 638089,
+      "states": {
+        "legacy_sent": 630868,
+        "legacy_deleted": 4779,
+        "legacy_pending": 2442
+      }
+    }
+  }
+}
