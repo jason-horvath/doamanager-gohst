@@ -1,0 +1,83 @@
+{
+  "verified_at": "2026-12-15T01:23:21.831075+00:00",
+  "scope": "Requested proposal media formats; remaining commercial/lifecycle/duplication work is pending",
+  "isolated_database_guard": "doamanager_slice_test_ prefix, fresh migrations, disposable account, dropped after acceptance",
+  "migrations": 103,
+  "checks": {
+    "all_go_tests": "passed",
+    "go_vet": "passed",
+    "strict_typescript_and_frontend_boundary": "passed",
+    "vite_production_build": "passed",
+    "service_validation": "passed",
+    "postgres_race_workflow": "passed",
+    "production_chrome": "passed",
+    "no_script_html": "passed",
+    "stale_browser_409": "passed",
+    "csrf": "passed",
+    "mobile_no_overflow": "passed",
+    "bundle_isolation": "passed"
+  },
+  "database_cases": [
+    "source duplicates/inactive/unresolved references retained",
+    "current RFP brief and coverage use native preferences",
+    "exact preview impacts for lost and gained inventory",
+    "preserve source rows, custom contacts, published recipient envelopes, selected media and saved drafts",
+    "no automatic mail queued",
+    "review token required",
+    "no-op suppresses revisions",
+    "empty selection explicitly means unrestricted formats",
+    "changed source catalog or live eligibility rejects stale review",
+    "concurrent saves yield one success and one conflict",
+    "missing proposal resolves to not found",
+    "vendor, disabled and stale-auth accounts denied",
+    "archived campaign and incomplete source cannot edit",
+    "append-only actor/reason before/after evidence"
+  ],
+  "page_entry": {
+    "file": "static/dist/js/campaignFormats.DPnJ5goN.js",
+    "bytes": 1656,
+    "unrelated_map_planner_editor_entries_loaded": false
+  },
+  "main_read_only_inspection": {
+    "readOnlyBusinessData": true,
+    "campaign": 17210,
+    "status": 200,
+    "editable": true,
+    "revision": 0,
+    "sourceSelectedFormats": 2,
+    "catalogOptions": 28,
+    "eligibleBoards": 1430,
+    "eligibleVendors": 87,
+    "apiBytes": 3245,
+    "desktopRequestMs": 681.95,
+    "apiRequestMs": 570.29,
+    "mobileContained": true,
+    "noBrowserErrors": true
+  },
+  "main_native_counts": {
+    "core_snapshot": 7,
+    "native_preferences": 0,
+    "native_format_events": 0,
+    "native_location_lists": 0,
+    "native_location_points": 0,
+    "native_geocoding_jobs": 0
+  },
+  "performance": {
+    "api_before_ms": 3136.35,
+    "api_after_ms": 570.29,
+    "same_eligible_boards": 1430,
+    "same_eligible_vendors": 87,
+    "direct_eligibility_explain_before_ms": 1179.985,
+    "direct_eligibility_explain_after_ms": 256.149,
+    "expanded_query_intermediate_rows_before": 21081565,
+    "fix": [
+      "materialized active vendor cohort",
+      "reuse identical eligibility set",
+      "disable interactive JIT startup"
+    ],
+    "limitations": "Local warm-cache observations and expanded-query diagnostics; no production latency guarantee."
+  },
+  "original_repository_unchanged": true,
+  "paid_provider_calls": 0,
+  "outbound_mail": 0
+}
