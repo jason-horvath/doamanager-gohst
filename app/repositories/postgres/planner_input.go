@@ -32,7 +32,7 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 	if _, e = tx.ExecContext(ctx, `SET LOCAL jit=off`); e != nil {
 		return s, e
 	}
-	e = tx.QueryRowContext(ctx, `SELECT cs.snapshot_id,snap.captured_at,jsonb_build_object('source',r.data,'brief',coalesce(b.content,'{}')) FROM legacy.current_snapshot cs JOIN legacy.snapshots snap ON snap.id=cs.snapshot_id JOIN legacy.records r ON r.snapshot_id=cs.snapshot_id AND r.source_table='proposal' AND r.source_id=$1 LEFT JOIN campaign.briefs b ON b.campaign_id=$1`, id).Scan(&s.SourceID, &s.SourceCapturedAt, &s.CampaignInput)
+	e = tx.QueryRowContext(ctx, `SELECT cs.snapshot_id,snap.captured_at,jsonb_build_object('source',r.data,'brief',coalesce(b.content,'{}')) FROM legacy.current_snapshot cs JOIN legacy.snapshots snap ON snap.id=cs.snapshot_id JOIN campaign.effective r ON r.snapshot_id=cs.snapshot_id AND r.source_table='proposal' AND r.source_id=$1 LEFT JOIN campaign.briefs b ON b.campaign_id=$1`, id).Scan(&s.SourceID, &s.SourceCapturedAt, &s.CampaignInput)
 	if e != nil {
 		return s, e
 	}
@@ -46,7 +46,7 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 		return s, e
 	}
 	var markets pq.Int64Array
-	e = tx.QueryRowContext(ctx, `SELECT coalesce(array_agg(DISTINCT market_id ORDER BY market_id),'{}') FROM readmodel.campaign_markets WHERE snapshot_id=$2 AND campaign_id=$1`, id, s.SourceID).Scan(&markets)
+	e = tx.QueryRowContext(ctx, `SELECT coalesce(array_agg(DISTINCT market_id ORDER BY market_id),'{}') FROM readmodel.effective_campaign_markets WHERE snapshot_id=$2 AND campaign_id=$1`, id, s.SourceID).Scan(&markets)
 	if e != nil {
 		return s, e
 	}
@@ -79,7 +79,7 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 	where, args := candidateWhere(models.MediaQuery{Source: "responses", RequestedOnly: true})
 	args = append([]any{id}, args...)
 	args = append(args, c.MarketID, pq.Array(planner.ReferenceIDs()))
-	scope := ` AND coalesce(planner_request.state,'')<>'declined' AND NOT quote.hidden AND NOT quote.generated AND vendor.id<>ALL($3::bigint[]) AND NOT(lower(btrim(vendor.name)) LIKE ANY(ARRAY['clear channel%','lamar%','outfront%'])) AND ($2::bigint=0 OR im.market_id=$2) AND NOT EXISTS(SELECT 1 FROM readmodel.effective_campaign_blacklist x WHERE x.snapshot_id=unit.snapshot_id AND x.campaign_id=$1 AND x.unit_id=unit.id) AND(NOT EXISTS(SELECT 1 FROM readmodel.rfp_ad_types t WHERE t.snapshot_id=unit.snapshot_id AND t.campaign_id=$1) OR inventory_rule.type_id IN(SELECT t.type_id FROM readmodel.rfp_ad_types t WHERE t.snapshot_id=unit.snapshot_id AND t.campaign_id=$1))`
+	scope := ` AND coalesce(planner_request.state,'')<>'declined' AND NOT quote.hidden AND NOT quote.generated AND vendor.id<>ALL($3::bigint[]) AND NOT(lower(btrim(vendor.name)) LIKE ANY(ARRAY['clear channel%','lamar%','outfront%'])) AND ($2::bigint=0 OR im.market_id=$2) AND NOT EXISTS(SELECT 1 FROM readmodel.effective_campaign_blacklist x WHERE x.snapshot_id=unit.snapshot_id AND x.campaign_id=$1 AND x.unit_id=unit.id) AND(NOT EXISTS(SELECT 1 FROM readmodel.effective_rfp_ad_types t WHERE t.snapshot_id=unit.snapshot_id AND t.campaign_id=$1)OR inventory_rule.type_id IN(SELECT t.type_id FROM readmodel.effective_rfp_ad_types t WHERE t.snapshot_id=unit.snapshot_id AND t.campaign_id=$1))`
 	rows, e = tx.QueryContext(ctx, mediaQuotesCTE+` SELECT `+mediaBoardCols+`,quote.origin,quote.id,quote.available,quote.rate,quote.production,quote.installation,quote.spots,quote.start_date,quote.end_date,quote.notes,quote.forced_production,quote.hidden,quote.generated,coalesce(planner_request.state,''),nullif(raw_board.data->>'impressions','')::numeric,coalesce((ad_type.data->>'isDigital')::integer,0)=1,coalesce(dir.data->>'abbreviation',dir.data->>'abbrev',dir.data->>'content','')`+mediaBoardJoins+` JOIN quotes quote ON quote.unit_id=unit.id LEFT JOIN rfp.requests planner_request ON planner_request.campaign_id=$1 AND planner_request.company_id=vendor.id LEFT JOIN legacy.records ad_type ON ad_type.snapshot_id=unit.snapshot_id AND ad_type.source_table='lu_advertisingtype' AND ad_type.source_id=nullif(raw_board.data->>'typeId','')::bigint LEFT JOIN campaign_pdf.directions dir ON dir.source_id=nullif(raw_board.data->>'direction','')::bigint WHERE true`+where+scope+` ORDER BY unit.id LIMIT 2001`, args...)
 	if e != nil {
 		return s, e
@@ -143,7 +143,7 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 
 	if locations.Valid {
 		var missing bool
-		e = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM planner.excluded_lists x WHERE x.snapshot_id=$1 AND x.campaign_id=$2 AND NOT EXISTS(SELECT 1 FROM rfp_coverage.source l WHERE l.snapshot_id=$3 AND l.source_table='location_lists' AND l.source_id=x.list_id))`, s.ExclusionsID, id, s.LocationsID).Scan(&missing)
+		e = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM locations.effective_links x WHERE $1::bigint>=0 AND NOT x.is_deleted AND x.role='exclude' AND x.campaign_id=$2 AND NOT EXISTS(SELECT 1 FROM locations.coverage_source l WHERE l.snapshot_id=$3 AND l.source_table='location_lists' AND l.source_id=x.list_id))`, s.ExclusionsID, id, s.LocationsID).Scan(&missing)
 		if e != nil {
 			return s, e
 		}
@@ -152,7 +152,7 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 		}
 	}
 	if locations.Valid {
-		rows, e = tx.QueryContext(ctx, `WITH lists AS MATERIALIZED(SELECT DISTINCT(pl.data->>'locationListId')::bigint list_id,false excluded FROM rfp_coverage.source pl WHERE pl.snapshot_id=$2 AND pl.source_table='proposal_locations' AND(pl.data->>'proposalId')::bigint=$1 UNION SELECT list_id,true FROM planner.excluded_lists WHERE snapshot_id=$3 AND campaign_id=$1)SELECT l.source_id,coalesce(l.data->>'locationName',''),l.data->>'latitude',l.data->>'longitude',lists.excluded,coalesce((ll.data->>'company_id')::bigint,0),coalesce(ll.data->>'createdByApi','0'),ll.data->>'rowStatus' FROM lists JOIN rfp_coverage.source ll ON ll.snapshot_id=$2 AND ll.source_table='location_lists' AND ll.source_id=lists.list_id JOIN rfp_coverage.source l ON l.snapshot_id=$2 AND l.source_table='location' AND(l.data->>'locationListId')::bigint=lists.list_id WHERE l.data->>'rowStatus'='1' ORDER BY lists.excluded,l.source_id LIMIT 2001`, id, s.LocationsID, s.ExclusionsID)
+		rows, e = tx.QueryContext(ctx, `WITH lists AS MATERIALIZED(SELECT DISTINCT(pl.data->>'locationListId')::bigint list_id,false excluded FROM locations.coverage_source pl WHERE pl.snapshot_id=$2 AND $3::bigint>=0 AND pl.source_table='proposal_locations' AND(pl.data->>'proposalId')::bigint=$1 UNION SELECT list_id,true FROM locations.effective_links WHERE NOT is_deleted AND role='exclude' AND campaign_id=$1)SELECT l.source_id,coalesce(l.data->>'locationName',''),l.data->>'latitude',l.data->>'longitude',lists.excluded,coalesce((ll.data->>'company_id')::bigint,0),CASE WHEN ll.data->>'scope'='shared' THEN '0' ELSE coalesce(ll.data->>'createdByApi','0') END,ll.data->>'rowStatus' FROM lists JOIN locations.coverage_source ll ON ll.snapshot_id=$2 AND ll.source_table='location_lists' AND ll.source_id=lists.list_id JOIN locations.coverage_source l ON l.snapshot_id=$2 AND l.source_table='location' AND(l.data->>'locationListId')::bigint=lists.list_id WHERE l.data->>'rowStatus'='1' ORDER BY lists.excluded,l.source_id LIMIT 100001`, id, s.LocationsID, s.ExclusionsID)
 		if e != nil {
 			return s, e
 		}
@@ -167,6 +167,9 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 			var state sql.NullString
 			if e = rows.Scan(&p.ID, &p.Name, &lat, &lon, &excluded, &owner, &api, &state); e != nil {
 				break
+			}
+			if state.String != "1" {
+				continue
 			}
 			if owner != s.Campaign.ClientID && !(owner == 0 && api == "0") {
 				rows.Close()
@@ -191,8 +194,8 @@ func plannerInput(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int
 		if e != nil {
 			return s, e
 		}
-		if locationCount > 2000 {
-			return s, plannerProblem("Too many linked target locations. Reduce the location lists before planning.")
+		if locationCount > 100000 {
+			return s, plannerProblem("This planning scope exceeds 100,000 target records. Narrow the linked lists; no records were omitted.")
 		}
 	} else {
 		return s, plannerProblem("Import client target locations before planning; missing exclusion targets cannot be assumed empty.")
