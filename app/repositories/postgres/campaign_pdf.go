@@ -46,7 +46,7 @@ func campaignGeographicSnapshot(ctx context.Context, tx *sql.Tx, a models.StaffP
 	var raw []byte
 	var sourceFormat string
 	var defaultKey bool
-	e = tx.QueryRowContext(ctx, `SELECT p.data,coalesce(nullif(s.format,''),nullif(cx.media_id_format,''),'both'),coalesce(s.revision,0),coalesce(b.first_name||' '||b.last_name,''),coalesce(u.data->>'email',''),coalesce(u.data->>'phone',''),snap.captured_at,p.snapshot_id,coalesce((SELECT ds.digest FROM campaign_pdf.direction_snapshots ds ORDER BY ds.captured_at DESC LIMIT 1),'') FROM legacy.records p JOIN legacy.current_snapshot cs ON cs.snapshot_id=p.snapshot_id JOIN legacy.snapshots snap ON snap.id=p.snapshot_id LEFT JOIN readmodel.campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.source_id LEFT JOIN campaign_pdf.settings s ON s.campaign_id=p.source_id LEFT JOIN crm.contacts b ON b.id=$2 LEFT JOIN legacy.records u ON u.snapshot_id=p.snapshot_id AND u.source_table='users' AND coalesce((u.data->>'user_id')::bigint,u.source_id)=$3 WHERE p.source_table='proposal' AND p.source_id=$1`, id, d.Campaign.ContactID, d.Campaign.OwnerID).Scan(&raw, &sourceFormat, &d.FormatRevision, &d.Buyer, &d.ContactEmail, &d.ContactPhone, &d.BaseCapturedAt, &d.BaseSnapshotID, &d.DirectionDigest)
+	e = tx.QueryRowContext(ctx, `SELECT p.data,coalesce(nullif(s.format,''),nullif(cx.media_id_format,''),'both'),coalesce(s.revision,0),coalesce(b.first_name||' '||b.last_name,''),coalesce(u.data->>'email',''),coalesce(u.data->>'phone',''),snap.captured_at,p.snapshot_id,coalesce((SELECT ds.digest FROM campaign_pdf.direction_snapshots ds ORDER BY ds.captured_at DESC LIMIT 1),'') FROM campaign.effective p JOIN legacy.current_snapshot cs ON cs.snapshot_id=p.snapshot_id JOIN legacy.snapshots snap ON snap.id=p.snapshot_id LEFT JOIN readmodel.effective_campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.source_id LEFT JOIN campaign_pdf.settings s ON s.campaign_id=p.source_id LEFT JOIN crm.contacts b ON b.id=$2 LEFT JOIN legacy.records u ON u.snapshot_id=p.snapshot_id AND u.source_table='users' AND coalesce((u.data->>'user_id')::bigint,u.source_id)=$3 WHERE p.source_table='proposal' AND p.source_id=$1`, id, d.Campaign.ContactID, d.Campaign.OwnerID).Scan(&raw, &sourceFormat, &d.FormatRevision, &d.Buyer, &d.ContactEmail, &d.ContactPhone, &d.BaseCapturedAt, &d.BaseSnapshotID, &d.DirectionDigest)
 	if e != nil {
 		return d, e
 	}
@@ -86,7 +86,7 @@ func campaignGeographicSnapshot(ctx context.Context, tx *sql.Tx, a models.StaffP
 		selectFiles = "''::text,''::text,''::text"
 		logoFile = "''::text"
 	}
-	rows, e := tx.QueryContext(ctx, `SELECT m.id,m.unit_id,m.status,b.source_id IS NOT NULL,coalesce(b.data,'{}'),coalesce(c.name,''),coalesce(t.data->>'content',''),coalesce(dir.data->>'content',''),coalesce(t.data->>'isDigital','0')='1',(t.source_id IS NOT NULL AND coalesce(t.data->>'showOnMapPDF','1')='1'),coalesce(mk.data->>'dmaShort',mk.data->>'dma','Unassigned market'),(mk.data->>'latitude')::numeric,(mk.data->>'longitude')::numeric,`+selectFiles+`,coalesce((SELECT min(pm.sort_order) FROM readmodel.campaign_markets pm WHERE pm.snapshot_id=m.snapshot_id AND pm.campaign_id=m.campaign_id AND pm.market_id=(b.data->>'marketId')::bigint),2147483647),coalesce(st.code,''),`+logoFile+` FROM readmodel.effective_campaign_media m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id LEFT JOIN legacy.records source_original ON source_original.snapshot_id=m.snapshot_id AND source_original.source_table='proposal_billboard' AND source_original.source_id=m.id LEFT JOIN campaign_media.entries native_original ON native_original.id=m.id CROSS JOIN LATERAL(SELECT coalesce(native_original.data,source_original.data) data) original LEFT JOIN inventory.effective b ON b.snapshot_id=m.snapshot_id AND b.source_table='billboard' AND b.source_id=m.unit_id LEFT JOIN legacy.records vendor ON vendor.snapshot_id=m.snapshot_id AND vendor.source_table='company' AND vendor.source_id=(b.data->>'companyId')::bigint LEFT JOIN crm.states st ON st.id=(b.data->>'state')::bigint LEFT JOIN crm.companies c ON c.id=(b.data->>'companyId')::bigint LEFT JOIN legacy.records t ON t.snapshot_id=m.snapshot_id AND t.source_table='lu_advertisingtype' AND t.source_id=(b.data->>'typeId')::bigint LEFT JOIN campaign_pdf.directions dir ON dir.source_id=(b.data->>'direction')::bigint LEFT JOIN legacy.records mk ON mk.snapshot_id=m.snapshot_id AND mk.source_table='lu_market' AND mk.source_id=(b.data->>'marketId')::bigint WHERE m.snapshot_id=$5 AND m.campaign_id=$1 AND m.row_status=1 AND(m.status=1 OR $3 AND original.data->>'leaveOnMap'='1' OR $4::bigint>0) AND($2::bigint=0 OR (b.data->>'marketId')::bigint=$2) AND($4::bigint=0 OR m.id=$4) ORDER BY 17,(b.data->>'marketId')::bigint,coalesce(b.data->>'strength',''),coalesce(b.data->>'unitNumber',''),m.id LIMIT nullif($6::integer,0)`, id, o.MarketID, d.Options.MapOnly, o.EntryID, d.BaseSnapshotID, limit)
+	rows, e := tx.QueryContext(ctx, `SELECT m.id,m.unit_id,m.status,b.source_id IS NOT NULL,coalesce(b.data,'{}'),coalesce(c.name,''),coalesce(t.data->>'content',''),coalesce(dir.data->>'content',''),coalesce(t.data->>'isDigital','0')='1',(t.source_id IS NOT NULL AND coalesce(t.data->>'showOnMapPDF','1')='1'),coalesce(mk.data->>'dmaShort',mk.data->>'dma','Unassigned market'),(mk.data->>'latitude')::numeric,(mk.data->>'longitude')::numeric,`+selectFiles+`,coalesce((SELECT min(pm.sort_order) FROM readmodel.effective_campaign_markets pm WHERE pm.snapshot_id=m.snapshot_id AND pm.campaign_id=m.campaign_id AND pm.market_id=(b.data->>'marketId')::bigint),2147483647),coalesce(st.code,''),`+logoFile+` FROM readmodel.effective_campaign_media m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id LEFT JOIN legacy.records source_original ON source_original.snapshot_id=m.snapshot_id AND source_original.source_table='proposal_billboard' AND source_original.source_id=m.id LEFT JOIN campaign_media.entries native_original ON native_original.id=m.id CROSS JOIN LATERAL(SELECT coalesce(native_original.data,source_original.data) data) original LEFT JOIN inventory.effective b ON b.snapshot_id=m.snapshot_id AND b.source_table='billboard' AND b.source_id=m.unit_id LEFT JOIN legacy.records vendor ON vendor.snapshot_id=m.snapshot_id AND vendor.source_table='company' AND vendor.source_id=(b.data->>'companyId')::bigint LEFT JOIN crm.states st ON st.id=(b.data->>'state')::bigint LEFT JOIN crm.companies c ON c.id=(b.data->>'companyId')::bigint LEFT JOIN legacy.records t ON t.snapshot_id=m.snapshot_id AND t.source_table='lu_advertisingtype' AND t.source_id=(b.data->>'typeId')::bigint LEFT JOIN campaign_pdf.directions dir ON dir.source_id=(b.data->>'direction')::bigint LEFT JOIN legacy.records mk ON mk.snapshot_id=m.snapshot_id AND mk.source_table='lu_market' AND mk.source_id=(b.data->>'marketId')::bigint WHERE m.snapshot_id=$5 AND m.campaign_id=$1 AND m.row_status=1 AND(m.status=1 OR $3 AND original.data->>'leaveOnMap'='1' OR $4::bigint>0) AND($2::bigint=0 OR (b.data->>'marketId')::bigint=$2) AND($4::bigint=0 OR m.id=$4) ORDER BY 17,(b.data->>'marketId')::bigint,coalesce(b.data->>'strength',''),coalesce(b.data->>'unitNumber',''),m.id LIMIT nullif($6::integer,0)`, id, o.MarketID, d.Options.MapOnly, o.EntryID, d.BaseSnapshotID, limit)
 	if e != nil {
 		return d, e
 	}
@@ -185,16 +185,7 @@ func campaignGeographicSnapshot(ctx context.Context, tx *sql.Tx, a models.StaffP
 		}
 	}
 	if o.EntryID == 0 && d.MaxProximity > 0 && d.Campaign.ClientID > 0 {
-		targetRows, er := tx.QueryContext(ctx, `WITH selected_lists AS MATERIALIZED (
- SELECT DISTINCT pl.snapshot_id,(pl.data->>'locationListId')::bigint list_id
- FROM rfp_coverage.source pl JOIN rfp_coverage.import imp ON imp.snapshot_id=pl.snapshot_id
- JOIN rfp_coverage.source ll ON ll.snapshot_id=pl.snapshot_id AND ll.source_table='location_lists' AND ll.source_id=(pl.data->>'locationListId')::bigint
- WHERE pl.source_table='proposal_locations' AND(pl.data->>'proposalId')::bigint=$1
- AND((ll.data->>'company_id')::bigint=$2 OR ll.data->>'company_id'='0' AND ll.data->>'createdByApi'='0')
- ) SELECT l.source_id,coalesce(l.data->>'locationName',''),concat_ws(' ',l.data->>'address',l.data->>'city',s.code,l.data->>'zip'),(l.data->>'latitude')::numeric,(l.data->>'longitude')::numeric FROM selected_lists sl
- JOIN rfp_coverage.source l ON l.snapshot_id=sl.snapshot_id AND l.source_table='location' AND(l.data->>'locationListId')::bigint=sl.list_id
- LEFT JOIN crm.states s ON s.id=(l.data->>'state')::bigint
- WHERE l.data->>'rowStatus'='1' ORDER BY 2,l.source_id LIMIT 10001`, id, d.Campaign.ClientID)
+		targetRows, er := tx.QueryContext(ctx, `SELECT p.id,p.name,concat_ws(' ',p.address,p.city,p.state,p.postal),p.latitude::numeric,p.longitude::numeric FROM locations.effective_links k JOIN locations.effective_lists l ON l.id=k.list_id AND NOT l.is_deleted AND(l.scope='shared' OR l.scope='client' AND l.client_id=$2) JOIN locations.coverage_points p ON p.snapshot_id=coalesce((SELECT snapshot_id FROM rfp_coverage.import),0) AND p.list_id=l.id AND NOT p.is_deleted WHERE k.campaign_id=$1 AND k.role='target' AND NOT k.is_deleted ORDER BY p.name,p.id LIMIT 100001`, id, d.Campaign.ClientID)
 		if er != nil {
 			return d, er
 		}
@@ -213,8 +204,8 @@ func campaignGeographicSnapshot(ctx context.Context, tx *sql.Tx, a models.StaffP
 		if er != nil {
 			return d, er
 		}
-		if len(targets) > 10000 {
-			return d, &services.ValidationError{Fields: map[string]string{"_form": "This client location scope exceeds the 10,000-location PDF limit. Narrow the location scope before generating."}}
+		if len(targets) > 100000 {
+			return d, &services.ValidationError{Fields: map[string]string{"_form": "This client location scope exceeds the 100,000-location PDF limit. Narrow the location scope before generating."}}
 		}
 		services.AssignPDFTargets(&d, targets)
 	}
@@ -233,7 +224,7 @@ func (r *CampaignPDFs) SetFormat(ctx context.Context, a models.StaffProfile, c i
 	}
 	var current string
 	var rev int64
-	e = tx.QueryRowContext(ctx, `SELECT coalesce(s.format,nullif(cx.media_id_format,''),'both'),coalesce(s.revision,0) FROM readmodel.campaign_context cx JOIN legacy.current_snapshot cs ON cs.snapshot_id=cx.snapshot_id LEFT JOIN campaign_pdf.settings s ON s.campaign_id=cx.campaign_id WHERE cx.campaign_id=$1`, c).Scan(&current, &rev)
+	e = tx.QueryRowContext(ctx, `SELECT coalesce(s.format,nullif(cx.media_id_format,''),'both'),coalesce(s.revision,0) FROM readmodel.effective_campaign_context cx JOIN legacy.current_snapshot cs ON cs.snapshot_id=cx.snapshot_id LEFT JOIN campaign_pdf.settings s ON s.campaign_id=cx.campaign_id WHERE cx.campaign_id=$1`, c).Scan(&current, &rev)
 	if e != nil {
 		return e
 	}
