@@ -1,0 +1,12 @@
+{
+  "verified_at": "2026-12-16T15:20:29.257Z",
+  "admin_page_status": 200,
+  "current_form_url": "http://127.0.0.1:8091",
+  "actual_model": "board-ranker-geo-v1",
+  "saved_settings_unchanged": true,
+  "settings_revision": 1,
+  "no_campaign_created": true,
+  "no_email_sent": true,
+  "no_paid_provider_request": true,
+  "result": "DOA Signal is reachable and the sample ranking passed. No campaign was changed.\n\nService health: DOA Signal responded.\n\nSample ranking: Actual model: board-ranker-geo-v1\n\nChecked 12/16/2026, 10:20:29 AM · 15 ms · settings were not saved.\n\nUsed entered values, with retained credentials and deployment overrides where applicable."
+}
