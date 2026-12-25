@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-15T05:17:26.836462+00:00",
+  "repository": "../doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "proposal_queueHold.php": "fb231b001180d8f4ec70d6cb275dccbe9bd2164ccc4195252bbe65ebab4e9dc1",
+    "proposal_queueAvails.php": "4d16220ee2acc38255c1b7c69c077da3078161a90e8021c157213cad5802e01a",
+    "vendor-actions/holdRequest.php": "d571be88bed82c4b1a9e7d034238969282dc45e85812c343ca03ce682cf38db5",
+    "core/Holds/Response.php": "11b3c9cd9080eb3c61104d8619f722764f11094051d0ba88d77e720674f1b006",
+    "js/vendor-hold-validation.js": "0c759417b90387a115153e73a727253cd9cae86de476217338549262a07c800a",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "vendor-actions/rfpResponse.php": "4b24c53eb83382b9948e02ead9fe1a866a5db81eeabb266eb63e2c91c7822bbe",
+    "includes/inc.shipToLocation.php": "3bdce4cadf413054dbe1bf7db284afecb72c7fdc4d96ca8d85c264a86ca5d2e4",
+    "includes/class/class.location.php": "a64cad11aa5ad32cd6523a0a13c6a72e509b78f8c4e8b7029a352e0dcae3e72d"
+  },
+  "source_behavior": [
+    "flight placement holds; accepted/declined/backup and primary expiry",
+    "partial replies, one-shot status and accepted production-detail corrections",
+    "digital pixels; static shipping and custom specification alternative",
+    "current flight/campaign date reconfirmation, retained original RFP evidence",
+    "availability contact roles and requested versus original vendor costs"
+  ],
+  "deliberate_corrections": [
+    "reviewed vendor/selected-respondent reset creates a new generation and retains answers",
+    "current authenticated company membership replaces private-key links",
+    "explicit ownership, dates, whole decimal dimensions and stale-input validation",
+    "scoped frozen production details replace silent global inventory writes",
+    "deduplicated exact selected media windows and latest quote rather than arbitrary grouped availability",
+    "immutable typed file-version/address evidence and atomic audit",
+    "withdraw obsolete removed media tasks without discarding prior evidence"
+  ],
+  "remaining_boundaries": [
+    "actual mail transport and delivery/recovery UI; outbox is prepared/cancelled only",
+    "full original mail queue/delivery history and private source file transfer",
+    "explicit reassignment reconciliation when a requested unit changes vendor ownership",
+    "vendor artwork/POP intake and production cutover"
+  ]
+}
