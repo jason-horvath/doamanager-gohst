@@ -1,0 +1,18 @@
+{
+  "bounded_catalog_full_set_search": true,
+  "browser_rfp": 1000000010013,
+  "concurrent_selection_atomic": true,
+  "document_id": 1000000000001,
+  "exact_sendgrid_attachment_bytes": true,
+  "exact_smtp_mime_retry": true,
+  "file_id": 5,
+  "immutable_attributed_history": true,
+  "missing_corrupt_bytes_rejected": true,
+  "old_bytes_survive_new_version": true,
+  "ordered_review_file_evidence": true,
+  "revoked_link_blocks_dispatch": true,
+  "selection_frozen_after_approval": true,
+  "selection_receipt_and_stale_guards": true,
+  "versioned_explicit_selection": true,
+  "wrong_vendor_campaign_denied": true
+}
