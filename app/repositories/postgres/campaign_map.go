@@ -21,7 +21,7 @@ func (r *CampaignMap) Input(ctx context.Context, a models.StaffProfile, id int64
 		return out, e
 	}
 	defer tx.Rollback()
-	out.Snapshot, e = campaignGeographicSnapshot(ctx, tx, a, id, models.CampaignPDFOptions{MarketID: f.MarketID, MapOnly: f.State != "selected", Format: f.Format}, 2001, false)
+	out.Snapshot, e = campaignGeographicSnapshot(ctx, tx, a, id, models.CampaignPDFOptions{MarketID: f.MarketID, MapOnly: f.State != "selected", Format: f.Format}, 20001, false)
 	if e != nil {
 		return out, e
 	}
@@ -63,7 +63,7 @@ func (r *CampaignMap) Input(ctx context.Context, a models.StaffProfile, id int64
 		}
 	}
 	if len(ids) > 0 && out.HistoryCapturedAt != nil {
-		rows, e = tx.QueryContext(ctx, `SELECT (a.data->>'billboardId')::bigint,count(DISTINCT a.campaign_id) FILTER(WHERE p.agency_id=$2 AND $2>0),count(DISTINCT a.campaign_id) FILTER(WHERE p.client_id=$3 AND $3>0) FROM flights.records a JOIN readmodel.campaigns p ON p.snapshot_id=$5 AND p.id=a.campaign_id WHERE a.kind='assignment' AND NOT a.is_deleted AND a.campaign_id<>$1 AND p.row_status=1 AND p.job_stage_id=2 AND(p.agency_id=$2 AND $2>0 OR p.client_id=$3 AND $3>0) AND(a.data->>'billboardId')::bigint=ANY($4) AND EXISTS(SELECT 1 FROM readmodel.effective_campaign_media s WHERE s.snapshot_id=$5 AND s.unit_id=ANY($4) AND s.campaign_id=a.campaign_id AND s.unit_id=(a.data->>'billboardId')::bigint AND s.row_status=1 AND s.status=1) GROUP BY 1`, id, out.Snapshot.Campaign.AgencyID, out.Snapshot.Campaign.ClientID, pq.Array(ids), snapshot)
+		rows, e = tx.QueryContext(ctx, `SELECT (a.data->>'billboardId')::bigint,count(DISTINCT a.campaign_id) FILTER(WHERE p.agency_id=$2 AND $2>0),count(DISTINCT a.campaign_id) FILTER(WHERE p.client_id=$3 AND $3>0) FROM flights.records a JOIN readmodel.effective_campaigns p ON p.snapshot_id=$5 AND p.id=a.campaign_id WHERE a.kind='assignment' AND NOT a.is_deleted AND a.campaign_id<>$1 AND p.row_status=1 AND p.job_stage_id=2 AND(p.agency_id=$2 AND $2>0 OR p.client_id=$3 AND $3>0) AND(a.data->>'billboardId')::bigint=ANY($4) AND EXISTS(SELECT 1 FROM readmodel.effective_campaign_media s WHERE s.snapshot_id=$5 AND s.unit_id=ANY($4) AND s.campaign_id=a.campaign_id AND s.unit_id=(a.data->>'billboardId')::bigint AND s.row_status=1 AND s.status=1) GROUP BY 1`, id, out.Snapshot.Campaign.AgencyID, out.Snapshot.Campaign.ClientID, pq.Array(ids), snapshot)
 		if e != nil {
 			return out, e
 		}
