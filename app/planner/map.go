@@ -2,7 +2,9 @@ package planner
 
 import (
 	"errors"
+	"fmt"
 	"gohst/app/models"
+	"gohst/app/proximity"
 )
 
 type MapPreferences struct {
@@ -93,6 +95,7 @@ type MapWorkbench struct {
 	Unmapped          int        `json:"unmapped"`
 	BaselineEntries   int        `json:"baseline_entries"`
 	Boards            []MapBoard `json:"boards"`
+	AnchorTotal       int        `json:"anchor_total"`
 	Anchors           []Anchor   `json:"anchors"`
 	Radius            float64    `json:"radius_miles"`
 	ProximityRadii    []float64  `json:"proximity_radii"`
@@ -101,4 +104,34 @@ type MapWorkbench struct {
 
 func MapCoordinates(b MapBoard) bool {
 	return Coordinates(Candidate{Board: models.MediaBoard{Latitude: b.Latitude, Longitude: b.Longitude}})
+}
+
+// FocusMapAnchors bounds large frozen overlays without transferring all target
+// coordinates. Every anchor still participates in planning; omissions are labelled.
+func FocusMapAnchors(out *MapWorkbench) {
+	out.AnchorTotal = len(out.Anchors)
+	if len(out.Anchors) <= 2000 {
+		return
+	}
+	points := make([]proximity.Point, len(out.Anchors))
+	for i, a := range out.Anchors {
+		points[i] = proximity.Point{Latitude: a.Latitude, Longitude: a.Longitude}
+	}
+	tree := proximity.New(points)
+	used := map[int]bool{}
+	for _, b := range out.Boards {
+		if MapCoordinates(b) {
+			if i, ok := tree.Nearest(proximity.Point{Latitude: *b.Latitude, Longitude: *b.Longitude}); ok {
+				used[i] = true
+			}
+		}
+	}
+	anchors := []Anchor{}
+	for i, a := range out.Anchors {
+		if used[i] {
+			anchors = append(anchors, a)
+		}
+	}
+	out.Anchors = anchors
+	out.Warnings = append(out.Warnings, fmt.Sprintf("Large target scope: %d frozen anchors participated in planning. This map displays %d nearest anchors used by the visible boards; use Location proximity for complete current-list analysis.", out.AnchorTotal, len(anchors)))
 }
