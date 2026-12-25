@@ -11,7 +11,7 @@ import (
 const flightConflictsSQL = `SELECT DISTINCT m.unit_id,p.id,p.name,coalesce(flag.id,0),coalesce(flag.revision,0),coalesce(NOT flag.is_deleted,false)
  FROM readmodel.effective_campaign_media own JOIN legacy.current_snapshot s ON s.snapshot_id=own.snapshot_id
  JOIN readmodel.effective_campaign_media m ON m.snapshot_id=s.snapshot_id AND m.unit_id=own.unit_id AND m.campaign_id<>own.campaign_id AND m.status=1 AND m.row_status=1
- JOIN readmodel.campaigns p ON p.snapshot_id=s.snapshot_id AND p.id=m.campaign_id AND p.row_status=1 AND p.stage_id NOT IN(3,4)
+ JOIN readmodel.effective_campaigns p ON p.snapshot_id=s.snapshot_id AND p.id=m.campaign_id AND p.row_status=1 AND p.stage_id NOT IN(3,4)
  JOIN readmodel.effective_campaign_flights other ON other.snapshot_id=s.snapshot_id AND other.campaign_id=p.id AND other.row_status=1
  JOIN readmodel.effective_campaign_flights current ON current.snapshot_id=s.snapshot_id AND current.campaign_id=own.campaign_id AND current.id=$2 AND current.row_status=1
  LEFT JOIN flights.records flag ON flag.kind='conflict' AND (flag.data->>'billboardId')::bigint=m.unit_id AND ((flag.data->>'proposal1Id')::bigint=own.campaign_id AND (flag.data->>'proposal2Id')::bigint=p.id OR (flag.data->>'proposal2Id')::bigint=own.campaign_id AND (flag.data->>'proposal1Id')::bigint=p.id)
