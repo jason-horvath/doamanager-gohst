@@ -1,0 +1,42 @@
+{
+  "verified_at": "2026-12-15T03:44:00.158373+00:00",
+  "repository": "../doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "edit_proposal.php": "eca7a16ec3f7aa5aa3a407d14aef1c68d9fe9496d15c5514d56d19be09420b8b",
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "js/edit_proposal.php": "7102f5710bd6be2bb07673cb8d97ccf9fb97acc8429775ff284cf356e8008986",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e",
+    "includes/class/class.proposalBillboard.php": "77f424ad4710559d918e4d7e77c9818e59640db7ed5fb52cc9c1f4368d0583d9",
+    "includes/class/class.proposalBillboardDetails.php": "8fe92d4222d2a78f87552dfc924f075b751c019361af21734bd2f5cb92f230f3",
+    "includes/class/class.proposalTAB.php": "6b2934b1a3b4ebaf2faa2058dad41f9d10a15c3c2d01422e76fb29dce4e365a0",
+    "includes/class/class.proposalLocation.php": "bf4cedac173e2df6220567b2aa478a8ef5134f77bd3e0192f527c64de716abfe",
+    "includes/class/class.team.php": "84e712648396fe68ce35e166ba4fdb18e20138a9ca1fcdf70eef2bc0c70d88f7",
+    "includes/class/class.flightDate.php": "8f64fcd517edea8b310141384b756eba97f1d4a637a348719baa7ed92c1414e1"
+  },
+  "source_behavior": [
+    "commercial fields and inline buyer/product creation",
+    "seven stages, Won job state, first milestones, Hold strength and Lost reason",
+    "billing type period recalculation",
+    "header change/version increments and user history",
+    "cloneBillboards complete connected planning associations and rate-detail remapping",
+    "custom contact roles and ordered spreadsheet settings"
+  ],
+  "deliberate_corrections": [
+    "reviewed POST commands instead of stage-changing GET",
+    "transactional product/buyer creation after validation",
+    "immutable native overlays and complete user attribution",
+    "source baseline plus immutable version snapshots, bounded comparison and private download",
+    "reviewed graph copy with explicit orphan/library diagnostics and independent IDs",
+    "preserve stronger Hold probability, existing recipient selections and issued evidence",
+    "active snapshot source branch and set-based large-copy queries",
+    "effective downstream views for native proposals; no counterfeit source archive rows"
+  ],
+  "remaining_boundaries": [
+    "new blank proposal onboarding and global catalog/CRM administration",
+    "availability holds and reconfirmation",
+    "provider/mail delivery and full historical queue evidence",
+    "opportunity reporting, actual-provider acceptance and production cutover"
+  ]
+}
