@@ -1,0 +1,12 @@
+business_capability,legacy_source,native_behavior_and_limits
+Prepared requests,proposal_queueHold.php;proposal_queueAvails.php,Captured vendor/contact/question rows; optional custom subject and staff message; preparation is distinct from sending
+Recipient/sender review,"EmailQueue sender, recipient and implicit owner CC",Verified installation sender/optional reply-to and exact separate private vendor envelopes; employee SMTP passwords and hidden copies intentionally not transferred
+Transport settings,Host-selected settings and employee emailPassword,Encrypted installation SMTP credentials; explicit deployment overrides; verified STARTTLS/implicit TLS and optional CA trust bundle; disabled until configured
+Actual SMTP submission,EmailQueue::processQueueBatch,"Reviewed queue, durable claim and transport/body intents; exact retained multipart MIME and stable Message-ID; observed final DATA acceptance"
+Known failure retry,failedAttempts and datetimeDesired,Explicit reviewed retry retains exact bytes; no automatic retry; corrected transport credentials reauthorized
+Uncertain recovery,Sent timestamp mutation and originalData,Lost final response or expired dispatch intent remains unknown; external evidence required to verify acceptance/non-acceptance; close without claiming non-delivery
+Cancellation and reset,summary_mailQueue.php GET del; developer reset,CSRF/reason/review; cancel unsent jobs; retain in-flight intent/final outcome; cancellation does not withdraw portal questions
+Attempts and authors,datetimeQueued/Sent/Open and originalData,Immutable user/system/initiator/time/stage/result/evidence history with revisions and receipts; no synthetic human-read evidence
+Message inspection,showEmail and source message,"Lazy exact text and isolated rendered HTML, private .eml download and SHA-256; no body fetch for queue rows"
+Queue performance,Whole getMessages list,"Whole-set filters/counts, 50 metadata rows and 25 events per page; two shared candidate reads per command; indexed queue/lease/recovery"
+Original history,email_queue;mass_email_queue;document attachments,Complete archive transfer and additional message types remain separate reconciliation; never automatically replay source mail
