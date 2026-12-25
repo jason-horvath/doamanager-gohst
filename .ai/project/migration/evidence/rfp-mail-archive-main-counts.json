@@ -1,0 +1,39 @@
+{
+  "snapshot": 1,
+  "state": "complete",
+  "captured_at": "2026-12-15T15:40:25.614614+00:00",
+  "completed_at": "2026-12-15T16:06:43.748402+00:00",
+  "digest": "684852ce2f74d4848f1a7831bc33171259e154c735a11bbf3017a94b756ca6da",
+  "source_counts": {
+    "users": 60,
+    "company": 10004,
+    "contacts": 5374,
+    "document": 33889,
+    "email_queue": 638089,
+    "lu_emailtype": 27,
+    "documentlookup": 195591,
+    "mass_email_queue": 48
+  },
+  "metadata_rows": 638089,
+  "body_rows": 638089,
+  "reference_rows": 244993,
+  "source_state_counts": {
+    "legacy_deleted": 4779,
+    "legacy_pending": 2442,
+    "legacy_sent": 630868,
+    "legacy_failed": 0
+  },
+  "metadata_bytes": 407773184,
+  "cold_content_bytes": 1528020992,
+  "core_snapshot": 7,
+  "native_notices": 0,
+  "native_delivery_jobs": 0,
+  "native_campaign_changes": 0,
+  "source_timestamp_counts": {
+    "queued": 638089,
+    "sent": 631195,
+    "opened": 195
+  },
+  "fractional_dates_reconciled": true,
+  "archive_active_after_verification": true
+}
