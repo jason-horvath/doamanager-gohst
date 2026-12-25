@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-12-26T06:27:51.408Z",
+  "native_envelopes": 0,
+  "delivery_jobs": 0,
+  "staff_notices": 0,
+  "coordination_receipts": 0,
+  "archived_messages": 638089,
+  "saved_mail_enabled": "false",
+  "staff_queue_api_status": 200,
+  "migration_applied": true,
+  "main_business_writes": false,
+  "real_mail_sent": false
+}
