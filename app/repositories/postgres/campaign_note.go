@@ -27,7 +27,7 @@ const noteColumns = `n.id,n.legacy_id,$1::bigint,n.body,
 const noteFrom = `campaign.notes n
  JOIN LATERAL(SELECT bool_and(l.is_deleted) AS link_deleted FROM campaign.note_links l WHERE l.note_id=n.id AND l.campaign_id=$1 HAVING count(*)>0) links ON true
  JOIN legacy.current_snapshot current ON true
- JOIN readmodel.campaigns p ON p.snapshot_id=current.snapshot_id AND p.id=$1
+ JOIN readmodel.effective_campaigns p ON p.snapshot_id=current.snapshot_id AND p.id=$1
  LEFT JOIN users author ON author.id=n.created_by
  LEFT JOIN users editor ON editor.id=n.updated_by
  LEFT JOIN readmodel.campaign_people person ON person.snapshot_id=current.snapshot_id AND person.id=n.source_author_id`
@@ -42,7 +42,7 @@ func readNote(ctx context.Context, tx *sql.Tx, campaign, id int64) (models.Campa
 }
 func noteCampaign(ctx context.Context, tx *sql.Tx, id int64) (models.Campaign, error) {
 	var p models.Campaign
-	err := tx.QueryRowContext(ctx, `SELECT p.id,p.name,coalesce(p.row_status,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot c ON c.snapshot_id=p.snapshot_id WHERE p.id=$1`, id).Scan(&p.ID, &p.Name, &p.RowStatus)
+	err := tx.QueryRowContext(ctx, `SELECT p.id,p.name,coalesce(p.row_status,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot c ON c.snapshot_id=p.snapshot_id WHERE p.id=$1`, id).Scan(&p.ID, &p.Name, &p.RowStatus)
 	return p, err
 }
 func (r *Notes) List(ctx context.Context, campaign int64, f models.NoteFilter) (models.CampaignNotes, error) {
@@ -215,7 +215,7 @@ func (r *Notes) Change(ctx context.Context, campaign, id, actor int64, action st
 		return result, err
 	}
 	var owner, csr int64
-	if err = tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&owner, &csr); err != nil {
+	if err = tx.QueryRowContext(ctx, `SELECT coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&owner, &csr); err != nil {
 		return result, err
 	}
 	label := map[string]string{"created": "added", "updated": "updated", "deleted": "deleted", "restored": "restored"}[action]
