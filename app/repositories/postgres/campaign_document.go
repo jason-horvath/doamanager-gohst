@@ -38,6 +38,15 @@ func documentAccess(ctx context.Context, tx *sql.Tx, a models.StaffProfile, camp
 	if p.RowStatus != 1 || p.HideFromVendors == 1 {
 		return p, false, services.ErrNotFound
 	}
+	// A published confirmation round also grants scoped supporting-document
+	// access. Historical rounds remain readable; new uploads need a live task.
+	var confirmationTask, confirmationWritable bool
+	if e = tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM confirmation.requests WHERE campaign_id=$1 AND company_id=$2),EXISTS(SELECT 1 FROM confirmation.targets t JOIN confirmation.requests r ON r.id=t.request_id JOIN readmodel.inventory b ON b.snapshot_id=(SELECT snapshot_id FROM legacy.current_snapshot)AND b.id=t.unit_id AND b.company_id=t.company_id AND b.row_status=1 WHERE t.campaign_id=$1 AND t.company_id=$2 AND t.state IN('pending','accepted','backup')AND r.response_due>clock_timestamp()AT TIME ZONE 'America/New_York')`, campaign, company).Scan(&confirmationTask, &confirmationWritable); e != nil {
+		return p, false, e
+	}
+	if confirmationTask && (!write || confirmationWritable) {
+		return p, confirmationWritable, nil
+	}
 	var state string
 	e = tx.QueryRowContext(ctx, `SELECT state FROM rfp.requests q WHERE q.campaign_id=$1 AND q.company_id=$2 AND q.native AND q.state<>'cancelled' AND EXISTS(SELECT 1 FROM rfp.request_recipients r WHERE r.request_id=q.id) FOR SHARE`, campaign, company).Scan(&state)
 	if e != nil {
