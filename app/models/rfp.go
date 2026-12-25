@@ -110,6 +110,7 @@ type RFPWorkspace struct {
 	LegacyDraft bool            `json:"legacy_draft"`
 }
 type RFPCreate struct {
+	Subject    string  `json:"subject"`
 	Revision   int64   `json:"revision"`
 	ContactIDs []int64 `json:"contact_ids"`
 	Message    string  `json:"message"`
@@ -153,6 +154,7 @@ type RFPBatchTarget struct {
 	Revision  int64 `json:"revision"`
 }
 type RFPPublishBatch struct {
+	Subject string           `json:"subject"`
 	Vendors []RFPBatchTarget `json:"vendors"`
 	Message string           `json:"message"`
 }
