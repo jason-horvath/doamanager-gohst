@@ -1,0 +1,68 @@
+{
+  "verified_at": "2026-12-15T16:14:00.479400+00:00",
+  "repository": "/Users/jasonhorvath/LocalDev/DOA/doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "summary_proposal.php": "bcc562fd16991718af87e92e94eafac635385943c42e333e996d9d302c5d74ba",
+    "summary_mailQueue.php": "f504aeee08463d41d32320a987fd76934008e21306ad3988c9301f61c711981e",
+    "proposal_queueRFP.php": "67f2b7d68ccd731a73ab51fc11d6eedbf25280e4537b699fd22a203dc4814919",
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9",
+    "includes/class/class.mass_email_queue.php": "15eb2968e863c6b521a16b0318bcf1a9805ec47b23a6229aece9ef03841352d2",
+    "includes/class/class.proposal.php": "e5dcd3da7fd07957efc9275d1cdb9a269a678aa107047f7966de7cffd4974e3e"
+  },
+  "source_flow": [
+    "proposal_queueRFP.php captures selected contacts, optional subject/message, type 1, vendor links, due/client/flights/formats/markets and one implicit owner copy",
+    "EmailQueue sender resolves documentlookup.documentForTable=4 and document descriptors separately from queue.attachments",
+    "summary_mailQueue.php filters proposal emails and exposes source sent/open/history/delete/requeue"
+  ],
+  "improvements": [
+    "One shared canonical envelope and existing delivery/retry/recovery implementation; original confirmation IDs/MIME retained",
+    "RFP request generation and vendor/portal/recipient/current brief/deadline/configuration checks; supersession cancels unsent work",
+    "Typed vendor brief, optional reviewed subject and safe PORTAL_LINK substitution; separate private envelopes and no hidden employee SMTP copies",
+    "Read-only consistent source export, full-row checksums, bounded resumable COPY and immutable body/provenance storage",
+    "Historical deleted/pending/failure/sent/open flags retained; archive has no dispatch path",
+    "Original preview removes active/external content; exact source remains privately downloadable"
+  ],
+  "remaining": [
+    "SendGrid Web API, signed event webhook and provider suppression workflows",
+    "Explicit internal staff-copy workflow and legacy spreadsheet template/response adapter",
+    "Physical historical attachment asset verification/transfer; descriptor records already imported",
+    "Additional native message purpose adapters"
+  ],
+  "source_engines": [
+    {
+      "table": "company",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "contacts",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "document",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "documentlookup",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "email_queue",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "lu_emailtype",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "mass_email_queue",
+      "engine": "InnoDB"
+    },
+    {
+      "table": "users",
+      "engine": "InnoDB"
+    }
+  ],
+  "source_consistent_snapshot_transactional": true
+}
