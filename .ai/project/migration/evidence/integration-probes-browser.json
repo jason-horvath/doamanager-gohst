@@ -1,0 +1,25 @@
+{
+  "verified_at": "2026-12-16T15:19:05.144Z",
+  "unsaved_signal_url": true,
+  "unsaved_secret_and_model": true,
+  "probe_does_not_save": true,
+  "secret_inputs_retained_during_tests": true,
+  "cost_acknowledgment_frontend_backend": true,
+  "csrf_and_stale_revision": true,
+  "edited_and_saved_results_invalidated": true,
+  "save_button_still_works": true,
+  "credentials_redacted": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "local_fixture_requests": [
+    {
+      "provider": "signal",
+      "candidates": 2
+    },
+    {
+      "provider": "gemini",
+      "entered_key_used": true
+    }
+  ]
+}
