@@ -117,6 +117,7 @@ func (c *RFPController) Create(w http.ResponseWriter, r *http.Request) {
 		}
 		change.Revision = parseVendorRevision(r.PostForm.Get("revision"))
 		change.Message = r.PostForm.Get("message")
+		change.Subject = r.PostForm.Get("subject")
 		for _, raw := range r.PostForm["contact_id"] {
 			id, e := strconv.ParseInt(raw, 10, 64)
 			if e != nil {
@@ -456,6 +457,7 @@ func (c *RFPController) PublishBatch(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		change.Message = r.PostForm.Get("message")
+		change.Subject = r.PostForm.Get("subject")
 		for _, raw := range r.PostForm["company_id"] {
 			id, e := strconv.ParseInt(raw, 10, 64)
 			if e != nil {
