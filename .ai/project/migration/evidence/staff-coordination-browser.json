@@ -1,0 +1,18 @@
+{
+  "verified_at": "2026-12-26T06:31:49.075Z",
+  "explicit_internal_recipient_selection": true,
+  "validation_retains_note_and_selection": true,
+  "prepare_does_not_dispatch": true,
+  "original_vendor_state_content_unchanged": true,
+  "duplicate_receipt_and_identity_guard": true,
+  "csrf_and_stale_guard": true,
+  "separate_delivery_review_and_status": true,
+  "private_staff_summary": true,
+  "retained_mime_sha256": "b4a193a9fb9a1134e77f86c8fec80c37a1a03cf9032fbad69f8399c40aee28a5",
+  "staff_queue_filter": true,
+  "vendor_denied": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "exact_retained_mime_received_by_trusted_tls_fixture": true
+}
