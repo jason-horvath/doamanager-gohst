@@ -1,0 +1,44 @@
+{
+  "verified_at": "2026-12-26T06:33:49.620454+00:00",
+  "feature": "proposal staff coordination notices",
+  "checks": {
+    "guarded_postgres_race_and_full_mail_regression_chain": "passed",
+    "provider_protocol_race_fixtures": "passed",
+    "production_browser": "passed",
+    "exact_trusted_tls_mime": "passed",
+    "go_test_all": "passed",
+    "go_vet_all": "passed",
+    "typescript_strict_and_vite": "passed",
+    "record_accountability_backend_browser": "passed",
+    "main_schema_and_read_only_queue": "passed"
+  },
+  "performance": {
+    "page_rows": 25,
+    "prepare_max_recipients": 10,
+    "selected_identity_reads_and_inserts": "batched",
+    "parent_content": "digest/metadata only; no original body or file-byte duplication",
+    "indexes": [
+      "mail_coordination_recipient",
+      "mail_coordination_history"
+    ],
+    "page_bundle_kb": 0.52,
+    "page_bundle_gzip_kb": 0.33,
+    "no_global_planner_map_editor_bundle": true
+  },
+  "evidence": [
+    "staff-coordination-source.json",
+    "staff-coordination-backend.json",
+    "staff-coordination-browser.json",
+    "staff-coordination-main.json"
+  ],
+  "limits": {
+    "sending": "main remains disabled; only local fixture relay was used",
+    "original_messages": "retained native RFP/hold/reconfirmation only",
+    "summary": "private original-message/files/history link, no body/attachment forwarding",
+    "scope": "one original per preparation, up to ten current internal accounts",
+    "expiry_days": 7,
+    "repeated_reminders_or_replacing_terminal_same_identity_summary": "separate workflow",
+    "general_correspondence_actual_selected_cc_and_internal_only_messages": "next adapter; newer PHP source recorded",
+    "live_domain_provider_acceptance": "not claimed"
+  }
+}
