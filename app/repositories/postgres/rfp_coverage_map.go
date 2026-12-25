@@ -8,12 +8,12 @@ import (
 )
 
 const coverageTargets = `WITH targets AS(
- SELECT l.source_id id,'location'::text kind,coalesce(nullif(l.data->>'locationName',''),'Point of interest') label,coalesce(l.data->>'address','')||' '||coalesce(l.data->>'city','')||' '||coalesce(st.code,'')||' '||coalesce(l.data->>'zip','') address,coalesce(lm.data->>'dmaShort','') market,coalesce(ll.data->>'title','') list_title,(l.data->>'latitude')::numeric latitude,(l.data->>'longitude')::numeric longitude
- FROM rfp_coverage.source l JOIN rfp_coverage.import imp ON imp.snapshot_id=l.snapshot_id JOIN rfp_coverage.source ll ON ll.snapshot_id=l.snapshot_id AND ll.source_table='location_lists' AND ll.source_id=(l.data->>'locationListId')::bigint AND ll.data->>'rowStatus'='1'
- LEFT JOIN crm.states st ON st.id=(l.data->>'state')::bigint
- LEFT JOIN legacy.records lm ON lm.snapshot_id=(SELECT snapshot_id FROM legacy.current_snapshot) AND lm.source_table='lu_market' AND lm.source_id=(l.data->>'marketId')::bigint
- WHERE l.source_table='location' AND l.data->>'rowStatus'='1' AND EXISTS(SELECT 1 FROM rfp_coverage.source pl WHERE pl.snapshot_id=l.snapshot_id AND pl.source_table='proposal_locations' AND (pl.data->>'proposalId')::bigint=$1 AND pl.data->>'locationListId'=l.data->>'locationListId')
- UNION ALL SELECT DISTINCT m.source_id,'market',coalesce(nullif(m.data->>'dmaShort',''),m.data->>'dma','Market center'),'',coalesce(m.data->>'dmaShort',''),'',(m.data->>'latitude')::numeric,(m.data->>'longitude')::numeric FROM legacy.records m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id JOIN readmodel.campaign_markets pm ON pm.snapshot_id=m.snapshot_id AND pm.market_id=m.source_id WHERE m.source_table='lu_market' AND pm.campaign_id=$1 AND m.data->>'rowStatus'='1'
+ SELECT p.id,'location'::text kind,coalesce(nullif(p.name,''),'Point of interest')label,concat_ws(' ',p.address,p.city,p.state,p.postal)address,coalesce(lm.data->>'dmaShort','')market,l.title list_title,p.latitude::numeric,p.longitude::numeric
+ FROM locations.coverage_points p JOIN locations.effective_lists l ON l.id=p.list_id
+ LEFT JOIN legacy.records lm ON lm.snapshot_id=(SELECT snapshot_id FROM legacy.current_snapshot) AND lm.source_table='lu_market' AND lm.source_id=p.market_id
+ JOIN readmodel.effective_campaigns c ON c.snapshot_id=(SELECT snapshot_id FROM legacy.current_snapshot) AND c.id=$1
+ WHERE p.snapshot_id=coalesce((SELECT snapshot_id FROM rfp_coverage.import),0) AND NOT p.is_deleted AND NOT l.is_deleted AND(l.scope='shared' OR l.scope='client' AND l.client_id=c.client_id) AND EXISTS(SELECT 1 FROM locations.effective_links k WHERE k.campaign_id=$1 AND k.role='target' AND k.list_id=l.id AND NOT k.is_deleted)
+ UNION ALL SELECT DISTINCT m.source_id,'market',coalesce(nullif(m.data->>'dmaShort',''),m.data->>'dma','Market center'),'',coalesce(m.data->>'dmaShort',''),'',(m.data->>'latitude')::numeric,(m.data->>'longitude')::numeric FROM legacy.records m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id JOIN readmodel.effective_campaign_markets pm ON pm.snapshot_id=m.snapshot_id AND pm.market_id=m.source_id WHERE m.source_table='lu_market' AND pm.campaign_id=$1 AND m.data->>'rowStatus'='1'
 ) `
 
 func (r *RFPCoverage) Map(ctx context.Context, a models.StaffProfile, c int64, f models.RFPCoverageFilter, targets bool) (models.RFPCoverageMap, error) {
