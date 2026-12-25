@@ -1,0 +1,12 @@
+function,source,status,implementation_or_limit
+RFP selected vendor recipients and publication,proposal_queueRFP.php,implemented_shared,Atomic native envelope capture; current request/recipient/portal guards
+RFP subject and custom message,proposal_queueRFP.php,implemented_shared,Optional subject; 250-character header validation; captured message and PORTAL_LINK
+RFP client/dates/markets/formats/brief,proposal_queueRFP.php,implemented_typed,"Vendor-visible brief, extra audience/flight/coverage fields and safe portal response"
+Unsent/retry/unknown recovery,EmailQueue worker,implemented_shared,Exact MIME; review/schedule/budget/backoff/deadline/lease/cancellation/evidence
+Source queue/type/batch history,email_queue;lu_emailtype;mass_email_queue,imported_source,638089 emails;27 types;48 batches; full payloads; never replayed
+Source sent/open/deleted/failure fields,summary_mailQueue.php,preserved_source,Raw fields and fractional-second date projection; no fabricated native acceptance/read
+Source attachment links and document descriptors,documentlookup;document,imported_descriptors,195591 links;33889 descriptors; original filenames/storage keys/status
+Source attachment physical files,document.document storage paths,workflow_verified_source_files_required,Admin transfer and approved versioned uploads; descriptors are not claims that original bytes are available
+Implicit owner CC/internal staff copy,proposal_queueRFP.php,intentional_no_hidden_copy;explicit_copy_pending,Original CC retained in archive; native staff-copy review remains follow-up
+Spreadsheet template link/legacy response grids,TEMPLATE_LINK;rfpGridResponse.php,pending_adapter,Unsupported legacy template placeholder rejected; secure portal response remains available
+SendGrid integration,user provider choice,api_signed_events_admin_ready,Encrypted in-app API/webhook setup and suppression; live installation disabled
