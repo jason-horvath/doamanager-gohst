@@ -1,0 +1,29 @@
+{
+  "verified_at": "2026-12-15T06:33:42.865670+00:00",
+  "repository": "../doamanager",
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "working_tree_clean": true,
+  "files": {
+    "summary_mailQueue.php": "f504aeee08463d41d32320a987fd76934008e21306ad3988c9301f61c711981e",
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9",
+    "proposal_queueHold.php": "fb231b001180d8f4ec70d6cb275dccbe9bd2164ccc4195252bbe65ebab4e9dc1",
+    "proposal_queueAvails.php": "4d16220ee2acc38255c1b7c69c077da3078161a90e8021c157213cad5802e01a",
+    "vendor-actions/holdRequest.php": "d571be88bed82c4b1a9e7d034238969282dc45e85812c343ca03ce682cf38db5",
+    "core/Email/ProposalMessageService.php": "a7ec10a11c5371e415f303150295067f3a10de9292c5baceb59252e78d19e7ca"
+  },
+  "legacy_behavior": [
+    "Hold and availability request queue types 19 and 25; captured recipient/subject/message/queued/desired times",
+    "Per-employee sender/SMTP credentials and implicit owner CC",
+    "Queue soft deletion, arbitrary sent timestamp reset through GET, up to five delayed failure retries",
+    "Manual sent/open timestamps and existing originalData history; queueing is not actual delivery"
+  ],
+  "intentional_corrections": [
+    "Encrypted installation relay credentials and explicit verified sender/reply-to replace raw employee SMTP secrets and hidden copies",
+    "Reviewed exact separate recipient envelopes and immutable MIME/Message-ID/digest",
+    "CSRF-protected commands; receipts, current-account/task/contact/portal/config checks",
+    "Known non-acceptance requires explicit reviewed retry; unknown post-DATA outcome never auto-retries",
+    "Separate lease/intent/body/SMTP acceptance/staff external verification; no fake inbox or human-read proof",
+    "Cancel/reset stops unsent mail but retains outcome and cancellation intent after transport starts"
+  ],
+  "preserved_history_boundary": "The complete original email_queue/mass_email_queue/type/archive/attachment history still requires a separately reconciled import. No source historical message is dispatched."
+}
