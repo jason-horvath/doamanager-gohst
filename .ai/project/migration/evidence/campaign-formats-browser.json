@@ -1,0 +1,15 @@
+{
+  "verified_at": "2026-12-15T03:45:10.827Z",
+  "csrf": true,
+  "preview_before_save": true,
+  "stale_browser_409": true,
+  "explicit_any_format": true,
+  "no_script": true,
+  "mobile_no_overflow": true,
+  "page_errors": [],
+  "requested_modules": [
+    "/static/dist/js/campaignFormats.DPnJ5goN.js",
+    "/static/dist/js/notifications.Y_kX5pUX.js",
+    "/static/dist/js/downloadsStatus.C1o55cmB.js"
+  ]
+}
