@@ -1,0 +1,18 @@
+{
+  "archive_checksum_rejected": true,
+  "archive_immutable": true,
+  "archive_proposal_boundary": true,
+  "archive_snapshot": 1,
+  "archived_messages": 601,
+  "batch_failure_hidden_resume_idempotent": true,
+  "browser_archive": 100,
+  "browser_rfp": 1000000010007,
+  "campaign_archive_messages": 600,
+  "deleted_and_zero_dates_preserved": true,
+  "rfp_contact_and_brief_drift_blocked": true,
+  "rfp_same_retry_engine_exact_bytes": true,
+  "rfp_supersession_cancels": true,
+  "rfp_uncertain_not_retried": true,
+  "rfp_vendor_content_no_internal_pricing": true,
+  "source_attachment_descriptors_retained": true
+}
