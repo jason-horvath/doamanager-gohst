@@ -82,7 +82,7 @@ func (r *Flights) List(ctx context.Context, campaign, flight int64, state, q str
 	if e != nil && e != sql.ErrNoRows {
 		return d, e
 	}
-	if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM legacy.records r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&d.BillingType); e != nil {
+	if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM campaign.effective r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&d.BillingType); e != nil {
 		return d, e
 	}
 	where := `campaign_id=$1 AND kind='flight' AND ($2::bigint=0 OR id=$2) AND ($3='all' OR is_deleted=($3='deleted')) AND ($4='' OR concat_ws(' ',id::text,data->>'startDate',data->>'endDate') ILIKE $5)`
@@ -382,7 +382,7 @@ func (r *Flights) Change(ctx context.Context, campaign int64, kind string, id, a
 					return old, flightProblem("This Media entry is already assigned to this creative.")
 				}
 				var billingType int
-				if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM legacy.records r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&billingType); e != nil {
+				if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM campaign.effective r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&billingType); e != nil {
 					return old, e
 				}
 				if billingType == 3 {
@@ -472,7 +472,7 @@ func (r *Flights) Change(ctx context.Context, campaign int64, kind string, id, a
 		if kind == "flight" && (old.ID == 0 || flightFieldChanged(changed, "startDate") || flightFieldChanged(changed, "endDate")) {
 			start, end := flightString(data, "startDate"), flightString(data, "endDate")
 			var billing int
-			if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM legacy.records r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&billing); e != nil {
+			if e = tx.QueryRowContext(ctx, `SELECT coalesce((data->>'billingTypeId')::int,1) FROM campaign.effective r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE source_table='proposal' AND source_id=$1`, campaign).Scan(&billing); e != nil {
 				return old, e
 			}
 			periods, err := services.FlightPeriods(start, end, billing)
