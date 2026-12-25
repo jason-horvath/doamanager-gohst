@@ -1,0 +1,12 @@
+{
+  "readOnlyBusinessData": true,
+  "campaign": 21172,
+  "status": 200,
+  "nativeMessages": 0,
+  "historicalImported": false,
+  "metadataOnly": true,
+  "apiBytes": 551,
+  "apiMs": 108.59,
+  "mobileContained": true,
+  "noBrowserErrors": true
+}
