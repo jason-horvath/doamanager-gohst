@@ -1,0 +1,221 @@
+{
+  "verified_at": "2026-12-15T16:20:27.457255+00:00",
+  "scope": "Shared native RFP delivery and reconciled non-dispatchable PHP email archive; SendGrid selected as long-term provider",
+  "fresh_migrations": 120,
+  "main_source_archive_import_authorized": true,
+  "main_native_business_mutations": false,
+  "actual_vendor_emails_sent_during_qa": 0,
+  "original_php_modified": false,
+  "backend": {
+    "archive_checksum_rejected": true,
+    "archive_immutable": true,
+    "archive_proposal_boundary": true,
+    "archive_snapshot": 1,
+    "archived_messages": 601,
+    "batch_failure_hidden_resume_idempotent": true,
+    "browser_archive": 100,
+    "browser_rfp": 1000000010007,
+    "campaign_archive_messages": 600,
+    "deleted_and_zero_dates_preserved": true,
+    "rfp_contact_and_brief_drift_blocked": true,
+    "rfp_same_retry_engine_exact_bytes": true,
+    "rfp_supersession_cancels": true,
+    "rfp_uncertain_not_retried": true,
+    "rfp_vendor_content_no_internal_pricing": true,
+    "source_attachment_descriptors_retained": true
+  },
+  "browser": {
+    "verified_at": "2026-12-15T16:12:23.623Z",
+    "historical_pagination_filters_types": true,
+    "csv_full_set_formula_safe": true,
+    "deleted_zero_date_source_preserved": true,
+    "original_json_download": true,
+    "archive_preview_sandbox_no_scripts_tracking": true,
+    "attachment_descriptors_explicit": true,
+    "cross_campaign_denied": true,
+    "rfp_shared_review_to_acceptance": true,
+    "retained_mime_sha256": "89d67f593a4b316aff1bbbdeee57b80052cffd56891d2eac36f71725659df970",
+    "sendgrid_settings_guidance": true,
+    "vendor_denied_all_history_routes": true,
+    "mobile_contained": true,
+    "contextual_typescript": true,
+    "page_errors": [],
+    "exact_retained_mime_received_by_trusted_tls_fixture": true
+  },
+  "source_comparison": {
+    "source_current_counts": {
+      "rows": 638089,
+      "sent": 631195,
+      "opened": 195,
+      "queued": 638089,
+      "states": {
+        "legacy_sent": 630868,
+        "legacy_failed": 0,
+        "legacy_deleted": 4779,
+        "legacy_pending": 2442
+      }
+    },
+    "independent_source_and_retained_payload_samples": [
+      {
+        "id": 255799,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 300000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 400000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 500000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 600000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 700000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 800000,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      },
+      {
+        "id": 893892,
+        "exact_source_json_sha256_matches": true,
+        "retained_bytes_match": true
+      }
+    ],
+    "original_mysql_read_only": true,
+    "derived_source_counts_after_fractional_date_reconciliation": {
+      "rows": 638089,
+      "queued": 638089,
+      "sent": 631195,
+      "opened": 195,
+      "states": {
+        "legacy_deleted": 4779,
+        "legacy_pending": 2442,
+        "legacy_sent": 630868,
+        "legacy_failed": 0
+      }
+    },
+    "whole_source_timestamp_and_state_counts_match": true,
+    "immutable_projection_repair_history": {
+      "version": 2,
+      "source_digest": "684852ce2f74d4848f1a7831bc33171259e154c735a11bbf3017a94b756ca6da",
+      "reason": "Recognize MySQL fractional-second timestamps; original payloads and native delivery evidence remain unchanged.",
+      "actor_label": "Mail archive projection CLI",
+      "created_at": "2026-12-15T16:15:06.850101+00:00",
+      "before_counts": {
+        "sent": 0,
+        "opened": 0,
+        "queued": 0,
+        "states": {
+          "legacy_deleted": 4779,
+          "legacy_pending": 633310
+        }
+      },
+      "after_counts": {
+        "sent": 631195,
+        "opened": 195,
+        "queued": 638089,
+        "states": {
+          "legacy_sent": 630868,
+          "legacy_deleted": 4779,
+          "legacy_pending": 2442
+        }
+      }
+    }
+  },
+  "main_counts": {
+    "snapshot": 1,
+    "state": "complete",
+    "captured_at": "2026-12-15T15:40:25.614614+00:00",
+    "completed_at": "2026-12-15T16:06:43.748402+00:00",
+    "digest": "684852ce2f74d4848f1a7831bc33171259e154c735a11bbf3017a94b756ca6da",
+    "source_counts": {
+      "users": 60,
+      "company": 10004,
+      "contacts": 5374,
+      "document": 33889,
+      "email_queue": 638089,
+      "lu_emailtype": 27,
+      "documentlookup": 195591,
+      "mass_email_queue": 48
+    },
+    "metadata_rows": 638089,
+    "body_rows": 638089,
+    "reference_rows": 244993,
+    "source_state_counts": {
+      "legacy_deleted": 4779,
+      "legacy_pending": 2442,
+      "legacy_sent": 630868,
+      "legacy_failed": 0
+    },
+    "metadata_bytes": 407773184,
+    "cold_content_bytes": 1528020992,
+    "core_snapshot": 7,
+    "native_notices": 0,
+    "native_delivery_jobs": 0,
+    "native_campaign_changes": 0,
+    "source_timestamp_counts": {
+      "queued": 638089,
+      "sent": 631195,
+      "opened": 195
+    },
+    "fractional_dates_reconciled": true,
+    "archive_active_after_verification": true
+  },
+  "main_browser": {
+    "read_only_business_data": true,
+    "campaign": 26680,
+    "archive_matching_messages": 722,
+    "page_rows": 50,
+    "historical_imported": true,
+    "queue_api_bytes": 45565,
+    "queue_api_ms": 131.99,
+    "original_record_download": true,
+    "passive_sandboxed_preview": true,
+    "mail_settings_visible": true,
+    "queue_mobile_contained": true,
+    "detail_mobile_contained": true,
+    "page_errors": []
+  },
+  "main_query_execution_ms": 4.472,
+  "queue_list_excludes_cold_content": true,
+  "checks": {
+    "go_test_all": true,
+    "go_vet_all": true,
+    "typescript_production_build": true,
+    "fresh_postgres_race_and_prior_holds_delivery_queue_acceptance": true,
+    "rfp_custom_subject_and_portal_placeholder": true,
+    "archive_checksum_resume_idempotence_immutability_scope": true,
+    "fractional_timestamp_and_passive_preview_unit_tests": true,
+    "verified_derived_projection_history_and_idempotence": true,
+    "trusted_tls_exact_rfp_mime_browser": true,
+    "prior_confirmation_browser_tls_regression": true,
+    "prior_proposal_queue_browser_tls_regression": true,
+    "record_accountability_database_browser_regression": true,
+    "main_real_archive_count_timestamp_source_sample_reconciliation": true,
+    "main_mobile_browser_original_download_preview_settings": true,
+    "tracked_diff_whitespace": true
+  },
+  "remaining": [
+    "SendGrid Web API, signed event webhook and bounce/complaint/suppression integration",
+    "Physical historical attachment file verification/transfer; descriptors already imported",
+    "Explicit internal staff-copy policy and legacy spreadsheet template/response adapter",
+    "Other native email purpose adapters and independent production worker supervision",
+    "Live sending disabled; installation credentials/domain deliverability acceptance remain"
+  ]
+}
