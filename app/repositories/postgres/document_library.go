@@ -60,7 +60,7 @@ func libraryOwner(ctx context.Context, tx *sql.Tx, owner string, id int64, write
 		path = fmt.Sprintf("/companies/%d", id)
 	case "campaign":
 		var status int
-		e = tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.row_status,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1 FOR SHARE OF p`, id).Scan(&label, &status)
+		e = tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.row_status,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1 FOR SHARE OF p`, id).Scan(&label, &status)
 		deleted = status != 1
 		path = fmt.Sprintf("/campaigns/%d", id)
 	case "inventory":
@@ -135,7 +135,7 @@ func (r *DocumentLibrary) Page(ctx context.Context, a models.StaffProfile, f mod
 		if e = tx.QueryRowContext(ctx, `SELECT (SELECT count(*) FROM documents.links WHERE document_id=$1),(SELECT count(*) FROM documents.files WHERE document_id=$1),(SELECT count(*) FROM documents.library_changes WHERE document_id=$1)`, id).Scan(&d.LinkTotal, &d.FileTotal, &d.ChangeTotal); e != nil {
 			return d, e
 		}
-		rows, e = tx.QueryContext(ctx, `SELECT l.id,l.owner_type,l.owner_id,l.vendor_id,l.is_deleted,coalesce(c.name,p.name,b.unit_number,'Owner #'||l.owner_id::text),CASE WHEN l.owner_type=1 THEN c.id IS NULL WHEN l.owner_type IN(2,6) THEN p.id IS NULL WHEN l.owner_type=3 THEN b.id IS NULL ELSE false END FROM documents.links l LEFT JOIN crm.companies c ON l.owner_type=1 AND c.id=l.owner_id LEFT JOIN legacy.current_snapshot s ON true LEFT JOIN readmodel.campaigns p ON l.owner_type IN(2,6) AND p.id=l.owner_id AND p.snapshot_id=s.snapshot_id LEFT JOIN readmodel.inventory b ON l.owner_type=3 AND b.id=l.owner_id AND b.snapshot_id=s.snapshot_id WHERE document_id=$1 ORDER BY l.id DESC LIMIT 50 OFFSET $2`, id, (f.Page-1)*50)
+		rows, e = tx.QueryContext(ctx, `SELECT l.id,l.owner_type,l.owner_id,l.vendor_id,l.is_deleted,coalesce(c.name,p.name,b.unit_number,'Owner #'||l.owner_id::text),CASE WHEN l.owner_type=1 THEN c.id IS NULL WHEN l.owner_type IN(2,6) THEN p.id IS NULL WHEN l.owner_type=3 THEN b.id IS NULL ELSE false END FROM documents.links l LEFT JOIN crm.companies c ON l.owner_type=1 AND c.id=l.owner_id LEFT JOIN legacy.current_snapshot s ON true LEFT JOIN readmodel.effective_campaigns p ON l.owner_type IN(2,6) AND p.id=l.owner_id AND p.snapshot_id=s.snapshot_id LEFT JOIN readmodel.inventory b ON l.owner_type=3 AND b.id=l.owner_id AND b.snapshot_id=s.snapshot_id WHERE document_id=$1 ORDER BY l.id DESC LIMIT 50 OFFSET $2`, id, (f.Page-1)*50)
 		if e != nil {
 			return d, e
 		}
@@ -307,7 +307,7 @@ func (r *DocumentLibrary) Owners(ctx context.Context, a models.StaffProfile, kin
 	}
 	query := map[string]string{
 		"company":   `SELECT id::text,name FROM crm.companies WHERE NOT is_deleted AND (name ILIKE $1 OR id::text=$2) ORDER BY lower(name),id LIMIT 20`,
-		"campaign":  `SELECT p.id::text,p.name FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.row_status=1 AND (p.name ILIKE $1 OR p.title ILIKE $1 OR p.id::text=$2) ORDER BY lower(p.name),p.id LIMIT 20`,
+		"campaign":  `SELECT p.id::text,p.name FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.row_status=1 AND (p.name ILIKE $1 OR p.title ILIKE $1 OR p.id::text=$2) ORDER BY lower(p.name),p.id LIMIT 20`,
 		"inventory": `SELECT e.source_id::text,coalesce(e.data->>'unitNumber','')||' · '||coalesce(c.name,'') FROM inventory.effective e JOIN legacy.current_snapshot s ON s.snapshot_id=e.snapshot_id LEFT JOIN crm.companies c ON c.id=nullif(e.data->>'companyId','')::bigint WHERE e.data->>'rowStatus'='1' AND (coalesce(e.data->>'unitNumber','') ILIKE $1 OR coalesce(e.data->>'address','') ILIKE $1 OR c.name ILIKE $1 OR e.source_id::text=$2) ORDER BY e.source_id LIMIT 20`}[kind]
 	if query == "" {
 		return nil, services.ErrInvalidFilter
