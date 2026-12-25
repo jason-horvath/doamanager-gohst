@@ -1,0 +1,21 @@
+{
+  "all_filtered_rows_exported": true,
+  "browser_prepared": 2035,
+  "browser_scheduled": 2036,
+  "browser_unknown": 2031,
+  "budget_exhaustion": true,
+  "contact_drift_stops_retry": true,
+  "deadline_stops_retry": true,
+  "earlier_sent_not_smtp_evidence": true,
+  "invalid_filters_rejected": true,
+  "literal_search": true,
+  "page_ms": 53.069,
+  "page_rows": 50,
+  "permanent_and_unknown_not_retried": true,
+  "queue_rows": 2034,
+  "retry_not_before_due": true,
+  "reviewed_schedule_reschedule_cancel": true,
+  "rfp_native_review_visible": true,
+  "staff_campaign_boundaries": true,
+  "temporary_retry_exact_bytes": true
+}
