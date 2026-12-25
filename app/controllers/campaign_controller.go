@@ -24,6 +24,8 @@ func NewCampaignController(accounts *services.AccountService, campaigns *service
 func (c *CampaignController) RegisterRoutes() http.Handler {
 	mux := http.NewServeMux()
 	for _, prefix := range []string{"", "/api/v1"} {
+		mux.HandleFunc("GET "+prefix+"/campaigns/{id}/formats", c.Formats)
+		mux.HandleFunc("POST "+prefix+"/campaigns/{id}/formats", c.ChangeFormats)
 		mux.HandleFunc("GET "+prefix+"/campaigns/{id}/brief/history", c.BriefHistory)
 		if prefix == "" {
 			mux.HandleFunc("GET /campaigns/{id}/brief/edit", c.EditBrief)
