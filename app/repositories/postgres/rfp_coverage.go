@@ -26,12 +26,12 @@ const coverageCTE = `WITH cohort AS MATERIALIZED(
  coalesce(a.available,0) available,coalesce(a.origin,'') origin,coalesce(a.evidence_id,0) evidence_id
  FROM readmodel.inventory b JOIN legacy.current_snapshot cs ON cs.snapshot_id=b.snapshot_id
  JOIN readmodel.rfp_inventory_rules i ON i.snapshot_id=b.snapshot_id AND i.unit_id=b.id
- JOIN readmodel.rfp_campaign_rules p ON p.snapshot_id=b.snapshot_id AND p.campaign_id=$1
+ JOIN readmodel.effective_rfp_campaign_rules p ON p.snapshot_id=b.snapshot_id AND p.campaign_id=$1
  JOIN vendors v ON v.company_id=b.company_id JOIN crm.companies co ON co.id=b.company_id AND co.type_id=3 AND co.business_status=1 AND NOT co.is_deleted
  LEFT JOIN legacy.records cr ON cr.snapshot_id=b.snapshot_id AND cr.source_table='company' AND cr.source_id=co.legacy_id
  LEFT JOIN answers a ON a.unit_id=b.id
  WHERE b.row_status=1 AND(b.status=1 OR a.unit_id IS NOT NULL)
- AND(NOT EXISTS(SELECT 1 FROM readmodel.campaign_markets m WHERE m.snapshot_id=b.snapshot_id AND m.campaign_id=$1) OR EXISTS(SELECT 1 FROM readmodel.campaign_markets m WHERE m.snapshot_id=b.snapshot_id AND m.campaign_id=$1 AND(m.market_id=i.market_id OR m.market_id=i.cbsa_id)))
+ AND(NOT EXISTS(SELECT 1 FROM readmodel.effective_campaign_markets m WHERE m.snapshot_id=b.snapshot_id AND m.campaign_id=$1) OR EXISTS(SELECT 1 FROM readmodel.effective_campaign_markets m WHERE m.snapshot_id=b.snapshot_id AND m.campaign_id=$1 AND(m.market_id=i.market_id OR m.market_id=i.cbsa_id)))
  AND(cardinality(p.format_ids)=0 OR i.type_id=ANY(p.format_ids))
  AND(p.strength NOT IN('A','B','C') OR i.strength='' OR p.strength='A' AND i.strength='A' OR p.strength='B' AND i.strength IN('A','B') OR p.strength='C' AND i.strength IN('A','B','C'))
  AND(NOT p.discount_agency OR coalesce(cr.data->>'discountAgency','0')='1')
@@ -132,7 +132,7 @@ func (r *RFPCoverage) Coverage(ctx context.Context, a models.StaffProfile, c int
 			return d, e
 		}
 	}
-	rows, e := tx.QueryContext(ctx, coverageCTE+`SELECT market_id::text,market FROM(SELECT DISTINCT market_id,market FROM scope UNION SELECT DISTINCT pm.market_id,coalesce(m.data->>'dmaShort',m.data->>'dma','Unknown market') FROM readmodel.campaign_markets pm JOIN legacy.current_snapshot cs ON cs.snapshot_id=pm.snapshot_id LEFT JOIN legacy.records m ON m.snapshot_id=pm.snapshot_id AND m.source_table='lu_market' AND m.source_id=pm.market_id WHERE pm.campaign_id=$1) options WHERE $2::bigint>=0 AND $3::bigint>=0 AND $4::text IS NOT NULL AND $5::text IS NOT NULL ORDER BY market,market_id`, args...)
+	rows, e := tx.QueryContext(ctx, coverageCTE+`SELECT market_id::text,market FROM(SELECT DISTINCT market_id,market FROM scope UNION SELECT DISTINCT pm.market_id,coalesce(m.data->>'dmaShort',m.data->>'dma','Unknown market') FROM readmodel.effective_campaign_markets pm JOIN legacy.current_snapshot cs ON cs.snapshot_id=pm.snapshot_id LEFT JOIN legacy.records m ON m.snapshot_id=pm.snapshot_id AND m.source_table='lu_market' AND m.source_id=pm.market_id WHERE pm.campaign_id=$1) options WHERE $2::bigint>=0 AND $3::bigint>=0 AND $4::text IS NOT NULL AND $5::text IS NOT NULL ORDER BY market,market_id`, args...)
 	if e != nil {
 		return d, e
 	}
