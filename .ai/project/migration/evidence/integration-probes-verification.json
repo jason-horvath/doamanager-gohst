@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-16T15:24:00.268527+00:00",
+  "feature": "integration checks using current unsaved form values",
+  "checks": {
+    "go_test_all": "passed",
+    "go_vet_all": "passed",
+    "strict_typescript": "passed",
+    "vite_production_build": "passed",
+    "provider_protocol_race_fixtures": "passed",
+    "postgres_service_workflow": "passed",
+    "production_browser": "passed",
+    "record_accountability_backend_browser": "passed",
+    "geocoding_backend_browser_regression": "passed"
+  },
+  "evidence": [
+    "integration-probes-backend.json",
+    "integration-probes-browser.json",
+    "integration-probes-main.json"
+  ],
+  "main": {
+    "migration_applied": true,
+    "saved_settings_unchanged": true,
+    "local_signal_actual_model": "board-ranker-geo-v1",
+    "real_email_sent": false,
+    "paid_provider_called": false
+  },
+  "limits": {
+    "concurrent_checks": 3,
+    "actor_provider_cooldown_seconds": 10,
+    "paid_provider_daily_reservations": 20,
+    "geocodio_daily_allowance_shared": true,
+    "quickbooks": "setup only; existing OAuth company connection required",
+    "browser_maps": "setup only; browser/referrer restrictions not authenticated",
+    "gemini": "model access only; no generation or generation-quota claim",
+    "smtp": "TLS/auth only; no message delivery",
+    "external_live_credentials": "not exercised; provider acceptance requires admin tests"
+  }
+}
