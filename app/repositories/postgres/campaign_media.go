@@ -34,7 +34,7 @@ func mediaAccess(ctx context.Context, tx *sql.Tx, a models.StaffProfile, id int6
 func mediaSettings(ctx context.Context, tx *sql.Tx, p models.Campaign) (models.MediaSettings, error) {
 	s := models.MediaSettings{PhotoFee: "118", MinimumDiscount: "0"}
 	var raw, agency []byte
-	e := tx.QueryRowContext(ctx, `SELECT r.data,coalesce(c.data,'{}') FROM legacy.records r JOIN legacy.current_snapshot cs ON cs.snapshot_id=r.snapshot_id LEFT JOIN legacy.records c ON c.snapshot_id=r.snapshot_id AND c.source_table='company' AND c.source_id=$2 WHERE r.source_table='proposal' AND r.source_id=$1`, p.ID, p.AgencyID).Scan(&raw, &agency)
+	e := tx.QueryRowContext(ctx, `SELECT r.data,coalesce(c.data,'{}') FROM campaign.effective r JOIN legacy.current_snapshot cs ON cs.snapshot_id=r.snapshot_id LEFT JOIN legacy.records c ON c.snapshot_id=r.snapshot_id AND c.source_table='company' AND c.source_id=$2 WHERE r.source_table='proposal' AND r.source_id=$1`, p.ID, p.AgencyID).Scan(&raw, &agency)
 	if e != nil {
 		return s, e
 	}
@@ -55,7 +55,7 @@ const mediaJoins = ` FROM readmodel.effective_campaign_media m JOIN legacy.curre
  LEFT JOIN inventory.effective raw_board ON raw_board.snapshot_id=m.snapshot_id AND raw_board.source_table='billboard' AND raw_board.source_id=m.unit_id
  LEFT JOIN crm.companies vendor ON vendor.id=unit.company_id
  LEFT JOIN readmodel.inventory_markets im ON im.snapshot_id=m.snapshot_id AND im.unit_id=m.unit_id
- LEFT JOIN campaign.briefs brief ON brief.campaign_id=m.campaign_id LEFT JOIN readmodel.campaign_context cx ON cx.snapshot_id=m.snapshot_id AND cx.campaign_id=m.campaign_id `
+ LEFT JOIN campaign.briefs brief ON brief.campaign_id=m.campaign_id LEFT JOIN readmodel.effective_campaign_context cx ON cx.snapshot_id=m.snapshot_id AND cx.campaign_id=m.campaign_id `
 const mediaCols = `m.id,m.campaign_id,coalesce(m.unit_id,0),coalesce(n.revision,0),coalesce(n.data,original.data,'{}'),CASE WHEN n.id IS NULL THEN original.data ELSE n.source_data END,m.snapshot_id,(n.id IS NOT NULL AND n.source_data IS NULL),coalesce(unit.unit_number,''),coalesce(unit.name,''),coalesce(unit.company_id,0),coalesce(vendor.name,''),coalesce(im.market_id,0),coalesce(unit.market,''),coalesce(unit.media_type,''),coalesce(unit.city,''),coalesce(unit.state,''),coalesce(unit.postal_code,''),unit.id IS NOT NULL,coalesce(unit.row_status=1 AND unit.status=1,false),unit.latitude,unit.longitude,coalesce(raw_board.data,'{}'),coalesce((SELECT t.data->>'isDigital' FROM legacy.records t WHERE t.snapshot_id=m.snapshot_id AND t.source_table='lu_advertisingtype' AND t.source_id=(raw_board.data->>'typeId')::bigint),'0')='1',coalesce((SELECT c.data->>'photoFee' FROM legacy.records c WHERE c.snapshot_id=m.snapshot_id AND c.source_table='company' AND c.source_id=unit.company_id),'0')='1',
  (SELECT count(*) FROM flights.records f WHERE f.kind='assignment' AND f.campaign_id=m.campaign_id AND NOT f.is_deleted AND (f.data->>'billboardId')::bigint=m.unit_id)`
 
@@ -78,6 +78,9 @@ func scanMedia(row scanner) (models.MediaEntry, error) {
 	e.Board.AdWidth = b["adWidth"]
 
 	e.Warnings = []string{}
+	if e.Values["copySourceCampaignId"] != "" {
+		e.Warnings = append(e.Warnings, "Copied planning prices; obtain fresh vendor availability/quote evidence before commitment.")
+	}
 	if !e.Board.Found {
 		e.Warnings = append(e.Warnings, "The original inventory reference is unavailable; this association is retained.")
 	} else if !e.Board.Active {
@@ -186,7 +189,7 @@ func mediaFilter(q models.MediaQuery) (string, []any) {
 		where += ` AND coalesce(raw_board.data->>'county','')<>'' AND NOT(regexp_replace(lower(raw_board.data->>'county'),'[[:space:]]','','g')=ANY(string_to_array(regexp_replace(lower(coalesce(brief.content->>'counties','')),'[[:space:]]','','g'),',')))`
 	}
 	if q.Target == "outside_radius" {
-		where += ` AND unit.latitude BETWEEN -90 AND 90 AND unit.longitude BETWEEN -180 AND 180 AND(unit.latitude<>0 OR unit.longitude<>0) AND NOT EXISTS(SELECT 1 FROM rfp_coverage.source pl JOIN rfp_coverage.import imp ON imp.snapshot_id=pl.snapshot_id JOIN rfp_coverage.source ll ON ll.snapshot_id=pl.snapshot_id AND ll.source_table='location_lists' AND ll.source_id=(pl.data->>'locationListId')::bigint AND ll.data->>'rowStatus'='1' JOIN rfp_coverage.source loc ON loc.snapshot_id=pl.snapshot_id AND loc.source_table='location' AND loc.data->>'locationListId'=pl.data->>'locationListId' AND loc.data->>'rowStatus'='1' WHERE pl.source_table='proposal_locations' AND (pl.data->>'proposalId')::bigint=m.campaign_id AND ` + mediaDistanceSQL + `<=nullif(cx.radius1,'')::double precision)`
+		where += ` AND proximity.point(unit.latitude::text,unit.longitude::text) IS NOT NULL AND NOT EXISTS(SELECT 1 FROM locations.effective_links k JOIN locations.effective_lists l ON l.id=k.list_id AND NOT l.is_deleted JOIN readmodel.effective_campaigns owner ON owner.snapshot_id=m.snapshot_id AND owner.id=m.campaign_id WHERE k.campaign_id=m.campaign_id AND k.role='target' AND NOT k.is_deleted AND(l.scope='shared' OR l.scope='client' AND l.client_id=owner.client_id) AND EXISTS(SELECT 1 FROM locations.coverage_points target WHERE target.snapshot_id=coalesce((SELECT snapshot_id FROM rfp_coverage.import),0) AND target.list_id=l.id AND NOT target.is_deleted AND target.geog IS NOT NULL AND ST_DWithin(target.geog,proximity.point(unit.latitude::text,unit.longitude::text),nullif(cx.radius1,'')::double precision*1609.344,false)))`
 	}
 	return where, args
 }
@@ -198,7 +201,7 @@ func mediaTargetCheck(ctx context.Context, tx *sql.Tx, campaign int64, target st
 		return nil
 	}
 	var content []byte
-	if e := tx.QueryRowContext(ctx, `SELECT b.content||jsonb_build_object('locationRadius1',cx.radius1) FROM campaign.briefs b JOIN legacy.current_snapshot cs ON true LEFT JOIN readmodel.campaign_context cx ON cx.snapshot_id=cs.snapshot_id AND cx.campaign_id=b.campaign_id WHERE b.campaign_id=$1`, campaign).Scan(&content); e != nil {
+	if e := tx.QueryRowContext(ctx, `SELECT b.content||jsonb_build_object('locationRadius1',cx.radius1) FROM campaign.briefs b JOIN legacy.current_snapshot cs ON true LEFT JOIN readmodel.effective_campaign_context cx ON cx.snapshot_id=cs.snapshot_id AND cx.campaign_id=b.campaign_id WHERE b.campaign_id=$1`, campaign).Scan(&content); e != nil {
 		return e
 	}
 	v := mediaValues(content)
@@ -362,11 +365,11 @@ func (r *CampaignMedia) Detail(ctx context.Context, a models.StaffProfile, c, id
 		return d, e
 	}
 	d.PurchasePage = purchases
-	const purchasesFrom = ` FROM readmodel.effective_campaign_media m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id JOIN readmodel.campaigns p ON p.snapshot_id=m.snapshot_id AND p.id=m.campaign_id LEFT JOIN crm.companies ag ON ag.id=p.agency_id LEFT JOIN crm.companies cl ON cl.id=p.client_id WHERE m.unit_id=$1 AND p.stage_id=2 AND m.status=1 AND(p.agency_id=$2 AND $2>0 OR p.client_id=$3 AND $3>0)`
+	const purchasesFrom = ` FROM readmodel.effective_campaign_media m JOIN legacy.current_snapshot cs ON cs.snapshot_id=m.snapshot_id JOIN readmodel.effective_campaigns p ON p.snapshot_id=m.snapshot_id AND p.id=m.campaign_id LEFT JOIN crm.companies ag ON ag.id=p.agency_id LEFT JOIN crm.companies cl ON cl.id=p.client_id WHERE m.unit_id=$1 AND p.stage_id=2 AND m.status=1 AND(p.agency_id=$2 AND $2>0 OR p.client_id=$3 AND $3>0)`
 	if e = tx.QueryRowContext(ctx, `SELECT count(*)`+purchasesFrom+` AND p.id<>$4`, entry.UnitID, d.Campaign.AgencyID, d.Campaign.ClientID, d.Campaign.ID).Scan(&d.PurchaseTotal); e != nil {
 		return d, e
 	}
-	rows, e = tx.QueryContext(ctx, `SELECT m.id,p.id,p.name,coalesce(ag.name,''),coalesce(cl.name,''),coalesce(m.client_rate::text,''),coalesce(m.vendor_quote::text,''),coalesce(cx.submitted_raw,''),(m.row_status<>1 OR p.row_status<>1)`+strings.Replace(purchasesFrom, " WHERE", ` LEFT JOIN readmodel.campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.id WHERE`, 1)+` AND p.id<>$5 ORDER BY cx.submitted_raw DESC NULLS LAST,m.id DESC LIMIT 25 OFFSET $4`, entry.UnitID, d.Campaign.AgencyID, d.Campaign.ClientID, (purchases-1)*25, d.Campaign.ID)
+	rows, e = tx.QueryContext(ctx, `SELECT m.id,p.id,p.name,coalesce(ag.name,''),coalesce(cl.name,''),coalesce(m.client_rate::text,''),coalesce(m.vendor_quote::text,''),coalesce(cx.submitted_raw,''),(m.row_status<>1 OR p.row_status<>1)`+strings.Replace(purchasesFrom, " WHERE", ` LEFT JOIN readmodel.effective_campaign_context cx ON cx.snapshot_id=p.snapshot_id AND cx.campaign_id=p.id WHERE`, 1)+` AND p.id<>$5 ORDER BY cx.submitted_raw DESC NULLS LAST,m.id DESC LIMIT 25 OFFSET $4`, entry.UnitID, d.Campaign.AgencyID, d.Campaign.ClientID, (purchases-1)*25, d.Campaign.ID)
 	if e != nil {
 		return d, e
 	}
