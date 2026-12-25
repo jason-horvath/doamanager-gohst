@@ -1,0 +1,773 @@
+{
+  "verified_at": "2026-12-14T21:17:43.457645+00:00",
+  "scope": "Proposal target proximity analysis and shared indexed Media/Grid plus frozen Planner/map/PDF proximity. Independent list administration remains open.",
+  "source": {
+    "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+    "original_worktree_clean": true,
+    "hashes": {
+      "summaryProposal_billboards.php": "f9542cf36219b4f928bdab9c71840159acc2c22b9b0dd0b7b77cd2238befbac5",
+      "includes/inc.functions.php": "367f608eaf6db64782d9abd3e0397004a7239208d1cfbed8e256f931e6cffad6",
+      "includes/class/class.proposalSpreadsheet.php": "6ce2e75559005ceaab9aeb49ded7ab2e4daa49e7761b798916ae5cf8ca28b7f3"
+    },
+    "original_distance_helper_fixtures": 4,
+    "original_helpers_executed_without_application_bootstrap": true
+  },
+  "checks": {
+    "fresh_migrations": 95,
+    "all_go_tests": true,
+    "go_vet": true,
+    "strict_typescript_vite": true,
+    "postgres_race": true,
+    "independent_brute_force_and_radius_oracles": true,
+    "exact_coincident_identity_ties": true,
+    "zero_axes_valid_both_zero_missing": true,
+    "malformed_nonfinite_coordinates_retained_and_excluded": true,
+    "geography_date_line_and_unbounded_nearest": true,
+    "wrong_company_archived_missing_lists_diagnosed": true,
+    "duplicate_links_do_not_multiply_targets": true,
+    "duplicate_proposal_entries_share_physical_analysis": true,
+    "full_set_filters_and_metrics_before_pagination": true,
+    "stale_radius_source_fingerprint_and_actor_rejected": true,
+    "csv_formula_text_escaped": true,
+    "media_uses_shared_indexed_lookup": true,
+    "grid_retains_its_independent_source_stream": true,
+    "grid_invalid_rows_clear_supplied_stale_proximity": true,
+    "planner_features_index_frozen_anchors": true,
+    "balanced_allocation_preserves_rank_order_without_empty_anchor_cross_product": true,
+    "large_planner_map_overlay_explicitly_focused": true,
+    "frozen_map_distance_convention_preserved": true,
+    "actual_GiST_order_by_plan_verified": true,
+    "coordinate_parser_subtransaction_parallel_safety_verified": true,
+    "browser": {
+      "serverCalculated": true,
+      "complete13000TargetScope": true,
+      "boundedBoardPage": true,
+      "lazyNearbyDetails": true,
+      "scopedDownload": true,
+      "staleGuard": true,
+      "invalidRadiusRejected": true,
+      "wrongCompanyExcluded": true,
+      "coordinateDiagnostics": true,
+      "responsive": true,
+      "scopedTypeScript": true,
+      "noBrowserErrors": true
+    }
+  },
+  "performance": {
+    "disposable_workload": {
+      "boards": 2500,
+      "in_range_counts_match": true,
+      "kernel_ms": 288.907,
+      "media_and_grid_connected": true,
+      "native_business_writes": 0,
+      "no_provider_calls": true,
+      "results_match_expected_nearest": true,
+      "stale_proof_rejected": true,
+      "targets": 13000,
+      "wrong_company_excluded": true
+    },
+    "real_scope": {
+      "readOnlyBusinessData": true,
+      "status": 200,
+      "boards": 219,
+      "targets": 18984,
+      "invalidTargets": 2,
+      "firstPageRows": 50,
+      "within": 216,
+      "outside": 3,
+      "unavailable": 0,
+      "sourceSnapshot": 1,
+      "requestTimingsMs": [
+        376.08,
+        269.76,
+        255.63
+      ],
+      "apiBytes": 18752,
+      "mobileContained": true,
+      "noBrowserErrors": true,
+      "noProviderCalls": true
+    },
+    "real_no_target_scope": {
+      "readOnlyBusinessData": true,
+      "status": 200,
+      "boards": 137,
+      "targets": 0,
+      "invalidTargets": 0,
+      "firstPageRows": 50,
+      "within": 0,
+      "outside": 0,
+      "unavailable": 137,
+      "sourceSnapshot": 1,
+      "requestTimingsMs": [
+        105.75,
+        42.98,
+        40.34
+      ],
+      "apiBytes": 14238,
+      "mobileContained": true,
+      "noBrowserErrors": true,
+      "noProviderCalls": true
+    },
+    "board_cohort_query_before": {
+      "execution_ms": 4801.369,
+      "jit": {
+        "Functions": 46,
+        "Options": {
+          "Inlining": false,
+          "Optimization": false,
+          "Expressions": true,
+          "Deforming": true
+        },
+        "Timing": {
+          "Generation": 1.797,
+          "Inlining": 0.0,
+          "Optimization": 0.601,
+          "Emission": 16.913,
+          "Total": 19.311
+        }
+      },
+      "nodes": [
+        {
+          "Node Type": "Limit",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 4788.262
+        },
+        {
+          "Node Type": "Aggregate",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 4770.879
+        },
+        {
+          "Node Type": "Sort",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 4749.346
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 4748.961
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 4688.543
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 600.421
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 562.892
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "current_snapshot",
+          "Alias": "cs",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.146
+        },
+        {
+          "Node Type": "Append",
+          "Plan Rows": 110,
+          "Actual Rows": 548,
+          "Actual Loops": 1,
+          "Actual Total Time": 562.543
+        },
+        {
+          "Node Type": "Subquery Scan",
+          "Alias": "*SELECT* 1",
+          "Plan Rows": 109,
+          "Actual Rows": 548,
+          "Actual Loops": 1,
+          "Actual Total Time": 562.373
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 109,
+          "Actual Rows": 548,
+          "Actual Loops": 1,
+          "Actual Total Time": 562.245
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "campaign_media",
+          "Alias": "m_1",
+          "Plan Rows": 109,
+          "Actual Rows": 548,
+          "Actual Loops": 1,
+          "Actual Total Time": 561.871,
+          "Rows Removed by Filter": 5531924
+        },
+        {
+          "Node Type": "Materialize",
+          "Plan Rows": 450,
+          "Actual Rows": 0,
+          "Actual Loops": 548,
+          "Actual Total Time": 0.0
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "entries",
+          "Alias": "e",
+          "Plan Rows": 450,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.017
+        },
+        {
+          "Node Type": "Subquery Scan",
+          "Alias": "*SELECT* 2",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.025
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.024
+        },
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Relation Name": "entries",
+          "Alias": "e_1",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.023,
+          "Rows Removed by Filter": 0
+        },
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Index Name": "media_entry_campaign",
+          "Plan Rows": 2,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.022
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "current_snapshot",
+          "Alias": "s",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 0,
+          "Actual Total Time": 0.0
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.272
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Alias": "r",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.266
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Alias": "n",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.002
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "companies",
+          "Alias": "v",
+          "Plan Rows": 9998,
+          "Actual Rows": 6008,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.619
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "markets",
+          "Alias": "mk",
+          "Plan Rows": 5224,
+          "Actual Rows": 627,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.07
+        }
+      ]
+    },
+    "board_cohort_query_after": {
+      "execution_ms": 58.544,
+      "jit": null,
+      "nodes": [
+        {
+          "Node Type": "Sort",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 57.227
+        },
+        {
+          "Node Type": "Limit",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 2.019
+        },
+        {
+          "Node Type": "Aggregate",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 2.001
+        },
+        {
+          "Node Type": "Sort",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.888
+        },
+        {
+          "Node Type": "Append",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.81
+        },
+        {
+          "Node Type": "Subquery Scan",
+          "Alias": "*SELECT* 1",
+          "Plan Rows": 27,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.788
+        },
+        {
+          "Node Type": "Hash Join",
+          "Plan Rows": 27,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.774
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "entries",
+          "Alias": "e",
+          "Plan Rows": 450,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.003
+        },
+        {
+          "Node Type": "Hash",
+          "Plan Rows": 27,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.729
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "campaign_media",
+          "Alias": "m_1",
+          "Index Name": "campaign_media_parent",
+          "Plan Rows": 27,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.693
+        },
+        {
+          "Node Type": "Subquery Scan",
+          "Alias": "*SELECT* 2",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.011
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.011
+        },
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Relation Name": "entries",
+          "Alias": "e_1",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.01,
+          "Rows Removed by Filter": 0
+        },
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Index Name": "media_entry_campaign",
+          "Plan Rows": 2,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.009
+        },
+        {
+          "Node Type": "Seq Scan",
+          "Relation Name": "current_snapshot",
+          "Alias": "s",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 0,
+          "Actual Total Time": 0.0,
+          "Rows Removed by Filter": 0
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 17.527
+        },
+        {
+          "Node Type": "CTE Scan",
+          "Alias": "m_2",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 2.048
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.112
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Alias": "r",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.111
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "records",
+          "Alias": "n",
+          "Index Name": "records_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 0,
+          "Actual Loops": 136,
+          "Actual Total Time": 0.001
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 57.08
+        },
+        {
+          "Node Type": "Hash Join",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 36.84
+        },
+        {
+          "Node Type": "Bitmap Heap Scan",
+          "Relation Name": "markets",
+          "Alias": "mk",
+          "Plan Rows": 1306,
+          "Actual Rows": 1306,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.488
+        },
+        {
+          "Node Type": "Bitmap Index Scan",
+          "Index Name": "markets_pkey",
+          "Plan Rows": 1306,
+          "Actual Rows": 1306,
+          "Actual Loops": 1,
+          "Actual Total Time": 0.607
+        },
+        {
+          "Node Type": "Hash",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 33.776
+        },
+        {
+          "Node Type": "CTE Scan",
+          "Alias": "b",
+          "Plan Rows": 28,
+          "Actual Rows": 137,
+          "Actual Loops": 1,
+          "Actual Total Time": 17.634
+        },
+        {
+          "Node Type": "Index Scan",
+          "Relation Name": "companies",
+          "Alias": "v",
+          "Index Name": "companies_pkey",
+          "Plan Rows": 1,
+          "Actual Rows": 1,
+          "Actual Loops": 137,
+          "Actual Total Time": 0.015
+        }
+      ]
+    },
+    "real_fifty_point_kernel_plan": {
+      "execution_ms": 86.879,
+      "jit": null,
+      "nodes": [
+        {
+          "Node Type": "Sort",
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Actual Total Time": 85.779
+        },
+        {
+          "Node Type": "Function Scan",
+          "Alias": "p",
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.636
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Actual Total Time": 85.72
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Actual Total Time": 29.17
+        },
+        {
+          "Node Type": "CTE Scan",
+          "Alias": "b",
+          "Actual Rows": 50,
+          "Actual Loops": 1,
+          "Actual Total Time": 1.656
+        },
+        {
+          "Node Type": "Limit",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.55
+        },
+        {
+          "Node Type": "Sort",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.549
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.547
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.481
+        },
+        {
+          "Node Type": "Function Scan",
+          "Alias": "list_id",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.0
+        },
+        {
+          "Node Type": "Limit",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.48
+        },
+        {
+          "Node Type": "Result",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.48
+        },
+        {
+          "Node Type": "Index Scan",
+          "Alias": "z",
+          "Index Name": "coverage_proximity_knn",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.476,
+          "Index Cond": "((snapshot_id = '1'::bigint) AND (((data ->> 'locationListId'::text))::bigint = list_id.list_id))",
+          "Order By": "(proximity.point((data ->> 'latitude'::text), (data ->> 'longitude'::text)) <-> b.point)"
+        },
+        {
+          "Node Type": "Limit",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.063
+        },
+        {
+          "Node Type": "Sort",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.063
+        },
+        {
+          "Node Type": "Index Scan",
+          "Alias": "t",
+          "Index Name": "coverage_proximity_knn",
+          "Actual Rows": 2,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.06,
+          "Rows Removed by Filter": 0,
+          "Index Cond": "((snapshot_id = '1'::bigint) AND (((data ->> 'locationListId'::text))::bigint = list_id.list_id) AND (proximity.point((data ->> 'latitude'::text), (data ->> 'longitude'::text)) && _st_expand(b.point, (((proximity.point((z.data ->> 'latitude'::text), (z.data ->> 'longitude'::text)) <-> b.point)) + '1e-07'::double precision))))"
+        },
+        {
+          "Node Type": "Memoize",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.004
+        },
+        {
+          "Node Type": "Index Scan",
+          "Alias": "st",
+          "Index Name": "states_pkey",
+          "Actual Rows": 1,
+          "Actual Loops": 11,
+          "Actual Total Time": 0.012,
+          "Index Cond": "(id = (NULLIF((t.data ->> 'state'::text), ''::text))::bigint)"
+        },
+        {
+          "Node Type": "Aggregate",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 1.125
+        },
+        {
+          "Node Type": "Nested Loop",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 1.123
+        },
+        {
+          "Node Type": "Function Scan",
+          "Alias": "list_id_1",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 0.0
+        },
+        {
+          "Node Type": "Aggregate",
+          "Actual Rows": 1,
+          "Actual Loops": 50,
+          "Actual Total Time": 1.122
+        },
+        {
+          "Node Type": "Index Scan",
+          "Alias": "t_1",
+          "Index Name": "coverage_proximity_knn",
+          "Actual Rows": 47,
+          "Actual Loops": 50,
+          "Actual Total Time": 1.117,
+          "Rows Removed by Filter": 33,
+          "Index Cond": "((snapshot_id = '1'::bigint) AND (((data ->> 'locationListId'::text))::bigint = list_id_1.list_id) AND (proximity.point((data ->> 'latitude'::text), (data ->> 'longitude'::text)) && _st_expand(b.point, '8046.72'::double precision)))"
+        }
+      ]
+    },
+    "new_page_entry_kb": 2.24,
+    "new_page_entry_gzip_kb": 1.06,
+    "no_complete_location_coordinate_array_sent_to_browser": true,
+    "local_samples_not_production_guarantees": true,
+    "fixes": [
+      "Compound snapshot/list/geography GiST KNN probes",
+      "Stable ties resolved in tiny indexed radius envelope",
+      "Per-list ST_DWithin probes instead of scalar ANY filtering unrelated nearby lists",
+      "Current-snapshot materialized board cohort before inventory/company enrichment",
+      "Exact unit-sphere tree for frozen nearest/radius search",
+      "Ranked anchor buckets for balanced allocation",
+      "Lazy private target details and bounded DOM pages"
+    ]
+  },
+  "regressions": {
+    "map_postgres_race": true,
+    "planner_geography_settings_postgres_race": true,
+    "actual_local_signal_ranker_inference": true,
+    "paid_gemini_requests": 0,
+    "model_training": false,
+    "planner_browser_cases_passed": 10,
+    "real_source_grid_export_and_browser": true,
+    "go_all_packages": true
+  },
+  "main_business_data": {
+    "campaign_snapshot": 7,
+    "financial_snapshot": 1,
+    "native_media": 0,
+    "planner_runs": 0,
+    "planner_reviews": 0,
+    "issued_documents": 0,
+    "financial_observations": 7002
+  },
+  "bounds": {
+    "board_analysis_limit": 20000,
+    "linked_lists_limit": 100,
+    "board_and_target_detail_page_size": 50,
+    "planner_pdf_target_capture_limit": 100000,
+    "analysis_radius_miles": 500,
+    "lookup_deadline_seconds": 25,
+    "candidate_baseline_and_map_pin_payload_limits": "Existing explicit consumer bounds retained; focused map anchor display labelled"
+  },
+  "intentional_corrections": [
+    "Legacy approximate 500-mile browser search did not establish the global nearest target",
+    "Legacy below-0.01-mile early exit could overstate the nearest distance",
+    "Raw longitude windows fail across date line",
+    "Native all-pairs loops and 10000/2000 target limits blocked realistic national scopes",
+    "Unknown inputs remain unknown; state boundaries do not define closest distance"
+  ],
+  "known_boundaries": [
+    "Read-only analysis does not implement list linking, point editing/import, archive/restore or global inventory administration",
+    "New analysis/Media/Grid spherical miles and original frozen Planner/PDF distance conventions are labelled separately; neither is road distance",
+    "Original imports remain snapshots rather than live synchronization",
+    "Dense/wide radius output and very large captures remain bounded and output dependent",
+    "Production cutover and all-domain feature parity are not claimed"
+  ],
+  "verification_notes": [
+    "Real-data smoke caught an exception-parser parallel classification error absent in small fixtures; final migration uses PARALLEL UNSAFE and has a regression check.",
+    "A measured scalar ANY radius filter missed the composite list index dimension; final query uses per-list probes.",
+    "One early browser assertion expected 422 for invalid radius; application convention is 400, which is now asserted.",
+    "Main source data received no QA mutations; schema/index migrations and genuine login/read action audits were performed."
+  ]
+}
