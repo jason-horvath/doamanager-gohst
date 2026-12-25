@@ -16,7 +16,7 @@ import (
 
 func contractCompany(ctx context.Context, tx *sql.Tx, id int64) (map[string]string, error) {
 	var data []byte
-	e := tx.QueryRowContext(ctx, `SELECT r.data || jsonb_build_object('companyName',c.name,'companyTypeId',c.type_id,'status',c.business_status,'email',c.email,'phone',c.phone,'address1',coalesce(a.address1,''),'address2',coalesce(a.address2,''),'city',coalesce(a.city,''),'state',coalesce(st.code,''),'zip',coalesce(a.postal_code,''),'isDeleted',c.is_deleted) FROM crm.companies c JOIN legacy.current_snapshot s ON true JOIN legacy.records r ON r.snapshot_id=s.snapshot_id AND r.source_table='company' AND r.source_id=c.legacy_id LEFT JOIN crm.company_addresses a ON a.company_id=c.id AND a.kind='primary' LEFT JOIN crm.states st ON st.id=a.state_id WHERE c.id=$1`, id).Scan(&data)
+	e := tx.QueryRowContext(ctx, `SELECT coalesce(r.data,'{}') || jsonb_build_object('companyName',c.name,'companyTypeId',c.type_id,'status',c.business_status,'email',c.email,'phone',c.phone,'address1',coalesce(a.address1,''),'address2',coalesce(a.address2,''),'city',coalesce(a.city,''),'state',coalesce(st.code,''),'zip',coalesce(a.postal_code,''),'isDeleted',c.is_deleted) FROM crm.companies c JOIN legacy.current_snapshot s ON true LEFT JOIN legacy.records r ON r.snapshot_id=s.snapshot_id AND r.source_table='company' AND r.source_id=c.legacy_id LEFT JOIN crm.company_addresses a ON a.company_id=c.id AND a.kind='primary' LEFT JOIN crm.states st ON st.id=a.state_id WHERE c.id=$1`, id).Scan(&data)
 	if e != nil {
 		return nil, e
 	}
@@ -30,7 +30,7 @@ func contractPreview(ctx context.Context, tx *sql.Tx, campaign, party int64, kin
 	}
 	var original []byte
 	var base int64
-	e = tx.QueryRowContext(ctx, `SELECT r.data,r.snapshot_id FROM legacy.records r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE r.source_table='proposal' AND r.source_id=$1`, campaign).Scan(&original, &base)
+	e = tx.QueryRowContext(ctx, `SELECT r.data,r.snapshot_id FROM campaign.effective r JOIN legacy.current_snapshot s ON s.snapshot_id=r.snapshot_id WHERE r.source_table='proposal' AND r.source_id=$1`, campaign).Scan(&original, &base)
 	if e != nil {
 		return d, e
 	}
@@ -65,7 +65,7 @@ func contractPreview(ctx context.Context, tx *sql.Tx, campaign, party int64, kin
 	values := d.Values
 	values["campaignName"] = p.DisplayName()
 	var brief []byte
-	if err := tx.QueryRowContext(ctx, `SELECT coalesce(b.content,p.brief) FROM readmodel.campaigns p LEFT JOIN campaign.briefs b ON b.campaign_id=p.id WHERE p.snapshot_id=$1 AND p.id=$2`, base, campaign).Scan(&brief); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT coalesce(b.content,p.brief) FROM readmodel.effective_campaigns p LEFT JOIN campaign.briefs b ON b.campaign_id=p.id WHERE p.snapshot_id=$1 AND p.id=$2`, base, campaign).Scan(&brief); err != nil {
 		return d, err
 	}
 	briefValues := contractValues(brief)
