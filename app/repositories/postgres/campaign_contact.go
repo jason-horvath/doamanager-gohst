@@ -173,7 +173,7 @@ func contactWritableCampaign(ctx context.Context, tx *sql.Tx, campaign int64) (i
 		return 0, err
 	}
 	var status int
-	if err := tx.QueryRowContext(ctx, "SELECT row_status FROM readmodel.campaigns WHERE snapshot_id=$1 AND id=$2", snapshot, campaign).Scan(&status); err != nil {
+	if err := tx.QueryRowContext(ctx, "SELECT row_status FROM readmodel.effective_campaigns WHERE snapshot_id=$1 AND id=$2", snapshot, campaign).Scan(&status); err != nil {
 		return 0, err
 	}
 	if status != 1 {
@@ -202,7 +202,7 @@ func insertContactRolesAudit(ctx context.Context, tx *sql.Tx, campaign, actor in
 func publishContactRolesActivity(ctx context.Context, tx *sql.Tx, campaign, actor, id int64, action string, changed int) error {
 	var title string
 	var owner, csr int64
-	if err := tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&title, &owner, &csr); err != nil {
+	if err := tx.QueryRowContext(ctx, `SELECT p.name,coalesce(p.owner_id,0),coalesce(p.csr_id,0) FROM readmodel.effective_campaigns p JOIN legacy.current_snapshot s ON s.snapshot_id=p.snapshot_id WHERE p.id=$1`, campaign).Scan(&title, &owner, &csr); err != nil {
 		return err
 	}
 	eventType, eventTitle := "campaign_contacts_updated", "Campaign contact selections updated"
