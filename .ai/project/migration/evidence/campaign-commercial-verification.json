@@ -1,0 +1,99 @@
+{
+  "verified_at": "2026-12-15T03:45:43.673425+00:00",
+  "scope": "remaining commercial fields, stages, proposal versions and reviewed duplication",
+  "fresh_migrations": 108,
+  "mutation_database_guard": "doamanager_slice_test_",
+  "main_business_mutations": false,
+  "main_integrity": {
+    "core_snapshot": 7,
+    "native_headers": 0,
+    "native_versions": 0,
+    "native_counters": 0,
+    "native_receipts": 0,
+    "catalog_snapshot": 1,
+    "catalog_counts": {
+      "team": 1,
+      "team_member": 1,
+      "lu_rfplostreasons": 4
+    }
+  },
+  "acceptance": {
+    "reviewed_commercial_fields_and_exact_periods": true,
+    "canonical_deadline_clear_then_RFP_replace": true,
+    "no_op_retry_actor_wide_receipts": true,
+    "concurrent_edit_and_graph_drift": true,
+    "scoped_atomic_product_buyer_creation": true,
+    "seven_stages_first_milestones_independent_archive_restore": true,
+    "complete_independent_media_detail_parent_remap": true,
+    "missing_inventory_and_explicit_orphan_detach_review": true,
+    "immutable_private_redacted_versions": true,
+    "bounded_full_graph_comparison": true,
+    "native_downstream_RFP_Grid_billing_context": true,
+    "current_account_revocation_CSRF_no_script_mobile": true,
+    "catalog_complete_zero_row_corruption_and_scope": true
+  },
+  "scale": {
+    "media_rows": 2502,
+    "linked_targets": 13000,
+    "review_save_seconds": 2.798376167,
+    "points_reused": true,
+    "interactive_limit_media": 20000,
+    "interactive_limit_details": 50000,
+    "bounded_versions_per_page": 20,
+    "comparison_sample_per_group": 25
+  },
+  "main_read_only_editor": {
+    "overflow": [],
+    "readOnlyBusinessData": true,
+    "campaign": 17210,
+    "status": 200,
+    "version": 6,
+    "revision": 0,
+    "editableFields": 58,
+    "capturedVersions": 0,
+    "referenceCatalogAvailable": true,
+    "apiBytes": 8885,
+    "desktopRequestMs": 208.63,
+    "apiRequestMs": 76.12,
+    "mobileContained": true,
+    "noBrowserErrors": true
+  },
+  "earlier_editor_api_before_ms": 1190,
+  "earlier_optimized_editor_api_ms": 137.95,
+  "source_branch_plan_before_shared_hits": 159291,
+  "commercial_bundle": {
+    "bytes": 8060,
+    "gzip_bytes": 2990,
+    "page_only": true
+  },
+  "regressions": {
+    "planner_and_history_production_browser_cases": 10,
+    "issuance_browser_cases": 1,
+    "accountability_browser_cases": 1,
+    "requested_formats_browser_cases": 1,
+    "local_provider_fixtures_only": true
+  },
+  "commands": {
+    "commercial": "python3 scripts/verify_commercial.py",
+    "planner": "python3 scripts/verify_planner.py",
+    "issuance": "python3 scripts/verify_issuance.py",
+    "accountability": "python3 scripts/verify_record_accountability.py",
+    "formats": "python3 scripts/verify_campaign_formats.py",
+    "all_go": "GOFLAGS=-buildvcs=false go test ./...",
+    "vet": "GOFLAGS=-buildvcs=false go vet ./...",
+    "frontend": "npm run build (boundary checks + strict TypeScript + Vite)"
+  },
+  "verification_log_sha256": {
+    "commercial": "953478c98abb1253ca46ea010b5fdd9bcaa66de341ceac321c1e2dac2118d548",
+    "planner": "1fbef294f489ca28ef9643f68bd337ca6abefdd9e7b5d0ef6450dd57fab6d5a9",
+    "issuance": "cc09cd1acfeec718a4c7efc8467c59070272dd9734ee7a5a8d047cb0603dbb90",
+    "accountability": "4ec3e5899e6619140bd18869fa92f3d2e3bd7684ff111f9557637b4dbfec376a",
+    "formats": "65d19e9225247336b8c3c19ad1e1c291fff2dfafa544cde785e389fc7fd433f8"
+  },
+  "remaining": [
+    "availability holds/reconfirmation",
+    "new blank proposal onboarding/global catalog administration",
+    "full mail queue/delivery evidence",
+    "live-provider acceptance, financial/asset reconciliation and production cutover"
+  ]
+}
