@@ -1,0 +1,77 @@
+{
+  "verified_at": "2026-12-15T23:32:39.730564+00:00",
+  "checks": {
+    "backend_race": true,
+    "production_browser": true,
+    "all_go": true,
+    "vet": true,
+    "typescript": true,
+    "audit": true,
+    "main_read_only": true,
+    "schema_applied": true,
+    "original_php_clean": true
+  },
+  "php_head": "4bb42d60bde10f923d0405e57555f24a4003a075",
+  "source_hashes": {
+    "proposal_queueRFP.php": "67f2b7d68ccd731a73ab51fc11d6eedbf25280e4537b699fd22a203dc4814919",
+    "includes/class/class.email_queue.php": "00fb411b6bd1257c60de23f4ba4b9cd04fe8587f093fb8f75ad48de9445e8df9"
+  },
+  "backend": {
+    "bounded_catalog_full_set_search": true,
+    "browser_rfp": 1000000010013,
+    "concurrent_selection_atomic": true,
+    "document_id": 1000000000001,
+    "exact_sendgrid_attachment_bytes": true,
+    "exact_smtp_mime_retry": true,
+    "file_id": 5,
+    "immutable_attributed_history": true,
+    "missing_corrupt_bytes_rejected": true,
+    "old_bytes_survive_new_version": true,
+    "ordered_review_file_evidence": true,
+    "revoked_link_blocks_dispatch": true,
+    "selection_frozen_after_approval": true,
+    "selection_receipt_and_stale_guards": true,
+    "versioned_explicit_selection": true,
+    "wrong_vendor_campaign_denied": true
+  },
+  "browser": {
+    "verified_at": "2026-12-15T23:30:15.623Z",
+    "dotted_campaign_upload": true,
+    "explicit_vendor_selection": true,
+    "stale_and_csrf_guard": true,
+    "review_exact_file_evidence": true,
+    "approval_freezes_selection": true,
+    "retained_attachment_sha256": "aae66387d81ab3548af6ae208237f33ad0b13d12e220cab7ac879479b0a4c572",
+    "retained_mime_sha256": "9115448f0a4cf7eea1ca7708bf593d9b0dd241fcde87da073b15b4f43f7bd9b3",
+    "private_scoped_download": true,
+    "attributed_history": true,
+    "vendor_denied": true,
+    "mobile_contained": true,
+    "contextual_typescript": true,
+    "page_errors": [],
+    "exact_retained_mime_received_by_trusted_tls_fixture": true
+  },
+  "main": {
+    "schema_migration": "2026_12_15_150000_outgoing_mail_attachments.sql",
+    "native_mail_envelopes": 0,
+    "delivery_jobs": 0,
+    "attachment_sets": 0,
+    "preserved_archived_messages": 638089,
+    "live_sending_disabled": true
+  },
+  "limits": {
+    "files_per_notice": 5,
+    "attachment_bytes_per_notice": 2097152,
+    "candidate_page": 25,
+    "history_page": 25,
+    "approval_wire_byte_budget": 8388608
+  },
+  "new_page_bundle_bytes": 577,
+  "no_real_provider_sends": true,
+  "remaining": [
+    "Explicit staff copies/coordination",
+    "Authenticated spreadsheet response export/import",
+    "Bulk attachment preparation and larger file sharing",
+    "Additional native mail purposes and independent worker monitoring"
+  ]
+}
