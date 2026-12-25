@@ -1,0 +1,19 @@
+{
+  "active_staff_identity_proof": true,
+  "bounded_full_set_recipient_search": true,
+  "bounded_staff_history": true,
+  "browser_parent": 1000000010043,
+  "browser_staff_email": "staff-6@example.invalid",
+  "concurrent_no_duplicates": true,
+  "cross_campaign_vendor_recursive_denied": true,
+  "exact_independent_smtp_retry": true,
+  "idempotent_receipts_and_selection": true,
+  "immutable_attributed_history": true,
+  "independent_prepared_notices": true,
+  "private_summary_no_forwarded_content_files": true,
+  "revoked_body_preflight_denied": true,
+  "seven_day_expiry": true,
+  "staff_queue_filters_dates": true,
+  "unknown_staff_outcome_no_retry": true,
+  "vendor_content_unchanged": true
+}
