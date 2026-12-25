@@ -1,0 +1,9 @@
+application_function,source,status,implementation_or_limit
+Proposal Email Queue tab,summary_proposal.php;summary_mailQueue.php,implemented_native,/campaigns/{id}/email-queue; archived source remains explicit
+Recipients/vendor/type/queued date,EmailQueue::getMessages,implemented_native,Exact native envelope; unsupported RFP row visible; source archive pending
+Date sent/opened,summary_mailQueue.php,corrected_native;source_pending,Native SMTP acceptance distinct from source marked sent; no invented delivery/read proof
+Message/history,showEmail;originalData,implemented_confirmation;source_pending,Frozen MIME/rendered preview; append-only attempt/user/recovery history
+Delete unsent,GET action=del,improved_confirmation,Reviewed cancellation retains message/audit and portal task
+Requeue,GET action=requeue,improved_confirmation,Known non-acceptance only; unknown requires evidence; retained bytes and new attempt events
+Desired time / retry limit,class.email_queue.php worker,improved_confirmation,Reviewed schedule; 0..5 retry budget; jitter/backoff/current deadline/account/task checks
+Mass/email types/archive,mass_email_queue;email_queue,pending,Do not replay source history; adapter-by-adapter integration
