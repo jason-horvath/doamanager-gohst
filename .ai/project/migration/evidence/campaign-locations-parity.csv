@@ -1,0 +1,24 @@
+business_capability,source,native_behavior_and_limits
+Client and universal lists,LocationList::getLocationList; search_locationLists.php,Explicit client/shared/unclassified scope; separate category and automation provenance
+Create and edit lists,edit_locationList.php; LocationList,Campaign inline creation and details; owner derived from campaign client; reuse-aware scope checks
+General reusable sets,company_id=0 convention,Shared category such as Stadiums; automated unassigned lists require explicit classification
+Independent client copies,Universal/client list workflows,Copies active points with new identities and lifecycle; optional replacement of campaign target association
+Campaign targets,proposal_locations; summaryProposal_locations.php,Link/unlink with association-specific stale tokens; duplicate original links retained without multiplying points
+Campaign exclusions,proposal_exclude_locations,Explicit target/exclusion roles flow to current Planner anchors
+Broken original links,proposal_locations orphan references,Visible missing reference cards; authorized unlink repairs context without deleting source evidence
+Quick point creation and editing,edit_location.php; Location,In-place name/number/address/city/state/postal/country/type/market/coordinate editing
+Missing coordinates,Location::validate; updateLatLong,Address-only points retained with missing-coordinate filter; no hidden provider request
+Coordinate correctness,integer latitude/longitude checks,Fractional/individual zero axes accepted; malformed/nonfinite/out-of-range and both-zero marker rejected for native input
+Browse and diagnostics,summaryProposal_locations.php; search_locations.php,50-row point/list pages; search/status/category/scope; duplicate/missing-coordinate review
+Point lifecycle,edit_location.php bulk delete,Selected/page selection archive/restore; no mutating GET or physical deletion
+List lifecycle,LocationList rowStatus,Archive/restore affects live eligibility across campaigns; points and associations retained independently
+Upload inspection,edit_locationList.php; locationlist_stream.php,"Dotted private CSV/TSV/XLSX intake; UTF-8 BOM, quoted commas/newlines, text IDs and Excel zero masks"
+Column and worksheet mapping,import_locations.php,"Explicit worksheet/header mapping; 25,000 total rows/32 columns/10 MB; bounded previews with complete counts"
+Duplicate handling,addnewlocationsToList.php,Number/address/place identity hierarchy; in-file duplicates skipped; append/skip or unique-match update; ambiguity blocks update
+Atomic review and apply,streaming chunk imports,All invalid rows block application; point/list basis and draft revisions checked; one transaction; receipt-backed retries
+Private upload originals,old temporary stream file paths,Shared content-addressed private store; authorized original download; keys/books/payload redacted from public DTO and generic audit
+CSV template/export,location export/import workflows,Authorized complete active export with spreadsheet-formula escaping and bounded fail-without-truncation
+Record history,old missing/overwritten creation attribution,Source creation uncertainty preserved; real actor/revision/times on changes; before/after audit plus immutable reasons/receipts
+Live proximity and outputs,Media/Grid/Planner/map/PDF consumers,Effective overlays feed fresh readers; native/source GiST probes; typed service APIs; frozen issued artifacts remain frozen
+Browser loading,legacy inline page scripts,4.44 kB page-scoped TypeScript module; dotted-upload behavior imported only when present
+Provider geocoding follow-up,GetLatLong; automatic missing-coordinate population,IMPLEMENTED subsequent coordinate enrichment: scoped draft/start, quality review and audited application; configure the Geocodio key for live use
