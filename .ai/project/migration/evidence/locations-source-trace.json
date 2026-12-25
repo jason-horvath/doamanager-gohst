@@ -1,0 +1,16 @@
+{
+  "head": "a62d6a943adad488513c809b6e9e370eb0d10784",
+  "original_worktree_clean": true,
+  "hashes": {
+    "summaryProposal_locations.php": "69110a1a3f585564dd51942c60525f8cbf1fd5237e80a4b2fc79e3d5547f6c88",
+    "search_locationLists.php": "fea7871ac1aafcfc1fd500e88a7ad184fad501090deb16c380f454afde1e91c6",
+    "edit_locationList.php": "b69e1e0de140b6b9cc575ff15ad683a7c0b1f613e20bf0f4c70ce46c2749117c",
+    "edit_location.php": "d4cf769d4d545fe0c94f4e6dc0cfbadd20bcfbf6f67bc74dcfd1935c96280684",
+    "locationlist_stream.php": "266b50757939a37753c074ebd2ab388a8012138b7fb01e8fdfca19ebe193b4e4",
+    "import_locations.php": "52be824334778d26aa70d1c8bfbd0c74085eb4b2b69c8d34373a1952401c2ab6",
+    "addnewlocationsToList.php": "dbb8676c0eb20e016eab2a7fa956571af88ee6e1ed6e4d72f38590e4c7a21651",
+    "api/locations.php": "f2bfd77d3095fbcd01c3bb5816f8bbdf835e813cbe7285b4af282cd35e95d282",
+    "includes/class/class.locationlist.php": "5f09f6700521380a0913761da39c0185a2df814f2dc4796e6bf99c58aba8c58d",
+    "includes/class/class.location.php": "a64cad11aa5ad32cd6523a0a13c6a72e509b78f8c4e8b7029a352e0dcae3e72d"
+  }
+}
