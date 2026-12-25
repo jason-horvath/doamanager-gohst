@@ -9,6 +9,15 @@ import (
 )
 
 type AppRouter struct {
+	mailOperations   *services.MailOperationsService
+	archiveAssets    *services.ArchiveAssetsService
+	proposalMail     *services.ProposalMailService
+	confirmationMail *services.ConfirmationMailService
+	confirmations    *services.ConfirmationService
+	commercial       *services.CommercialService
+	geocoding        *services.GeocodingService
+	locations        *services.LocationsService
+	proximity        *services.ProximityService
 	issuance         *services.IssuanceService
 	preparation      *services.BillingPreparationService
 	quickbooks       *services.QuickBooksService
@@ -122,9 +131,44 @@ func (r *AppRouter) WithBillingPreparation(s *services.BillingPreparationService
 	r.preparation = s
 	return r
 }
-func (r *AppRouter) WithIssuance(s *services.IssuanceService) *AppRouter { r.issuance = s; return r }
+func (r *AppRouter) WithIssuance(s *services.IssuanceService) *AppRouter   { r.issuance = s; return r }
+func (r *AppRouter) WithProximity(s *services.ProximityService) *AppRouter { r.proximity = s; return r }
+func (r *AppRouter) WithConfirmations(s *services.ConfirmationService) *AppRouter {
+	r.confirmations = s
+	return r
+}
+func (r *AppRouter) WithCommercial(c *services.CommercialService) *AppRouter {
+	r.commercial = c
+	return r
+}
+func (r *AppRouter) WithLocations(s *services.LocationsService) *AppRouter { r.locations = s; return r }
+func (r *AppRouter) WithGeocoding(s *services.GeocodingService) *AppRouter { r.geocoding = s; return r }
 func (r *AppRouter) SetupRoutes() http.Handler {
 	mux := http.NewServeMux()
+	if r.geocoding != nil {
+		h := controllers.NewGeocodingController(r.accounts, r.geocoding).RegisterRoutes()
+		for _, p := range []string{"", "/api/v1"} {
+			base := p + "/campaigns/{id}/locations/geocoding"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
+	if r.locations != nil {
+		h := controllers.NewLocationsController(r.accounts, r.locations).RegisterRoutes()
+		for _, p := range []string{"", "/api/v1"} {
+			base := p + "/campaigns/{id}/locations"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
+	if r.proximity != nil {
+		h := controllers.NewProximityController(r.accounts, r.proximity).RegisterRoutes()
+		for _, p := range []string{"", "/api/v1"} {
+			base := p + "/campaigns/{id}/proximity"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
 	if r.issuance != nil {
 		h := controllers.NewIssuanceController(r.accounts, r.issuance).RegisterRoutes()
 		for _, prefix := range []string{"", "/api/v1"} {
@@ -172,7 +216,9 @@ func (r *AppRouter) SetupRoutes() http.Handler {
 	if r.integrations != nil {
 		h := controllers.NewIntegrationSettingsController(r.accounts, r.integrations).RegisterRoutes()
 		mux.Handle("/admin/integrations", h)
+		mux.Handle("/admin/integrations/", h)
 		mux.Handle("/api/v1/admin/integrations", h)
+		mux.Handle("/api/v1/admin/integrations/", h)
 	}
 	if r.planner != nil {
 		h := controllers.NewPlannerController(r.accounts, r.planner).RegisterRoutes()
@@ -275,6 +321,56 @@ func (r *AppRouter) SetupRoutes() http.Handler {
 		mux.Handle(path, campaignRoutes)
 		mux.Handle(path+"/", campaignRoutes)
 	}
+	if r.mailOperations != nil && r.archiveAssets != nil {
+		h := controllers.NewMailOperationsController(r.accounts, r.mailOperations, r.archiveAssets).RegisterRoutes()
+		for _, p := range []string{"/admin/email", "/api/v1/admin/email"} {
+			mux.Handle(p, h)
+			mux.Handle(p+"/", h)
+		}
+		mux.Handle("POST /integrations/sendgrid/events", h)
+	}
+	if r.proposalMail != nil {
+		h := controllers.NewProposalMailController(r.accounts, r.proposalMail).WithArchiveAssets(r.archiveAssets).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			base := prefix + "/campaigns/{id}/email-queue"
+			mux.Handle(base, h)
+			mux.Handle(base+"/", h)
+		}
+	}
+	if r.confirmationMail != nil {
+		h := controllers.NewConfirmationMailController(r.accounts, r.confirmationMail).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			for _, suffix := range []string{"/confirmations/delivery", "/email-queue/delivery"} {
+				base := prefix + "/campaigns/{id}" + suffix
+				mux.Handle(base, h)
+				mux.Handle(base+"/", h)
+			}
+		}
+	}
+	if r.confirmations != nil {
+		for _, portal := range []bool{false, true} {
+			h := controllers.NewConfirmationController(r.accounts, r.confirmations, r.documents, portal).RegisterRoutes()
+			for _, prefix := range []string{"", "/api/v1"} {
+				base := prefix + "/campaigns/{id}/confirmations"
+				if portal {
+					mux.Handle(prefix+"/portal/companies/{companyID}/confirmations", h)
+					base = prefix + "/portal/companies/{companyID}/campaigns/{id}/confirmations"
+				}
+				mux.Handle(base, h)
+				mux.Handle(base+"/", h)
+			}
+		}
+	}
+	if r.commercial != nil {
+		routes := controllers.NewCommercialController(r.accounts, r.commercial).RegisterRoutes()
+		for _, prefix := range []string{"", "/api/v1"} {
+			for _, path := range []string{"commercial", "lifecycle", "duplicate", "versions"} {
+				mux.Handle(prefix+"/campaigns/{id}/"+path, routes)
+				mux.Handle(prefix+"/campaigns/{id}/"+path+"/", routes)
+			}
+		}
+	}
+
 	if r.activity != nil {
 		activityRoutes := controllers.NewActivityController(r.accounts, r.activity).RegisterRoutes()
 		for _, path := range []string{"/activity", "/notifications", "/api/v1/activity", "/api/v1/notifications"} {
@@ -401,4 +497,23 @@ func (r *AppRouter) SetupRoutes() http.Handler {
 		return middleware.Logger(recordaudit.HTTP(mux, r.audit.RecordAction))
 	}
 	return middleware.Logger(mux)
+}
+
+func (r *AppRouter) WithConfirmationMail(s *services.ConfirmationMailService) *AppRouter {
+	r.confirmationMail = s
+	return r
+}
+
+func (r *AppRouter) WithProposalMail(q *services.ProposalMailService) *AppRouter {
+	r.proposalMail = q
+	return r
+}
+
+func (r *AppRouter) WithMailOperations(s *services.MailOperationsService) *AppRouter {
+	r.mailOperations = s
+	return r
+}
+func (r *AppRouter) WithArchiveAssets(s *services.ArchiveAssetsService) *AppRouter {
+	r.archiveAssets = s
+	return r
 }
