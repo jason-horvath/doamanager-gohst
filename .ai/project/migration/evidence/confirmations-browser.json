@@ -1,0 +1,23 @@
+{
+  "verified_at": "2026-12-15T06:38:27.544Z",
+  "staff_publish": true,
+  "vendor_answer": true,
+  "reviewed_scoped_reset": true,
+  "reset_acknowledgement": true,
+  "old_vendor_form_409": true,
+  "other_respondent_preserved": true,
+  "cross_vendor_denied": true,
+  "dotted_upload": true,
+  "inline_shipping": true,
+  "private_specification_upload_and_frozen_version": true,
+  "friendly_reference_search": true,
+  "readable_before_after_history": true,
+  "page_rows_bounded": 50,
+  "mobile_contained": true,
+  "page_errors": [],
+  "requested_modules": [
+    "/static/dist/js/confirmations.D1cXXG51.js",
+    "/static/dist/js/notifications.Y_kX5pUX.js",
+    "/static/dist/js/downloadsStatus.C1o55cmB.js"
+  ]
+}
