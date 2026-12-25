@@ -1,0 +1,17 @@
+{
+  "verified_at": "2026-12-15T23:30:15.623Z",
+  "dotted_campaign_upload": true,
+  "explicit_vendor_selection": true,
+  "stale_and_csrf_guard": true,
+  "review_exact_file_evidence": true,
+  "approval_freezes_selection": true,
+  "retained_attachment_sha256": "aae66387d81ab3548af6ae208237f33ad0b13d12e220cab7ac879479b0a4c572",
+  "retained_mime_sha256": "9115448f0a4cf7eea1ca7708bf593d9b0dd241fcde87da073b15b4f43f7bd9b3",
+  "private_scoped_download": true,
+  "attributed_history": true,
+  "vendor_denied": true,
+  "mobile_contained": true,
+  "contextual_typescript": true,
+  "page_errors": [],
+  "exact_retained_mime_received_by_trusted_tls_fixture": true
+}
