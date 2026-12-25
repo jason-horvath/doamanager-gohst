@@ -25,7 +25,7 @@ const activityEnrichment = `jsonb_build_object(
  'task',CASE WHEN task.id IS NOT NULL THEN jsonb_build_object('description',task.description,'due',task.due_raw,'completed',task.completed_raw) END
 )`
 const activityJoins = ` LEFT JOIN activity.event_types t ON t.code=e.event_type
- LEFT JOIN readmodel.campaigns p ON p.snapshot_id=e.source_snapshot_id AND p.id=e.campaign_id
+ LEFT JOIN readmodel.effective_campaigns p ON p.snapshot_id=e.source_snapshot_id AND p.id=e.campaign_id
  LEFT JOIN directory_companies client ON client.id=p.client_id
  LEFT JOIN directory_companies agency ON agency.id=p.agency_id
  LEFT JOIN readmodel.campaign_people owner ON owner.snapshot_id=p.snapshot_id AND owner.id=p.owner_id
