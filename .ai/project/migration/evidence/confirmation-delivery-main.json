@@ -1,0 +1,12 @@
+{
+  "readOnlyBusinessData": true,
+  "campaign": 21172,
+  "status": 200,
+  "nativeNotices": 0,
+  "mailEnabled": false,
+  "mailReady": false,
+  "apiBytes": 626,
+  "apiMs": 89.16,
+  "mobileContained": true,
+  "noBrowserErrors": true
+}
