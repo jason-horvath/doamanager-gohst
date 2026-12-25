@@ -324,6 +324,9 @@ func Import(ctx context.Context, db *sql.DB, path string) (ImportResult, error) 
 			return result, err
 		}
 	}
+	if _, err = tx.ExecContext(ctx, "SELECT campaign.check_source($1)", result.SnapshotID); err != nil {
+		return result, err
+	}
 	if _, err = tx.ExecContext(ctx, "SELECT campaign_media.check_source($1)", result.SnapshotID); err != nil {
 		return result, err
 	}
