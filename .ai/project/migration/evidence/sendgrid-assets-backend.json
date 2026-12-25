@@ -1,0 +1,23 @@
+{
+  "bounded_http429_exact_retry": true,
+  "browser_archive": 100,
+  "browser_rfp": 1000000010013,
+  "cross_campaign_file_denied": true,
+  "duplicate_events_idempotent": true,
+  "encrypted_admin_credentials": true,
+  "group_scope_and_reviewed_clearance": true,
+  "immutable_evidence": true,
+  "lease_fencing_and_admin_revocation": true,
+  "machine_open_distinct": true,
+  "missing_source_explicit": true,
+  "older_retained_version_download": true,
+  "out_of_order_delivery_preserved": true,
+  "root_drift_pause_resume_cancel": true,
+  "sandbox_no_delivery": true,
+  "server_error_reconciliation": true,
+  "signed_recipient_bound_webhook": true,
+  "source_document": 8,
+  "unknown_not_replayed_provider_proof_reconciles": true,
+  "verified_private_copy": true,
+  "versioned_upload_idempotent_stale_guard": true
+}
