@@ -1,0 +1,38 @@
+{
+  "verified_at": "2026-12-15T05:16:01.641751+00:00",
+  "read_only_business_data": true,
+  "campaign": 21172,
+  "original_active_assignments": 210,
+  "native_rows_including_retained": 213,
+  "compared_cells": 1890,
+  "differences": 0,
+  "compared_fields": [
+    "unit_id",
+    "start",
+    "end",
+    "vendor_cost",
+    "digital",
+    "pixel_width",
+    "pixel_height",
+    "bleed_width",
+    "bleed_height"
+  ],
+  "cohort_plan": {
+    "execution_ms": 369.67,
+    "planning_ms": 343.553,
+    "shared_hit_blocks": 14624,
+    "shared_read_blocks": 1284,
+    "temp_written_blocks": 0
+  },
+  "main_integrity": {
+    "events": 0,
+    "outbox": 0,
+    "targets": 0,
+    "requests": 0,
+    "addresses": 0,
+    "responses": 0,
+    "core_snapshot": 7,
+    "native_versions": 0,
+    "native_campaign_headers": 0
+  }
+}
