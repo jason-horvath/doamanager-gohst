@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"gohst/app/models"
+	"gohst/app/proximity"
 	"gohst/app/services"
 )
 
@@ -41,6 +42,16 @@ func mediaEntryEvidence(ctx context.Context, tx *sql.Tx, c int64, e *models.Medi
 	if e.Value("reconfirmationRequestedAt") > e.ReconfirmationRequested {
 		e.ReconfirmationRequested = e.Value("reconfirmationRequestedAt")
 	}
+	var requested string
+	var reconfirmed bool
+	nativeErr := tx.QueryRowContext(ctx, `SELECT requested_at,reconfirmed FROM confirmation.availability($1)WHERE unit_id=$2`, c, e.UnitID).Scan(&requested, &reconfirmed)
+	if nativeErr != nil && nativeErr != sql.ErrNoRows {
+		return nativeErr
+	}
+	if nativeErr == nil {
+		e.Reconfirmed = reconfirmed
+		e.ReconfirmationRequested = requested
+	}
 	list := []models.MediaEntry{*e}
 	if err = mediaProximity(ctx, tx, c, list); err != nil {
 		return err
@@ -49,49 +60,33 @@ func mediaEntryEvidence(ctx context.Context, tx *sql.Tx, c int64, e *models.Medi
 	return nil
 }
 func mediaProximity(ctx context.Context, tx *sql.Tx, c int64, entries []models.MediaEntry) error {
-	type coordinate struct {
-		ID        int64   `json:"id"`
-		Latitude  float64 `json:"latitude"`
-		Longitude float64 `json:"longitude"`
-	}
-	coords := []coordinate{}
+	points := []proximity.InputPoint{}
 	for _, e := range entries {
 		if services.ValidCoverageCoordinate(e.Board.Latitude, e.Board.Longitude) {
-			coords = append(coords, coordinate{e.ID, *e.Board.Latitude, *e.Board.Longitude})
+			points = append(points, proximity.InputPoint{ID: e.ID, Latitude: *e.Board.Latitude, Longitude: *e.Board.Longitude})
 		}
 	}
-	if len(coords) == 0 {
+	if len(points) == 0 {
 		return nil
 	}
-	raw, _ := json.Marshal(coords)
-	// Only the rendered page participates; complete location lists stay server-side.
-	rows, err := tx.QueryContext(ctx, `WITH target AS MATERIALIZED(SELECT DISTINCT (loc.data->>'latitude')::double precision latitude,(loc.data->>'longitude')::double precision longitude
- FROM rfp_coverage.source pl JOIN rfp_coverage.import imp ON imp.snapshot_id=pl.snapshot_id
- JOIN rfp_coverage.source ll ON ll.snapshot_id=pl.snapshot_id AND ll.source_table='location_lists' AND ll.source_id=(pl.data->>'locationListId')::bigint AND ll.data->>'rowStatus'='1'
- JOIN rfp_coverage.source loc ON loc.snapshot_id=pl.snapshot_id AND loc.source_table='location' AND loc.data->>'locationListId'=pl.data->>'locationListId' AND loc.data->>'rowStatus'='1'
- WHERE pl.source_table='proposal_locations' AND (pl.data->>'proposalId')::bigint=$1 AND (loc.data->>'latitude')::double precision BETWEEN -90 AND 90 AND (loc.data->>'longitude')::double precision BETWEEN -180 AND 180)
- SELECT b.id,min(7917.6*asin(sqrt(least(1.0,greatest(0.0,power(sin(radians(t.latitude-b.latitude)/2),2)+cos(radians(b.latitude))*cos(radians(t.latitude))*power(sin(radians(t.longitude-b.longitude)/2),2)))))) FILTER(WHERE t.latitude IS NOT NULL AND t.longitude IS NOT NULL) FROM jsonb_to_recordset($2::jsonb) b(id bigint,latitude double precision,longitude double precision) LEFT JOIN target t ON true GROUP BY b.id`, c, string(raw))
-	if err != nil {
-		return err
+	campaign, e := flightCampaign(ctx, tx, c, false)
+	if e != nil {
+		return e
 	}
-	defer rows.Close()
-	nearest := map[int64]*float64{}
-	for rows.Next() {
-		var id int64
-		var distance *float64
-		if err = rows.Scan(&id, &distance); err != nil {
-			return err
-		}
-		nearest[id] = distance
+	scope, e := targetScopeTx(ctx, tx, campaign, "coverage")
+	if e != nil {
+		return e
 	}
-	if err = rows.Err(); err != nil {
-		return err
+	matches, e := lookupProximityTx(ctx, tx, "coverage", scope, points, 0, false)
+	if e != nil {
+		return e
 	}
 	for i := range entries {
-		entries[i].Closest = nearest[entries[i].ID]
+		entries[i].Closest = matches[entries[i].ID].Miles
 	}
 	return nil
 }
+
 func mediaPreviousPurchases(ctx context.Context, tx *sql.Tx, p models.Campaign, entries []models.MediaEntry) error {
 	var snapshot int64
 	if e := tx.QueryRowContext(ctx, `SELECT snapshot_id FROM legacy.current_snapshot`).Scan(&snapshot); e != nil {
