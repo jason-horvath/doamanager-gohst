@@ -1,0 +1,21 @@
+{
+  "verified_at": "2026-12-15T04:24:26.487Z",
+  "commercial_preview_save": true,
+  "stale_edit_409": true,
+  "won_revert_review": true,
+  "orphan_details_explicit": true,
+  "copy_graph_media_rows": 2502,
+  "copy_version_1": true,
+  "private_version_download": true,
+  "reference_search": true,
+  "manual_version_and_compare": true,
+  "no_script_archive_restore": true,
+  "csrf": true,
+  "mobile_no_overflow": true,
+  "page_errors": [],
+  "requested_modules": [
+    "/static/dist/js/commercial.CWnyFbXv.js",
+    "/static/dist/js/notifications.Y_kX5pUX.js",
+    "/static/dist/js/downloadsStatus.C1o55cmB.js"
+  ]
+}
