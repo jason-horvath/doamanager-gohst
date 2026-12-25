@@ -42,12 +42,14 @@ func readMediaBoard(ctx context.Context, tx *sql.Tx, id int64) (models.MediaBoar
 	return scanMediaBoard(tx.QueryRowContext(ctx, `SELECT `+mediaBoardCols+mediaBoardJoins+` WHERE unit.id=$1`, id))
 }
 
-const mediaQuotesCTE = `WITH native_quote_flags AS MATERIALIZED(SELECT s.id,rfp.quote_forced_flags(s.lines) flags FROM rfp.requests request JOIN rfp.submissions s ON s.request_id=request.id WHERE request.campaign_id=$1),quotes AS MATERIALIZED(SELECT DISTINCT ON(unit_id) * FROM(
+const mediaQuotesCTE = `WITH native_quote_flags AS MATERIALIZED(SELECT s.id,rfp.quote_forced_flags(s.lines) flags FROM rfp.requests request JOIN rfp.submissions s ON s.request_id=request.id WHERE request.campaign_id=$1),base_quotes AS MATERIALIZED(SELECT DISTINCT ON(unit_id) * FROM(
  SELECT a.unit_id,'source'::text origin,a.id,coalesce(a.available,0) available,coalesce(a.four_week_rate,0)::text rate,coalesce(a.production,0)::text production,coalesce(a.installation,0)::text installation,coalesce(a.spots,0) spots,coalesce(a.start_raw,'') start_date,coalesce(a.end_raw,'') end_date,coalesce(a.notes,'') notes,0 priority,coalesce(raw.data->>'forcedProduction','0')='1' forced_production,coalesce(raw.data->>'hidden','0')='1' hidden,coalesce(a.notes,'')='ai_generated' generated
  FROM readmodel.rfp_availability a JOIN legacy.current_snapshot cs ON cs.snapshot_id=a.snapshot_id LEFT JOIN legacy.records raw ON raw.snapshot_id=a.snapshot_id AND raw.source_table='availability' AND raw.source_id=a.id WHERE a.campaign_id=$1 AND a.row_status=1
  UNION ALL SELECT l.unit_id,'submission',l.submission_id,l.available,l.four_week_rate::text,l.production::text,l.installation::text,l.spots,coalesce(l.start_date::text,''),coalesce(l.end_date::text,''),l.notes,1,coalesce(flags.flags->>l.unit_id::text,'false')='true',false hidden,false generated
  FROM rfp.submission_lines l JOIN rfp.submissions s ON s.id=l.submission_id JOIN native_quote_flags flags ON flags.id=s.id JOIN rfp.requests q ON q.id=s.request_id WHERE q.campaign_id=$1
- ) all_quotes ORDER BY unit_id,priority DESC,id DESC) `
+  ) all_quotes ORDER BY unit_id,priority DESC,id DESC),quotes AS MATERIALIZED(
+ SELECT q.unit_id,q.origin,q.id,coalesce(reconfirmation.available,q.available)available,q.rate,q.production,q.installation,q.spots,q.start_date,q.end_date,q.notes,q.priority,q.forced_production,q.hidden,q.generated
+ FROM base_quotes q LEFT JOIN confirmation.availability($1)reconfirmation ON reconfirmation.unit_id=q.unit_id) `
 
 func candidateWhere(q models.MediaQuery) (string, []any) {
 	args := []any{}
@@ -69,9 +71,9 @@ func candidateWhere(q models.MediaQuery) (string, []any) {
 		add("inventory_rule.type_id=$%d", q.FormatID)
 	}
 	if q.RequestedOnly {
-		where += ` AND(NOT EXISTS(SELECT 1 FROM readmodel.campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1)
- OR im.market_id IN(SELECT mk.market_id FROM readmodel.campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1)
- OR inventory_rule.cbsa_id IN(SELECT mk.market_id FROM readmodel.campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1))`
+		where += ` AND(NOT EXISTS(SELECT 1 FROM readmodel.effective_campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1)
+ OR im.market_id IN(SELECT mk.market_id FROM readmodel.effective_campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1)
+ OR inventory_rule.cbsa_id IN(SELECT mk.market_id FROM readmodel.effective_campaign_markets mk JOIN legacy.current_snapshot requested_snapshot ON requested_snapshot.snapshot_id=mk.snapshot_id WHERE mk.campaign_id=$1))`
 	}
 	if q.Source == "responses" {
 		where += ` AND quote.available=1 AND quote.rate::numeric>0`
@@ -102,7 +104,7 @@ func readCandidates(ctx context.Context, tx *sql.Tx, p models.Campaign, q models
  EXISTS(SELECT 1 FROM readmodel.effective_campaign_blacklist x WHERE x.snapshot_id=unit.snapshot_id AND x.campaign_id=$1 AND x.unit_id=unit.id)`
 	args = append(args, p.ClientID, p.AgencyID)
 	clientArg, agencyArg := len(args)-1, len(args)
-	joins += fmt.Sprintf(` LEFT JOIN LATERAL(SELECT m.id,m.campaign_id,m.client_rate,CASE WHEN p.client_id=$%d AND $%d>0 THEN 'client' ELSE 'agency' END scope FROM readmodel.effective_campaign_media m JOIN readmodel.campaigns p ON p.snapshot_id=m.snapshot_id AND p.id=m.campaign_id WHERE m.snapshot_id=unit.snapshot_id AND m.unit_id=unit.id AND m.campaign_id<>$1 AND m.client_rate>0 AND(p.client_id=$%d AND $%d>0 OR p.agency_id=$%d AND $%d>0) ORDER BY CASE WHEN p.client_id=$%d AND $%d>0 THEN 0 ELSE 1 END,m.id DESC LIMIT 1) history ON true `, clientArg, clientArg, clientArg, clientArg, agencyArg, agencyArg, clientArg, clientArg)
+	joins += fmt.Sprintf(` LEFT JOIN LATERAL(SELECT m.id,m.campaign_id,m.client_rate,CASE WHEN p.client_id=$%d AND $%d>0 THEN 'client' ELSE 'agency' END scope FROM readmodel.effective_campaign_media m JOIN readmodel.effective_campaigns p ON p.snapshot_id=m.snapshot_id AND p.id=m.campaign_id WHERE m.snapshot_id=unit.snapshot_id AND m.unit_id=unit.id AND m.campaign_id<>$1 AND m.client_rate>0 AND(p.client_id=$%d AND $%d>0 OR p.agency_id=$%d AND $%d>0) ORDER BY CASE WHEN p.client_id=$%d AND $%d>0 THEN 0 ELSE 1 END,m.id DESC LIMIT 1) history ON true `, clientArg, clientArg, clientArg, clientArg, agencyArg, agencyArg, clientArg, clientArg)
 	args = append(args, q.PageSize, (q.Page-1)*q.PageSize)
 	order := `vendor.name,unit.market,unit.unit_number,unit.id`
 	if q.Sort == "market" {
