@@ -1,0 +1,15 @@
+{
+  "read_only_business_data": true,
+  "campaign": 26680,
+  "archive_matching_messages": 722,
+  "page_rows": 50,
+  "historical_imported": true,
+  "queue_api_bytes": 45565,
+  "queue_api_ms": 131.99,
+  "original_record_download": true,
+  "passive_sandboxed_preview": true,
+  "mail_settings_visible": true,
+  "queue_mobile_contained": true,
+  "detail_mobile_contained": true,
+  "page_errors": []
+}
