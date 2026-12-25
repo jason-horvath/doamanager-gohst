@@ -1,0 +1,18 @@
+business_capability,legacy_source,native_workflow
+Manual GetLatLong,edit_location.php; latLongLookup,"Single-point preparation, explicit lookup and retained candidate selection"
+Background missing-coordinate fill,Location::populateMissingLatLng,"Scoped missing/selected drafts, up to 25,000 points; no hidden save-time lookup"
+Provider configuration,Google environment constant; Radar adapter,Application provider interface; Geocodio v2.2 US/CA; encrypted key and daily limit; legacy credentials not copied
+Input quality,Location address/city/state validation,"Frozen address/country/point/source proofs, unsupported/missing-address diagnostics and explicit default country"
+Duplicate addresses,Per-row sequential source requests,One keyed query per normalized address within the job; set-based draft writes
+Provider quality,First result only,"Up to five retained matches with address, country, accuracy/type/source; explicit approximate acknowledgement"
+Known coordinates,Integer/zero checks,Individual zero axes valid; existing coordinates require replacement intent and application acknowledgement
+Durable execution,Global row loop and failure counter,"25-query HTTP batches, persisted state, current-account checks, leases and fencing"
+Request limits,Implicit repeated background attempts,Transactional daily UTC lookup reservations; explicit resume/retry; no automatic paid repeats
+Cancellation,No scoped durable cancellation,Unsent work stops; active HTTP cancels; possible completion remains uncertain
+Interrupted dispatch,Global failedCount retries,Lease expiry and uncertain transport retained for deliberate retry; late workers fenced
+Apply coordinates,Unreviewed global coordinate UPDATE,"Explicit checked candidate IDs, per-point and source proofs, shared confirmation and atomic audited application"
+Creation evidence,Missing/overwritten source attribution,Lazy source baseline preserves unknown creators/dates and original bytes; real editing actor recorded
+Provenance,Coordinates only,"Immutable provider results/dispatch records; point geocode reference; name/sparse-import edits retain valid references, address/coordinate edits invalidate them"
+Scope and lifecycle,Cross-list/global population,Campaign/client/shared ownership rechecked; archived campaigns or revoked accounts pause dispatch; cancellation remains available
+Frontend performance,Inline one-off helper,Dedicated TypeScript screen; summary-only visible-page polling; lazy map bundle; bounded record hydration
+Current downstream reads,Location consumers,Applied points flow through indexed Media/proximity/Grid and fresh Planner/map/PDF inputs; frozen artifacts stay frozen
