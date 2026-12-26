@@ -1,0 +1,31 @@
+# Integration checks from current form values
+
+User request: test integrations directly on the settings page using current credentials, including unsaved edits. User approved potentially billable sample requests only after an explicit cost acknowledgment. Keep checks separate from saving and real business work.
+
+Use admin/session/CSRF and controller-owned routes. Resolve an ephemeral draft from one current saved revision, blank secret retention, explicit clear and deployment overrides. Reuse save validation through an in-memory repository; never call the real settings Save for a check. Probe only the requested integration's allowlisted keys. Never return/store/log credentials, raw provider errors or credential-bearing URLs. Results name what was checked, secret source, elapsed time and limits; invalidate when input changes.
+
+Supported checks: Signal health and two synthetic board rankings with actual model/fallback; Gemini primary/fallback model metadata access without generating content; SendGrid sandbox request without delivery; SMTP TLS/auth handshake without MAIL/RCPT/DATA; optional Geocodio, static-map, Street View metadata and minimal Places sample requests requiring cost acknowledgment. QuickBooks credentials require OAuth company authorization; its check validates local setup and links to Connect rather than claiming the client secret has been authenticated. Browser Maps keys require browser/API/referrer matching and are explicitly not called verified by a server check.
+
+Persist attributed, bounded probe receipts/results with no secret values. Reserve once per request/config digest; duplicate and interrupted requests never automatically repeat provider calls. Throttle and cap concurrent/paid test traffic. No planner run, real email, coordinate edit or company/token change is created. Production tests use fixed provider endpoints, bounded response sizes/timeouts and no redirects. QA uses disposable DB/local provider fixtures; main only Signal/read-only checks, with no paid or external live requests.
+
+## Delivered behavior and boundaries — 2026-12-16
+
+The Integration Settings page now renders reusable per-provider checks with a contextual TypeScript module. Both HTML and API routes use the existing admin session, current-account authorization, CSRF protection and request bounds. Test uses the current form draft, including entered secrets, retained blank secrets, explicit clear and deployment overrides. Save remains a separate action. Editing or saving invalidates earlier displayed results, including in-flight results from older inputs.
+
+The service reuses settings validation/encryption with an in-memory repository, separates provider adapters from persistence, and records immutable, attributed sanitized results in `integration_settings.probes`. Request/config signatures use HMAC. Reservations prevent replay of duplicate or interrupted requests; the provider path has no automatic retry, does not follow redirects and disables HTTP connection reuse that could cause implicit GET retransmission. Provider responses are bounded to one MiB, individual requests to twelve seconds and the total check to twenty seconds. Results retain actual Signal model/fallback information and Gemini primary/fallback model access details. A configured badge indicates value presence, not verified connectivity.
+
+Cost acknowledgment is enforced in the browser and service before any Geocodio, static-map, Street View metadata or Places sample request. Limits are three concurrent checks, one check per actor/provider every ten seconds and twenty sample reservations per paid provider per UTC day. Geocodio samples additionally share the existing installation daily geocoding allowance under the same transaction lock. Quota is reserved before dispatch; unsuccessful/interrupted requests remain counted conservatively. Samples use fixed public locations, never campaign addresses.
+
+SendGrid sandbox validation sends no email; SMTP checks stop after greeting/TLS/authentication and QUIT. Gemini metadata access does not generate content or establish future generation quota. QuickBooks validates local setup and links to the existing OAuth connection screen; it cannot authenticate the client secret or a company connection without that workflow. Browser Maps has a setup-only result because a server check cannot prove browser referrer/API restrictions. Neither limitation is displayed as a passed credential check.
+
+## Verification
+
+- Provider protocol fixtures and race checks cover sandbox payloads, actual model contracts, bounded/redacted failures, no redirects, no GET replay and SMTP TLS/AUTH without mail commands.
+- Guarded disposable PostgreSQL checks cover unsaved values/secrets, retention/clear, overrides, revisions/revoked access, exact duplicate/pending behavior, paid acknowledgment, shared geocoding quota and immutable secret-free history.
+- Production browser checks cover current form inputs, independent saving, stale/in-flight result invalidation, CSRF, paid consent at both layers, mobile containment and scoped bundles.
+- Full Go tests, vet, strict TypeScript/Vite, record accountability and the existing geocoding backend/browser workflow pass.
+- Main installation migration is applied. The local Signal test at `http://127.0.0.1:8091` returned actual model `board-ranker-geo-v1`; saved settings were identical before/after. No campaign, email or paid provider call was created. Port 8092 remains the optional app-owned Compose profile; checking does not silently save a replacement URL.
+
+See [aggregate evidence](evidence/integration-probes-verification.json), [backend](evidence/integration-probes-backend.json), [browser](evidence/integration-probes-browser.json) and [local Signal acceptance](evidence/integration-probes-main.json). This acceptance uses local provider fixtures, not live Google/Gemini/SendGrid credential acceptance.
+
+Provider contracts: [SendGrid sandbox](https://www.twilio.com/docs/sendgrid/for-developers/sending-email/sandbox-mode), [Gemini model metadata](https://ai.google.dev/api/models), [Places Text Search](https://developers.google.com/maps/documentation/places/web-service/text-search) and [Street View metadata](https://developers.google.com/maps/documentation/streetview/metadata).
