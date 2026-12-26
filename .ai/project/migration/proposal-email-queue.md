@@ -1,0 +1,34 @@
+# Proposal Email Queue and retry operations
+
+Update: [shared RFP delivery and imported historical archive](rfp-mail-archive.md) supersedes the initial RFP/archive pending boundary below. Original verification evidence is retained as a dated prior increment.
+
+User direction (2026-12-15): retain the original proposal-specific Email Queue as a first-class campaign screen, with advanced recovery for emails that did not go through. This is the immediate application-wide email increment before unrelated screens.
+
+## Contract
+
+`/campaigns/{id}/email-queue` presents this proposal only: preparation, approval/held work, scheduled retry, checking/sending, recorded SMTP acceptance, failed/blocked, unknown, cancellation and closed outcomes. Source/purpose is explicit. Existing confirmation delivery commands/message history remain the authoritative detail; native RFP held notices must also be visible without pretending their old outbox is already connected to the sender. Future purpose adapters join this view rather than create another SMTP engine. Historical PHP queue/history remains a separately reconciled source; unavailable history cannot silently appear as a complete empty queue.
+
+The view needs whole-set counts, attention/active views, recipient/vendor/purpose/source/state/search/date filters, bounded ordering/pagination, age/attempt/next-attempt/error information, detail links and bounded CSV export. Retain every original message's independent identity; contact-company ambiguity must not duplicate rows. Reuse the existing shared SMTP/recovery implementation and permission checks. No page read sends email.
+
+Add explicitly approved retry automation to native confirmation delivery: only known transient non-acceptance, bounded attempts, exponential delay/jitter, current task/deadline/contact/account/config checks each time. Unknown outcomes, authentication/TLS/configuration errors, permanent rejections and exhausted/expired jobs require attention instead of auto resend. Preserve exact MIME and Message-ID. Scheduled retry and cancellation must use current revisions, review/reason/acknowledgment and actor history. A retry schedule is distinct from SMTP acceptance. Keep queue/lease claims indexed and the polling worker independent of page visits.
+
+All business mutations and SMTP QA use guarded disposable databases and local fixtures. Main business data and original PHP stay untouched; main mail remains disabled. Verify proposal/source boundaries, filters/counts/order/CSV, retries/exhaustion/deadlines/unknown outcomes, restart/concurrent claims, old confirmation regressions and production browser/mobile behavior. New UI uses scoped TypeScript and reusable templ components; application behavior stays outside `internal/`.
+
+
+## Implemented behavior
+
+The campaign navigation exposes **Email Queue**. The HTML page and API share staff/campaign authorization and the same application service. A database view combines native confirmation notice metadata and earlier RFP outbox metadata with explicit source identities; it does not select payloads, HTML, MIME or attachment bytes. Each list request returns at most 50 rows plus whole-set counts. Literal recipient/subject/vendor search, source/type/state/vendor/date filters and allowlisted ordering apply before pagination. CSV exports all matching metadata, rejects more than 10,000 rows instead of truncating, and defangs spreadsheet formulas. Earlier marked-sent timestamps stay separate from SMTP acceptance. No read/open event is fabricated.
+
+The scoped TypeScript module is approximately 1.50 kB (0.80 kB gzip). It checks for metadata changes every 30 seconds while visible, with one request at a time and a timeout. It offers refresh instead of replacing the current rows or discarding an edited filter. A manual refresh and ordinary GET filter/pagination links work independently of delivery commands.
+
+Confirmation detail offers first-send scheduling, rescheduling queued work and changing the approved automatic-retry budget. Existing future time and remaining budget are prefilled; releasing a scheduled message immediately is an explicit reviewed change. Every mutation needs current message proofs/revisions, review, a reason and acknowledgment. Schedule and budget are included in the review token and immutable command history. Cancellation preserves the vendor portal task and retained email evidence.
+
+Temporary failures can consume zero to five explicitly approved additional attempts. Delays start at one minute and double, with zero to thirty seconds of deterministic jitter. Due jobs use an available-time partial index and the existing global rate/concurrency reservation, lease fencing and intent/body checks. Every retry retains the original Message-ID and MIME checksum and rechecks current task/deadline, user, contact, cancellation and relay configuration. Permanent rejections, authentication/TLS/configuration failures and unknown post-body outcomes never auto-retry. Expired deadlines and exhausted budgets create separate immutable policy events. Reset/withdraw cancels future retry work through the existing cancellation path.
+
+## Verification and remaining boundary
+
+Run `GOFLAGS=-buildvcs=false python3 scripts/verify_proposal_email_queue.py`. It creates a guarded disposable database, applies all 116 migrations and reuses the existing full holds/delivery acceptance fixture. All SMTP outcomes and actual browser delivery use local fixture relays, including trusted TLS. The main installation only receives schema changes and read-only checks; sending remains disabled and no vendor email is sent during QA.
+
+Source trace and deliberate corrections: [source evidence](evidence/proposal-email-queue-source.json), [functional parity ledger](evidence/proposal-email-queue-parity.csv). Runtime evidence: [backend](evidence/proposal-email-queue-backend.json), [browser](evidence/proposal-email-queue-browser.json), [main preview](evidence/proposal-email-queue-main.json), [main business counts](evidence/proposal-email-queue-main-counts.json), [aggregate checks](evidence/proposal-email-queue-verification.json). Timings are local fixture samples, not production throughput guarantees.
+
+The complete PHP archive (approximately 638,387 queue rows and 6 GB in the source inventory), source batches/types, historical bodies/attachments and original read signals are **not imported**. The page says so explicitly. RFP publication remains visible as unsupported earlier outbox work and links to its business screen; its adapter still needs migration onto shared dispatch. Broader email purposes, provider bounce/complaint/suppression evidence, independent production worker supervision and live relay/domain acceptance remain in [the shared email platform contract](email-platform.md). Next: integrate the RFP outbox and reconcile/import historical mail without replaying source messages.
