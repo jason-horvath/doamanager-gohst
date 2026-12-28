@@ -1,0 +1,13 @@
+import type {createFinancialEvidence} from '../components/financial-evidence';
+const root=document.querySelector<HTMLElement>('[data-financial]');
+if(root){
+ const status=root.querySelector<HTMLElement>('[data-financial-status]')!,campaign=Number(root.dataset.campaign),base=root.dataset.base!;
+ let evidence:ReturnType<typeof createFinancialEvidence>|undefined,pending:Promise<void>|undefined,epoch=0;
+ if(root.querySelector('[data-upload-area]'))void import('../components/upload-area').catch(()=>{status.textContent='File drag and drop could not load. The browse-file control still accepts your statement.'});
+ root.addEventListener('click',event=>{const link=(event.target as Element).closest<HTMLAnchorElement>('[data-financial-inspect]');if(!link||!link.dataset.financialInspect||!/^[a-f0-9]{64}$/.test(link.dataset.financialInspect))return;event.preventDefault();const version=++epoch,key=link.dataset.financialInspect;
+  pending??=import('../components/financial-evidence').then(m=>{evidence??=m.createFinancialEvidence(root,base)}).finally(()=>{pending=undefined});void pending.then(()=>{if(version===epoch)evidence?.open(key,link)}).catch(()=>{status.textContent='Evidence tools could not load. Open the record link again to retry.'})
+ });
+ const load=root.querySelector<HTMLButtonElement>('[data-schedule-load]'),schedule=root.querySelector<HTMLElement>('[data-schedule-status]');let request:AbortController|undefined;
+ load?.addEventListener('click',async()=>{request?.abort();request=new AbortController();const signal=request.signal;load.disabled=true;if(schedule)schedule.textContent='Loading the current calculated schedule…';try{const response=await fetch(`/api/v1/campaigns/${campaign}/billing-dates`,{headers:{Accept:'application/json'},credentials:'same-origin',cache:'no-store',signal});const json=await response.json() as {data:{ready:boolean;total:string;unknown:number;unallocated:string;fingerprint:string};error?:string};if(!response.ok)throw Error(json.error||'Schedule could not load.');if(schedule){const d=json.data;schedule.textContent=d.ready?`Current scheduled USD charges: ${d.total} · ${d.unknown} unknown charge amounts · ${d.unallocated} unallocated extras. This calculated schedule is separate from invoice and payment evidence. Input fingerprint ${d.fingerprint}.`:'Flight and contract source cohorts are required. An incomplete schedule is not a zero balance.'}}catch(error){if(!signal.aborted&&schedule)schedule.textContent=error instanceof Error?error.message:'Schedule could not load.'}finally{if(!signal.aborted)load.disabled=false}});
+ window.addEventListener('pagehide',event=>{if(!event.persisted){epoch++;request?.abort();evidence?.cancel()}},{once:true});
+}
