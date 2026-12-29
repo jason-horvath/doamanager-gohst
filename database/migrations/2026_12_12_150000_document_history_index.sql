@@ -1,0 +1,1 @@
+CREATE INDEX record_audit_document_context ON record_audit.events((coalesce(after_state->>'document_id',before_state->>'document_id')),id DESC) WHERE relation IN('documents.links','documents.files','documents.library_changes');
