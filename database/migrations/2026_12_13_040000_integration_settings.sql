@@ -1,0 +1,9 @@
+CREATE SCHEMA integration_settings;
+CREATE TABLE integration_settings.settings(id boolean PRIMARY KEY DEFAULT true CHECK(id),revision bigint NOT NULL,values jsonb NOT NULL DEFAULT '{}',secret_cipher bytea NOT NULL DEFAULT '',key_id text NOT NULL DEFAULT '',configured text[] NOT NULL DEFAULT '{}',created_at timestamptz NOT NULL DEFAULT clock_timestamp(),updated_at timestamptz,created_by bigint REFERENCES users(id),updated_by bigint REFERENCES users(id));
+CREATE TABLE integration_settings.receipts(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor_id bigint NOT NULL REFERENCES users(id),request_key text NOT NULL,request_hash text NOT NULL,result jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT clock_timestamp(),UNIQUE(actor_id,request_key));
+CREATE TRIGGER immutable_integration_receipt BEFORE UPDATE OR DELETE ON integration_settings.receipts FOR EACH ROW EXECUTE FUNCTION contracts.reject_evidence_mutation();
+INSERT INTO record_audit.policies(relation,kind,soft_mode,physical_metadata,allow_remove,key_columns)VALUES('integration_settings.settings','record','none',true,false,ARRAY['id']),('integration_settings.receipts','evidence','none',false,false,ARRAY['id']);
+CREATE TRIGGER zz_record_audit_stamp BEFORE INSERT OR UPDATE OR DELETE ON integration_settings.settings FOR EACH ROW EXECUTE FUNCTION record_audit.stamp();
+CREATE TRIGGER zz_record_audit_capture AFTER INSERT OR UPDATE OR DELETE ON integration_settings.settings FOR EACH ROW EXECUTE FUNCTION record_audit.capture();
+CREATE TRIGGER zz_record_audit_stamp BEFORE INSERT OR UPDATE OR DELETE ON integration_settings.receipts FOR EACH ROW EXECUTE FUNCTION record_audit.stamp();
+CREATE TRIGGER zz_record_audit_capture AFTER INSERT OR UPDATE OR DELETE ON integration_settings.receipts FOR EACH ROW EXECUTE FUNCTION record_audit.capture();
