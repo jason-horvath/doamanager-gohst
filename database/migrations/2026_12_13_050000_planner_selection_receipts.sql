@@ -1,0 +1,1 @@
+ALTER TABLE planner.commands ADD COLUMN selected_board_ids bigint[] NOT NULL DEFAULT '{}',ADD COLUMN before_board_ids bigint[] NOT NULL DEFAULT '{}',ADD COLUMN after_board_ids bigint[] NOT NULL DEFAULT '{}',ADD COLUMN input_fingerprint text NOT NULL DEFAULT '';
