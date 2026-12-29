@@ -1,0 +1,24 @@
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+ALTER TABLE documents.links ADD COLUMN company_id bigint REFERENCES crm.companies(id),ADD COLUMN campaign_snapshot_id bigint,ADD COLUMN campaign_id bigint,ADD COLUMN inventory_snapshot_id bigint,ADD COLUMN inventory_id bigint;
+ALTER TABLE documents.links ADD FOREIGN KEY(campaign_snapshot_id,campaign_id) REFERENCES readmodel.campaigns(snapshot_id,id),ADD FOREIGN KEY(inventory_snapshot_id,inventory_id) REFERENCES readmodel.inventory(snapshot_id,id);
+CREATE FUNCTION documents.typed_owner() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE snap bigint;BEGIN
+ IF TG_OP='UPDATE' AND ROW(NEW.document_id,NEW.owner_type,NEW.owner_id,NEW.vendor_id,NEW.source_table,NEW.legacy_id) IS DISTINCT FROM ROW(OLD.document_id,OLD.owner_type,OLD.owner_id,OLD.vendor_id,OLD.source_table,OLD.legacy_id) THEN RAISE EXCEPTION 'Remove the old document association and create a new one; ownership provenance cannot be rewritten';END IF;
+ IF NEW.source_table IS NOT NULL THEN RETURN NEW;END IF;
+ SELECT snapshot_id INTO snap FROM legacy.current_snapshot;
+ NEW.company_id=NULL;NEW.campaign_id=NULL;NEW.campaign_snapshot_id=NULL;NEW.inventory_id=NULL;NEW.inventory_snapshot_id=NULL;
+ IF NEW.owner_type=1 THEN NEW.company_id=NEW.owner_id;
+ ELSIF NEW.owner_type IN(2,6) THEN NEW.campaign_id=NEW.owner_id;NEW.campaign_snapshot_id=snap;IF NEW.owner_type=6 THEN NEW.company_id=NEW.vendor_id;END IF;
+ ELSIF NEW.owner_type=3 THEN NEW.inventory_id=NEW.owner_id;NEW.inventory_snapshot_id=snap;
+ ELSE RAISE EXCEPTION 'Native document associations require a supported typed owner';END IF;
+ IF NEW.document_id IS NULL OR NEW.owner_id<=0 OR NEW.owner_type IN(2,3,6) AND snap IS NULL THEN RAISE EXCEPTION 'Document association needs an existing document and owner';END IF;
+ RETURN NEW;END $$;
+CREATE TRIGGER document_typed_owner BEFORE INSERT OR UPDATE ON documents.links FOR EACH ROW EXECUTE FUNCTION documents.typed_owner();
+CREATE INDEX document_library_search ON documents.records USING gin((coalesce(data->>'title','')||' '||coalesce(data->>'originalFileName','')) gin_trgm_ops);
+CREATE INDEX document_library_date ON documents.records((data->>'datetime') DESC,id DESC);
+CREATE TABLE documents.library_changes(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,document_id bigint NOT NULL REFERENCES documents.records(id),actor_id bigint NOT NULL REFERENCES users(id),action text NOT NULL,actor_label text NOT NULL,reason text NOT NULL,revision bigint NOT NULL,created_at timestamptz NOT NULL DEFAULT clock_timestamp());
+CREATE TRIGGER document_library_changes_immutable BEFORE UPDATE OR DELETE ON documents.library_changes FOR EACH ROW EXECUTE FUNCTION contracts.reject_evidence_mutation();
+CREATE TABLE documents.library_commands(actor_id bigint NOT NULL REFERENCES users(id),request_key text NOT NULL,fingerprint text NOT NULL,result jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT clock_timestamp(),PRIMARY KEY(actor_id,request_key));
+CREATE TRIGGER document_library_commands_immutable BEFORE UPDATE OR DELETE ON documents.library_commands FOR EACH ROW EXECUTE FUNCTION contracts.reject_evidence_mutation();
+INSERT INTO record_audit.policies(relation,kind,soft_mode,physical_metadata,allow_remove,key_columns) VALUES('documents.library_changes','evidence','none',false,false,ARRAY['id']);
+CREATE TRIGGER zz_record_audit_stamp BEFORE INSERT OR UPDATE OR DELETE ON documents.library_changes FOR EACH ROW EXECUTE FUNCTION record_audit.stamp();
+CREATE TRIGGER zz_record_audit_capture AFTER INSERT OR UPDATE OR DELETE ON documents.library_changes FOR EACH ROW EXECUTE FUNCTION record_audit.capture();
