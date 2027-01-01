@@ -1,0 +1,195 @@
+{
+  "Derived activity graph; actor and date retained by the owning activity event": [
+    "activity.entities",
+    "activity.event_entities"
+  ],
+  "Source or code-managed reference catalog; no application editing workflow": [
+    "activity.entity_types",
+    "activity.event_types",
+    "crm.responsibility_catalog",
+    "crm.states",
+    "public.spatial_ref_sys"
+  ],
+  "Existing feature history; append-only actor and timestamp evidence": [
+    "activity.events",
+    "activity.settings_audit",
+    "campaign.brief_audit",
+    "campaign.contact_audit",
+    "campaign.note_audit",
+    "campaign_media.audit",
+    "campaign_pdf.events",
+    "campaign_pdf.settings_history",
+    "contracts.events",
+    "crm.audit_events",
+    "documents.events",
+    "downloads.events",
+    "flights.audit",
+    "grid.events",
+    "grid.layout_events",
+    "inventory.events",
+    "portal.audit_events",
+    "production.events",
+    "rfp.audit_events",
+    "vendor_notes.events",
+    "campaign.format_events",
+    "campaign.versions"
+  ],
+  "Immutable idempotency receipts; corresponding business changes and actor are audited": [
+    "campaign.contact_creations",
+    "campaign_media.receipts",
+    "contracts.commands",
+    "documents.commands",
+    "downloads.receipts",
+    "grid.receipts",
+    "inventory.receipts",
+    "production.receipts",
+    "vendor_notes.commands",
+    "documents.library_commands",
+    "campaign.command_receipts",
+    "confirmation.receipts"
+  ],
+  "Source archives, import controls and provenance; never attribute original rows to native users": [
+    "campaign.note_import",
+    "campaign.note_snapshots",
+    "campaign.note_source",
+    "campaign_pdf.direction_snapshots",
+    "campaign_pdf.directions",
+    "contracts.import",
+    "contracts.snapshots",
+    "contracts.source",
+    "crm.seed_state",
+    "documents.import",
+    "documents.snapshots",
+    "documents.source",
+    "flights.import",
+    "flights.snapshots",
+    "flights.source",
+    "grid_source.import",
+    "grid_source.snapshots",
+    "grid_source.source",
+    "image_history.import",
+    "image_history.snapshots",
+    "image_history.source",
+    "legacy.current_snapshot",
+    "legacy.records",
+    "legacy.snapshots",
+    "production.import",
+    "production.snapshots",
+    "production.source",
+    "rfp_coverage.import",
+    "rfp_coverage.snapshots",
+    "rfp_coverage.source",
+    "vendor_notes.import",
+    "vendor_notes.snapshots",
+    "vendor_notes.source",
+    "financial.snapshots",
+    "financial.source",
+    "financial.import",
+    "financial.relationships",
+    "campaign_catalog.snapshots",
+    "campaign_catalog.source",
+    "campaign_catalog.import",
+    "mail_archive.snapshots",
+    "mail_archive.current",
+    "mail_archive.messages",
+    "mail_archive.contents",
+    "mail_archive.records",
+    "mail_archive.projection_events",
+    "mail_archive.asset_states",
+    "mail_archive.asset_versions",
+    "mail_archive.asset_events",
+    "mail_archive.asset_receipts"
+  ],
+  "Framework migrations or ephemeral rate-limit diagnostics": [
+    "public.migrations",
+    "public.rate_limit_logs"
+  ],
+  "Derived source projections; canonical writes have their own trail": [
+    "readmodel.activity_documents",
+    "readmodel.activity_orders",
+    "readmodel.activity_pop",
+    "readmodel.activity_tasks",
+    "readmodel.campaign_blacklist",
+    "readmodel.campaign_context",
+    "readmodel.campaign_flights",
+    "readmodel.campaign_locations",
+    "readmodel.campaign_markets",
+    "readmodel.campaign_media",
+    "readmodel.campaign_people",
+    "readmodel.campaign_products",
+    "readmodel.campaign_stages",
+    "readmodel.campaigns",
+    "readmodel.companies",
+    "readmodel.contacts",
+    "readmodel.inventory",
+    "readmodel.inventory_markets",
+    "readmodel.location_lists",
+    "readmodel.markets",
+    "readmodel.rfp_ad_types",
+    "readmodel.rfp_availability",
+    "readmodel.rfp_campaign_rules",
+    "readmodel.rfp_contacts",
+    "readmodel.rfp_inventory_rules",
+    "readmodel.rfp_vendor_responses"
+  ],
+  "Accountability infrastructure and append-only history": [
+    "record_audit.actions",
+    "record_audit.event_campaigns",
+    "record_audit.events",
+    "record_audit.policies",
+    "record_audit.records"
+  ],
+  "Immutable source geography and dataset provenance; original actors/dates are not invented": [
+    "geodata.snapshots",
+    "geodata.records"
+  ],
+  "Immutable planner card evidence; creator and lifecycle tracked on owning run": [
+    "planner.cards"
+  ],
+  "Immutable original planner exclusion-location evidence": [
+    "planner.source_snapshots",
+    "planner.excluded_lists"
+  ],
+  "Immutable financial observations; source import or confirmed statement batch retains original author and date": [
+    "financial.observations"
+  ],
+  "Short-lived hashed OAuth handshakes; actor and expiry retained without authorization codes or tokens": [
+    "financial.quickbooks_states"
+  ],
+  "Immutable issuance verification and transport evidence; actor/date retained, dependencies belong to the immutable document": [
+    "financial.issuance_checks",
+    "financial.issuance_attempts",
+    "financial.issuance_dependencies"
+  ],
+  "Immutable location command receipts and provider candidates; parent workflow retains actor and time": [
+    "locations.receipts",
+    "locations.geocodes"
+  ],
+  "Immutable location geocoding dispatch reservations; normalized results retain separate immutable evidence": [
+    "locations.geocoding_attempts"
+  ],
+  "Derived proposal version counter; corresponding immutable version retains actor, time and reason": [
+    "campaign.counters"
+  ],
+  "Immutable confirmation rounds, questions, vendor answers and explicit attributed change history": [
+    "confirmation.requests",
+    "confirmation.items",
+    "confirmation.responses",
+    "confirmation.events"
+  ],
+  "Immutable confirmation delivery MIME, attempt history and retry receipts": [
+    "confirmation.delivery_messages",
+    "confirmation.delivery_events",
+    "confirmation.delivery_receipts"
+  ],
+  "Immutable provider evidence and derived delivery status; originating approval remains attributed": [
+    "mail_provider.receipts",
+    "mail_provider.events",
+    "mail_provider.status",
+    "mail_provider.admin_events"
+  ],
+  "Immutable outgoing email attachment selections history and command receipts": [
+    "mail_queue.attachment_events",
+    "mail_queue.attachment_receipts"
+  ]
+}
