@@ -1,0 +1,24 @@
+CREATE SCHEMA mail_provider;
+ALTER TABLE confirmation.delivery_messages ADD COLUMN transport text NOT NULL DEFAULT 'smtp'CHECK(transport IN('smtp','sendgrid')),ADD COLUMN correlation text,ADD COLUMN request_digest text;
+CREATE UNIQUE INDEX mail_provider_correlation ON confirmation.delivery_messages(correlation)WHERE correlation IS NOT NULL;
+ALTER TABLE confirmation.delivery_events ADD COLUMN provider_id text NOT NULL DEFAULT '';
+CREATE TABLE mail_provider.receipts(digest text PRIMARY KEY,signature_key text NOT NULL,verification_key text NOT NULL,signature text NOT NULL,raw_body bytea NOT NULL,header_timestamp timestamptz NOT NULL,received_at timestamptz NOT NULL DEFAULT clock_timestamp(),matched integer NOT NULL,ignored integer NOT NULL,duplicates integer NOT NULL);
+CREATE TABLE mail_provider.events(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,event_id text NOT NULL UNIQUE,notice_id bigint NOT NULL REFERENCES mail_queue.envelopes(id),campaign_id bigint NOT NULL REFERENCES campaign.briefs(campaign_id),email text NOT NULL,kind text NOT NULL,occurred_at timestamptz NOT NULL,received_at timestamptz NOT NULL DEFAULT clock_timestamp(),provider_id text NOT NULL,reason text NOT NULL,group_id bigint NOT NULL DEFAULT 0,machine_open boolean NOT NULL DEFAULT false,raw jsonb NOT NULL,receipt_digest text NOT NULL REFERENCES mail_provider.receipts(digest)DEFERRABLE INITIALLY DEFERRED);
+CREATE INDEX mail_provider_event_history ON mail_provider.events(notice_id,id DESC);
+CREATE INDEX mail_provider_campaign_events ON mail_provider.events(campaign_id,id DESC);
+CREATE TABLE mail_provider.status(notice_id bigint PRIMARY KEY REFERENCES mail_queue.envelopes(id),state text NOT NULL,state_at timestamptz NOT NULL,accepted_evidence_at timestamptz,delivered_at timestamptz,opened_at timestamptz,last_event_at timestamptz NOT NULL,updated_at timestamptz NOT NULL DEFAULT clock_timestamp());
+CREATE TABLE mail_provider.suppressions(email text NOT NULL,scope text NOT NULL,reason text NOT NULL,event_id bigint NOT NULL REFERENCES mail_provider.events(id),occurred_at timestamptz NOT NULL,active boolean NOT NULL DEFAULT true,revision bigint NOT NULL DEFAULT 1,cleared_at timestamptz,created_at timestamptz,created_by bigint REFERENCES users(id),updated_at timestamptz,updated_by bigint REFERENCES users(id),PRIMARY KEY(email,scope));
+CREATE INDEX mail_provider_active_suppression ON mail_provider.suppressions(email,scope)WHERE active;
+CREATE TABLE mail_provider.admin_events(id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,actor_id bigint NOT NULL REFERENCES users(id),action text NOT NULL,reason text NOT NULL,evidence text NOT NULL DEFAULT '',request_key text NOT NULL,receipt jsonb NOT NULL,created_at timestamptz NOT NULL DEFAULT clock_timestamp(),UNIQUE(actor_id,request_key));
+CREATE FUNCTION mail_provider.reconcile(n bigint)RETURNS void LANGUAGE plpgsql AS $$DECLARE d confirmation.deliveries;BEGIN
+ SELECT * INTO d FROM confirmation.deliveries WHERE notice_id=n FOR UPDATE;
+ IF d.state IN('uncertain','queued','failed','blocked')AND EXISTS(SELECT 1 FROM mail_provider.status WHERE notice_id=n AND accepted_evidence_at IS NOT NULL)AND EXISTS(SELECT 1 FROM confirmation.delivery_events WHERE notice_id=n AND action='transport_intent')THEN
+ UPDATE confirmation.deliveries SET state='accepted',resolution='sendgrid_event_verified',lease_token=NULL,lease_until=NULL,revision=revision+1 WHERE notice_id=n;
+ INSERT INTO confirmation.delivery_events(notice_id,campaign_id,attempt,action,state,requested_by,actor_label,reason,stage)VALUES(n,d.campaign_id,d.attempt,'provider_reconciled','accepted',d.actor_id,'Verified SendGrid webhook','Signed provider evidence confirms receipt. The original HTTP acknowledgment remains recorded separately.','sendgrid_webhook');
+ END IF;END$$;
+DO $$DECLARE t text;BEGIN FOREACH t IN ARRAY ARRAY['receipts','events','admin_events']LOOP EXECUTE format('CREATE TRIGGER provider_immutable BEFORE UPDATE OR DELETE ON mail_provider.%I FOR EACH ROW EXECUTE FUNCTION contracts.reject_evidence_mutation()',t);END LOOP;END$$;
+INSERT INTO record_audit.policies(relation,kind,soft_mode,physical_metadata,allow_remove,key_columns)VALUES('mail_provider.suppressions','job','none',true,false,ARRAY['email','scope']);
+CREATE TRIGGER zz_record_audit_stamp BEFORE INSERT OR UPDATE OR DELETE ON mail_provider.suppressions FOR EACH ROW EXECUTE FUNCTION record_audit.stamp();
+CREATE TRIGGER zz_record_audit_capture AFTER INSERT OR UPDATE OR DELETE ON mail_provider.suppressions FOR EACH ROW EXECUTE FUNCTION record_audit.capture();
+ALTER VIEW mail_queue.proposal_messages RENAME TO proposal_message_sources;
+CREATE VIEW mail_queue.proposal_messages AS SELECT s.*,coalesce(p.state,'')provider_state,p.delivered_at provider_delivered_at,p.last_event_at provider_event_at FROM mail_queue.proposal_message_sources s LEFT JOIN mail_provider.status p ON p.notice_id=s.delivery_id;
