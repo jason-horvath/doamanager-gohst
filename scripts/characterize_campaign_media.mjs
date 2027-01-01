@@ -1,0 +1,7 @@
+// Execute only the source's pure margin helpers in a locked, offline VM.
+import{readFileSync}from'node:fs';import vm from'node:vm';
+const root=process.argv[2];if(!root)throw Error('Source path required');const source=readFileSync(root+'/summaryProposal_billboards.php','utf8');
+function extract(name){const start=source.indexOf('function '+name+'(');if(start<0)throw Error('Source helper moved');const open=source.indexOf('{',start);let depth=1,end=open+1;for(;end<source.length&&depth;end++){if(source[end]==='{')depth++;else if(source[end]==='}')depth--;}return source.slice(start,end);}
+const calculate=vm.runInNewContext(extract('getBaseMarkupValue')+';getBaseMarkupValue',Object.create(null),{timeout:1000});
+const cases=[];for(const base of [0,1,1.25,19.99,100,123.45,500.5,750,9999.99])for(const margin of [0,5,10,20,33,50,99])cases.push({base:String(base),margin:String(margin),expected:String(calculate(margin,base))});
+console.log(JSON.stringify({source:'summaryProposal_billboards.php::getBaseMarkupValue',cases,corrections:['Keep source cents instead of parseInt truncation in DOM handlers','One exact-decimal server calculation for preview and save','Agency payment rounded to cents before new media profit so stored amounts reconcile','Retain signed credits; legacy formatMoney stripped signs','Historical source amounts are never recalculated on import or selection-state changes']},null,2));
